@@ -4,7 +4,7 @@ Reference for [Conductor](../SKILL.md)'s **Run review HTML** deliverable. Reread
 
 ## Report design contract
 
-Use a light editorial document: warm off-white ground, dark ink, restrained sage accent. Lead with the outcome or decision and the next action, then develop the reasoning. Do not invent a decision when none is needed. Use a clear title, short standfirst and descriptive section headings; compact anchor navigation helps long reports.
+Use Craft Editorial Precision v2: crisp Paper White (`#FAFBFD`) ground, Obsidian (`#111113`) ink, hairline structural rules (`rgba(17,17,19,0.12)` + `2px` Obsidian group rules), Warm Stone (`#F4F2EC`) for evidence/appendix bands (max 1/3 of page), Signal Vermilion (`#E04F16`) sparingly (≤5% of viewport: kicker square, progress bar, recommended-option rule, display numerals), and at most two full-bleed Obsidian turn bands with Volt Lime (`#DFF738`) accents (retiring legacy cream `#F7F4EE` and sage green `#365B4B`). Lead with the outcome or decision and the next action, then develop the reasoning. Do not invent a decision when none is needed. Use a clear title, short standfirst and descriptive section headings; compact anchor navigation (sticky left rail on desktop, 44px bottom jump bar on mobile) helps long reports.
 
 ## Help Ivan understand
 

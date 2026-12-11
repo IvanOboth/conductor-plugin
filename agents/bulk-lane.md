@@ -1,6 +1,6 @@
 ---
 name: bulk-lane
-description: Conductor's cheap Claude execution lane. Use for mechanical work with exact anchors — renames, applying a defined contract across files, small migrations — one lane per item. Since 2026-09-22 Opus 5.5 at low is the default for mechanical sweeps (Anthropic reports low comes close to Opus 5 at high on several coding evaluations); GPT-6.2 Sol at high via `ask-codex -m gpt-6.2-sol --effort high` is the overflow when Claude quota is tight (29 Sep 2026). Pinned to Opus 5.5 at low effort.
+description: Conductor's cheap Claude execution lane (Opus 5.5 at low effort). Use for mechanical sweeps with exact anchors — renames, contract rollouts, small migrations. Use GPT-6.2 Sol at high via `ask-codex` as overflow when Claude quota is tight.
 model: opus
 effort: low
 ---
