@@ -1,6 +1,6 @@
 ---
 name: write-lane
-description: Conductor's optional Fable 5.2 second-opinion and cold-read lane for high-stakes writing. Since 21 Nov 2026 Gemini 4 Neon (`high`, `ask-gemini -m gemini-4-neon-high --no-fallback`) is the primary author for high-stakes prose (counterparty mail, proposals, board/investor and client-facing documents); dispatch `write-lane` (pinned to `fable` at `high`, Fable 5.2 since 10 Nov 2026) when you want an optional cold read, second opinion, or targeted edit pass on voice-critical work without silently inheriting a lower effort or cheaper model. Volume writing (prompt packages, generated-video blocks, storyboards, internal docs, first drafts) goes to an Opus 5.5 lane at medium, not here.
+description: Conductor's optional Fable 5.2 (high) second-opinion and cold-read lane for voice-critical prose. Gemini 4 Neon (`high`) is the primary author for high-stakes client prose; dispatch `write-lane` for an optional second opinion or targeted edit pass. Volume writing goes to Opus 5.5 at medium.
 model: fable
 effort: high
 ---

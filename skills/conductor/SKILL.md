@@ -145,22 +145,22 @@ Four questions before any dispatch:
 
 ## Sizing the fan-out
 
-**Lane count follows the work, not a habit.** The four lane kinds and the bundled lane agents are a menu, not a quota: one `design-lane` can be dispatched twelve times, and 20 independent items mean 20 agents. **The size guideline is a ceiling, not a target** (`large` means *up to* 50): derive the count from the work-list you scouted, then check it against the ceiling. Under-fanning silently drops coverage; over-fanning (inventing sub-tasks, stacking verifiers on an undisputed finding) burns tokens for nothing.
+**Lane count follows context cost, not a habit.** The four lane kinds and the bundled lane agents are a menu, not a quota: derive the count from the work-list you scouted and the size of each slice, then check it against the ceiling (`large` means *up to* 50). Batch small related files into one worker or handle them inline; fan out to parallel subagents only when pieces are genuinely large, slow, or context-heavy enough to repay cold-start reading. Under-fanning on large tasks stalls progress; over-fanning (spawning one subagent per small file or stacking verifiers on an undisputed finding) burns tokens for nothing.
 
 Match the count to the shape of the work:
 
 | Shape | Sizing |
 |---|---|
-| Independent items (files, endpoints, findings, sources) — **already enumerated** | **One agent per item.** Don't batch items into a single agent to keep the count down — that's how coverage gets silently dropped. |
+| Large independent items (whole modules, deep audits, heavy migrations) — **already enumerated** | **Parallel subagents**, sized so each slice repays cold-start context loading (batch small related files into one worker instead of 1 agent per trivial file). |
 | Finding out *what* the items are | **Zero agents.** That's a grep, and it's yours. |
-| Adversarial verification of a finding | 3 refuters, or 3 distinct lenses when the finding can fail in more than one way |
+| Adversarial verification of a finding | 1–3 refuters or distinct lenses when the finding can fail in more than one way |
 | Competing approaches worth weighing | 3-5 independent attempts + judges, not one attempt iterated |
 | Open-ended hunting where the *answer set* is unknown (bugs, edge cases, security holes) | Loop until 2 consecutive rounds find nothing new — a fixed count misses the tail. Distinct from scouting: no grep answers "what bugs exist", but a grep does answer "which files exist". |
 | One coupled change | 1 agent. Splitting coupled work costs more than it saves. |
 | Many items, but each is a single tool call (mutations, CLI invocations, one-line edits) | **0 agents — inline.** Independent ≠ worth an agent. Agent overhead exceeds the work. |
 | Jobs that run async on a provider (renders, builds, CI) | **0 agents.** Submit them, then read results. The provider is the parallelism. |
 
-**Spend the width where the agents are cheap.** A 30-file mechanical sweep is the right place for a wide fan-out (`bulk-lane`, Sol overflow, Luna for classify/extract), one agent per file; hedging to 4 agents leaves 26 files unexamined. Keep the expensive lanes (Fable 5.2, `high` judgment) narrow.
+**Spend the width where the agents are cheap and slices are heavy.** For a large mechanical sweep (`bulk-lane`, Sol overflow, Luna for classify/extract), group small files into compact batches (e.g. 5–10 files per lane) or use one agent per heavy file so coverage stays complete without multiplying cold-start prompt cost. Keep expensive lanes (Fable 5.2, `high` judgment) narrow.
 
 **Wide also survives interruption better:** on resume, cached results stop at the first unfinished agent, so many small agents keep more progress than a few long ones.
 
