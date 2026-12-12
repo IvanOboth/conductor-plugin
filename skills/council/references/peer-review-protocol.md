@@ -97,13 +97,13 @@ Return your proposal in this exact structure:
 
 Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 file:
 
-1. **Randomize labels every run:** Randomly permute the surviving proposals into `Proposal A`, `Proposal B`, `Proposal C`, `Proposal D` (for the default 4-seat Mode B panel: Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2; `A`–`C` when running 3 seats). Never keep a fixed order like "A is always Gemini".
+1. **Randomize labels every run:** Randomly permute all surviving proposals into `Proposal A` through `Proposal <N>` (typically `A`–`D` for the 4-seat Mode B panel, `A`–`C` for 3 seats, or `A`–`B` in a degraded 2-family run). Never keep a fixed order like "A is always Gemini".
 2. **Store mapping privately:** Write `$RUN_DIR/mapping.json` (e.g. `{"A": "gpt-6.3-astra", "B": "gemini-4-neon-high", "C": "claude-opus-5.5", "D": "claude-fable-5.2"}`) and **do not pass it to any Round 2 delegate**.
-3. **Strip all identity cues from proposal bodies:**
+3. **Strip all authorship & identity cues from proposal bodies:**
    - Remove CLI wrapper banners (`--- Claude Response ---`, `--- End Claude Response ---`, `ask-gemini: path=subscription`, Codex session headers/footers).
-   - Remove any mention of model names (`Gemini`, `Neon`, `Claude`, `Opus`, `Fable`, `Codex`, `GPT`, `Astra`, `Sol`, `Anthropic`, `OpenAI`, `Google`).
+   - Remove self-identifying or authorship mentions of model/provider names (`Gemini`, `Neon`, `Claude`, `Opus`, `Fable`, `Codex`, `GPT`, `Astra`, `Sol`, `Anthropic`, `OpenAI`, `Google`), while **preserving genuine technical subjects** (e.g., if a routing proposal discusses target runtime flags like `-m gpt-6.3-astra`, keep the technical model ID intact rather than redacting the proposal's substance).
    - Remove scratch file paths that contain provider names (`r1-gemini.md`, `r1-astra.md`, `r1-sol.md`, `r1-opus.md`, `r1-fable.md`).
-   - Normalize top-level headings so every proposal uses the exact same `## Proposal A` / `## Proposal B` / `## Proposal C` / `## Proposal D` skeleton.
+   - Normalize top-level headings so every surviving proposal uses the exact same `## Proposal A` .. `## Proposal <N>` skeleton.
 4. **Preserve technical substance verbatim:** Never rewrite, soften, or editorialize a model's technical claims, code citations, or tradeoffs while anonymizing.
 
 ---
@@ -128,10 +128,10 @@ Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 fil
 ### Proposal B
 <sanitized text>
 
-### Proposal C
+### Proposal C (include one section per surviving Round 1 proposal, `A`..`N`)
 <sanitized text>
 
-### Proposal D (omit if running 3 seats)
+### Proposal D (omit if fewer than 4 proposals survived)
 <sanitized text>
 
 ## Instructions
@@ -139,12 +139,12 @@ Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 fil
 Evaluate ALL proposals strictly on technical merit, codebase evidence, and operational safety. Verify contested `file:line` claims directly in the repository before criticizing or endorsing them.
 
 Return your peer review in this exact structure:
-1. **Proposal-by-Proposal Critique:** For each proposal (`A`, `B`, `C`, and `D` if present):
+1. **Proposal-by-Proposal Critique:** For each surviving proposal (`A` through `N`):
    - **Strongest insight:** What it got right that others missed.
    - **Concrete flaws / blind spots:** Specific technical gaps, false assumptions, or edge cases (cite `file:line`).
    - **Vote:** Exactly one of `ENDORSE`, `ENDORSE WITH AMENDMENTS`, or `OBJECT`.
    - **Required amendments or blocking objection:** Mandatory if voting `ENDORSE WITH AMENDMENTS` or `OBJECT`.
-2. **Ranking:** Strict order (`1st`, `2nd`, `3rd`, `4th`) with a 1-sentence reason for #1 over #2.
+2. **Ranking:** Strict order (`1st` through `Nth` across all surviving proposals) with a 1-sentence reason for #1 over #2.
 3. **Recommended Synthesis (optional):** Only if combining specific parts of two proposals is strictly stronger than any single proposal — state the exact boundary cleanly without kitchen-sinking.
 ```
 
