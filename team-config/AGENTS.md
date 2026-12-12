@@ -235,48 +235,37 @@ something up; never at `xhigh` or `max` by default.
   acts on it.
 - Messy repo-level bug hunts → `opus` at `high`. The second attempt is you at `high`
   (cross-family); Fable 5.2 at `high` when both have missed. Not Luna: a bug hunt is judgment work.
-- Long-horizon lanes (hours, or across sessions) → `opus` at `high`, with the
-  unattended-lane paragraph below in the order. Fable 5.2 at `high` for ambiguous
-  architecture, or when Opus 5.5 has fallen short. Documents, spreadsheets, decks,
+- Long-horizon lanes (hours, or across sessions) → `opus` at `high` or `gpt-6.3-astra` at `high` (`persistent` opt-in only), with the
+  unattended-lane paragraph below in the order. **GPT-6.3 Astra `high`** for ambiguous
+  architecture (Fable 5.2 `high` if Astra already attempted or Codex is unavailable). Documents, spreadsheets, decks,
   proposals and pricing papers from a blank page → `opus` for routine and internal work,
-  with Fable 5.2 at `high` as the first escalation; Gemini 4 Neon at `high`
+  with Fable 5.2 `high` as escalation; Gemini 4 Neon at `high`
   (`ask-gemini -m gemini-4-neon-high --no-fallback`) starts client-facing deliverables
   (Fable 5.2 or Opus 5.5 as optional second opinion).
-  Browser-, ops- or automation-shaped long lanes can stay with you, with
-  `model_context_window` raised for the lane (272K by default under a ChatGPT login).
+  Browser-, ops- or automation-shaped long lanes can stay with `gpt-6.2-sol` (500K window under ChatGPT login).
 - Research and synthesis (deep research, agentic search, reading many sources into one
   finding) → Fable 5.2 at `medium`.
 - Plan gate on a `sev:1` or `sev:2` epic, or any critical-class epic → before wave 1,
-  send the plan, the shared contract and the slice list to a fresh-context reviewer that
-  is not the model that wrote the plan: Fable 5.2 at `high` when Opus 5.5 orchestrates;
-  Opus 5.5 at `high` whenever Fable 5.2 wrote the plan (any epic started on Fable, or a
-  `sev:1` epic while `~/intake-triage/EPIC_FABLE` reads `on`). Opus 5.5 orchestrates
-  every epic by default, `sev:1` included (17 Nov 2026). When Opus wrote the
-  plan and Fable cannot be used at all, GPT-6.2 Sol at `high` does the whole check (the
-  one case where Sol judges a plan). It returns the structural
-  risks, the missing contracts and a corrected slice order; the orchestrator still owns
+  send the plan, the shared contract and the slice list to a fresh-context cross-family reviewer:
+  **GPT-6.3 Astra `high`** when Opus 5.5 or Gemini 4 Neon wrote the plan (falls back to Fable 5.2 `high`, then GPT-6.2 Sol `high`);
+  Gemini 4 Neon `high` or Opus 5.5 `high` when Astra wrote the plan (`conductor-core`);
+  Astra `high` or Opus 5.5 `high` whenever Fable 5.2 wrote the plan. It returns structural
+  risks, missing contracts and a corrected slice order; the orchestrator still owns
   the plan and writes the work orders. Other epics get no plan gate.
 - Epic close on a `sev:1` or `sev:2` epic, or any critical-class epic → one judgment
   pass over the integrated diff against the epic's acceptance before the run reports
-  done, by a model other than the orchestrator's: Fable 5.2 at `high` when Opus 5.5
-  orchestrated; Opus 5.5 at `high` in fresh context beside GPT-6.2 Sol at `high` when
-  Fable 5.2 orchestrated; GPT-6.2 Sol at `high` alone when Opus orchestrated and Fable
-  cannot be used. Slice-level review is unchanged. Other epics
+  done, by another family: **GPT-6.3 Astra `high`** (blocking-only + Round-2 stop) when Opus 5.5 or Gemini 4 Neon
+  orchestrated (falls back to Fable 5.2 `high` or GPT-6.2 Sol `high`); Gemini 4 Neon `high` and/or Opus 5.5 `high`
+  when Astra orchestrated; Opus 5.5 `high` in fresh context beside Astra/Sol when
+  Fable 5.2 orchestrated. Slice-level review is unchanged. Other epics
   close on the orchestrator's own read.
 - Severity (10 Nov 2026) → every issue and epic carries one label, `sev:1` to `sev:4`,
   the worse of its impact and its risk (definitions in `~/.claude/CLAUDE.md`, "Severity").
-  It sets the queue and where Fable 5.2 is spent (the plan gate and the epic close; Opus
-  5.5 orchestrates every epic since 17 Nov 2026). A `sev:1` item always gets the critical review (you at
-  `high`); severity never lowers review depth. Older labels set a
+  It sets the queue and which epics get the Plan gate and Epic close. A `sev:1` item always gets the critical review; severity never lowers review depth. Older labels set a
   floor: `priority:critical`, `priority:p0`, `urgent` → at least `sev:1`; `priority:high`,
   `priority:p1`, `priority:blocking`, `revenue` → at least `sev:2`.
 - Adviser → a lane or the orchestrator stuck on one question (a design choice, a failing
-  approach after one retry, a diagnosis) asks Fable 5.2 that one question with the
-  evidence before the whole lane is escalated. On the Claude side that is the native
-  adviser where the session has `advisorModel` set (when enabled; effort not documented),
-  otherwise an `Agent` call with `model: "fable"`, `effort: "medium"`. From Codex, `ask-claude -m fable` with
-  the question (`ask-claude` has no effort option, so the call runs at the home's
-  `effortLevel`, which is `high` on the bench). The adviser answers; it does not take over the work.
+  approach after one retry, a diagnosis) asks **GPT-6.3 Astra `high`** (`ask-codex -m gpt-6.3-astra --effort high`) by default for cross-family architectural insight (or Gemini 4 Neon `high` / Opus 5.5 `high` when Astra itself is the stuck model), with Fable 5.2 (`medium` `Agent` or native `--advisor fable`) as fallback when Codex is unavailable or in Claude-only runs. The adviser answers; it does not take over the work.
 - Anything user-facing (UI, copy in a UI, API design) → `opus` at `high`; Fable 5.2 at
   `high` when the surface is critical. The order names the stock patterns to avoid (a
   cream or off-white background, italic accent words in headings, numbered "01 / 02 / 03"

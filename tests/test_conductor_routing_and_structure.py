@@ -151,16 +151,26 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('Mode A', text)
         self.assertIn('Mode B', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
-        self.assertIn('ask-claude --plan -m opus', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
         self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('ask-claude --plan -m opus', text)
+        self.assertIn('ask-claude --plan -m fable', text)
         self.assertIn('Proposal A', text)
         self.assertIn('ENDORSE WITH AMENDMENTS', text)
         self.assertIn('references/peer-review-protocol.md', text)
+        self.assertIn('Avg Rank', protocol.read_text())
         self.assertEqual(
             [m.start() for m in re.finditer(r'(?<!\\)\$(?=\d)', protocol.read_text())],
             [],
             'peer-review-protocol.md contains unescaped $<digit>',
         )
+
+    def test_conductor_high_level_roles_route_to_astra(self):
+        text = re.sub(r'\s+', ' ', SKILL.read_text())
+        self.assertRegex(text, r'Plan gate, fresh context\s*\|\s*GPT-6\.3 Astra')
+        self.assertRegex(text, r'Epic close\s*\|\s*GPT-6\.3 Astra')
+        self.assertRegex(text, r'Adviser\s*\|\s*GPT-6\.3 Astra')
+        self.assertRegex(text, r'Long reasoning\s*\|\s*GPT-6\.3 Astra')
 
 
 class ConductorStructureTests(unittest.TestCase):
