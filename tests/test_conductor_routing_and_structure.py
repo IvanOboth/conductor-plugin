@@ -117,12 +117,29 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('invoke_subagent', text)
         self.assertIn('run_workflow', text)
         self.assertIn('ask-claude', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort persistent', text)
         self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('cross-family (Astra); Opus skipped', text)
         self.assertIn('~/bin/report-link.py', text)
         self.assertIn('A standing instruction from the user, the person you are working for.', text)
         self.assertIn('The 3-layer stack', text)
         self.assertIn('../council/SKILL.md', text)
         self.assertIn('[Conductor Gemini](../conductor-gemini/SKILL.md)', SKILL.read_text())
+
+    def test_conductor_core_astra_and_cross_family_contract(self):
+        core_skill = ROOT / 'skills/conductor-core/SKILL.md'
+        self.assertTrue(core_skill.is_file(), 'skills/conductor-core/SKILL.md missing')
+        text = core_skill.read_text()
+        self.assertIn('name: conductor-core', text)
+        self.assertIn('profile: conductor-core', text)
+        self.assertIn('Launch the parent in Codex on `gpt-6.3-astra` at `high`', text)
+        self.assertRegex(text, r'Grounding, plan, work orders, integration, final acceptance\s*\|\s*`gpt-6\.3-astra`\s*\|')
+        self.assertIn('codex exec -m <model> -c model_reasoning_effort=<level>', text)
+        self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
+        self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus', text)
+        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('never back to Gemini labelled as cross-family', text)
 
     def test_council_skill_contract(self):
         council_skill = ROOT / 'skills/council/SKILL.md'

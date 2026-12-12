@@ -16,7 +16,7 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo "Options:"
   echo "  --context, -c FILE   Include file contents as context"
   echo "  --model, -m MODEL    Specify model (default: codex default)"
-  echo "  --effort, -e LEVEL   Reasoning effort for this run: low|medium|high|xhigh|max|ultra (ultra = Codex-only; the lane fans out to its own subagents)"
+  echo "  --effort, -e LEVEL   Reasoning effort for this run: low|medium|high|xhigh|max|ultra|persistent (ultra = subagent delegation; persistent = opt-in multi-hour Astra mode)"
   echo "                       (maps to codex exec -c model_reasoning_effort=LEVEL; the config default is not the lane's)"
   echo "  --readonly, -r       Use read-only sandbox (no file writes)"
   echo "  --clean              Extract only final response (strip session logs)"
@@ -75,8 +75,8 @@ while [[ $# -gt 0 ]]; do
       ;;
     --effort|-e)
       EFFORT="$2"
-      case "$EFFORT" in low|medium|high|xhigh|max|ultra) ;; *)
-        echo "ask-codex: --effort must be one of low|medium|high|xhigh|max|ultra (got '$EFFORT')" >&2; exit 2;; esac
+      case "$EFFORT" in low|medium|high|xhigh|max|ultra|persistent) ;; *)
+        echo "ask-codex: --effort must be one of low|medium|high|xhigh|max|ultra|persistent (got '$EFFORT')" >&2; exit 2;; esac
       shift 2
       ;;
     --readonly|-r)
