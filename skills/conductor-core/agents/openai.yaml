@@ -1,4 +1,4 @@
 interface:
-  display_name: "Conductor Core"
-  short_description: "GPT-6.3 Astra-led Codex runs dispatching Gemini 4 Neon, Opus 5.5, Sol & Luna"
-  default_prompt: "Use $conductor-core to plan, dispatch and verify this work with GPT-6.3 Astra, routing cross-family lanes to Gemini 4 Neon (ask-gemini) and Claude Opus 5.5 (ask-claude) where they fit."
+  display_name: "Conductor Core (alias)"
+  short_description: "Compatibility alias for Conductor in Codex"
+  default_prompt: "Use $conductor-core to run the same Codex workflow as $conductor."

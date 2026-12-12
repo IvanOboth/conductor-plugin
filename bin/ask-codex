@@ -326,9 +326,9 @@ fi
 # A headless lane cannot answer approval prompts, so it is overridden to "never" here and
 # the sandbox flag carries the write policy (--readonly still maps to the read-only sandbox).
 if [[ "$RESUME" == true ]]; then
-  CMD+=(-c approval_policy=never --enable multi_agent)
+  CMD+=(-c approval_policy=never)
 else
-  CMD+=(--sandbox "$SANDBOX" -c approval_policy=never --enable multi_agent)
+  CMD+=(--sandbox "$SANDBOX" -c approval_policy=never)
 fi
 
 # For --clean mode, use Codex's native -o flag to extract just the final response
