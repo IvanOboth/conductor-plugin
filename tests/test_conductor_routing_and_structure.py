@@ -117,12 +117,24 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('invoke_subagent', text)
         self.assertIn('run_workflow', text)
         self.assertIn('ask-claude', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
         self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
         self.assertIn('~/bin/report-link.py', text)
         self.assertIn('A standing instruction from the user, the person you are working for.', text)
         self.assertIn('The 3-layer stack', text)
         self.assertIn('../council/SKILL.md', text)
         self.assertIn('[Conductor Gemini](../conductor-gemini/SKILL.md)', SKILL.read_text())
+
+    def test_conductor_core_astra_and_cross_family_contract(self):
+        core_skill = ROOT / 'skills/conductor-core/SKILL.md'
+        self.assertTrue(core_skill.is_file(), 'skills/conductor-core/SKILL.md missing')
+        text = core_skill.read_text()
+        self.assertIn('name: conductor-core', text)
+        self.assertIn('profile: conductor-core', text)
+        self.assertIn('gpt-6.3-astra', text)
+        self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
+        self.assertIn('ask-claude --plan -m opus', text)
+        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
 
     def test_council_skill_contract(self):
         council_skill = ROOT / 'skills/council/SKILL.md'
