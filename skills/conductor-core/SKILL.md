@@ -1,9 +1,11 @@
 ---
 name: conductor-core
-description: Orchestrate Codex-first work with GPT-6.3 Astra (high) owning the run, GPT-6.3 Astra & GPT-6.2 Sol & Luna taking Codex lanes, and first-class subscription-clean cross-family dispatch to Antigravity / Gemini 4 Neon (ask-gemini) and Claude Opus 5.5 / optional Fable 5.2 (ask-claude). Use for Conductor Core, Codex-first orchestration, GPT-led multi-model runs, or Conductor without a hard Claude dependency.
+description: Compatibility entry for $conductor-core and existing Codex work orders. New Codex runs use $conductor for this same Astra-led workflow with Gemini 4 Neon and Opus.
 ---
 
-# Conductor Core
+# Conductor in Codex
+
+Use `$conductor` in Codex. `$conductor-core` is a compatibility alias. Both use this one policy and keep the existing profile ID so checkpoints and older work orders resume correctly.
 
 Run the full Conductor workflow on Codex, with **GPT-6.3 Astra (`gpt-6.3-astra`, `high`)** as the owner and primary builder/designer (upgraded from GPT-6.2 Sol on 12 Dec 2026). **GPT-6.3 Astra**, **GPT-6.2 Sol** (fast routine sweeps, exploration, runtime/computer-use QA), and **GPT-6 Luna** (bounded high-volume classify/extract) take the Codex lanes, while the Codex parent dispatches **Antigravity / Gemini 4 Neon (`ask-gemini`)** and **Claude Opus 5.5 / optional Fable 5.2 (`ask-claude`)** as first-class subscription-clean cross-family lanes whenever their strengths beat Codex or cross-family review is due. A `sev:1` epic under Core is orchestrated by GPT-6.3 Astra. Core is a full-capability Codex-first orchestration profile that can both harness every model family on the bench AND still finish cleanly without Claude if Claude quota is unavailable.
 
@@ -15,7 +17,7 @@ Set `profile: conductor-core` in the run and each work order. This file owns Cor
 
 Read the current [shared Conductor source](../conductor/SKILL.md) for **What earns an agent**, **Sizing the fan-out**, **One source, installation paths**, **Closing step: run-report** and **Choose evidence before recording**, and the [report design reference](../conductor/references/report-design.md) for the **Report design contract** (including **Help Ivan understand**). The dispatch gate there is unchanged by Core: scouting is the parent's own work, every worker returns a named artifact, and an item that is a single tool call runs inline however many there are. These remain the single source for report structure, explanation, delivery and evidence selection. Apply the Core review policy below wherever those shared sections call for Claude visual judgment. Resolve relative references from the canonical source directory, not a personal discovery bootstrap. Reread the shared report and evidence sections before authoring or revising and publishing a report.
 
-The default `conductor` profile remains mixed-model. [Conductor Gemini](../conductor-gemini/SKILL.md) runs Gemini-first in Antigravity with Gemini 4 Neon as orchestrator and primary builder plus subscription-clean Codex and Claude cross-family checks. [Conductor Claude](../conductor-claude/SKILL.md) is Core's mirror image: the same workflow with no Codex lane at all, carried entirely on Opus 5.5 and Fable 5.2. Do not silently change unrelated sessions, scheduled jobs or global model settings. A continued Core run retains its profile across compaction, checkpoints and worker handoffs unless the user changes it.
+On other hosts, the default `conductor` profile remains mixed-model. [Conductor Gemini](../conductor-gemini/SKILL.md) runs Gemini-first in Antigravity with Gemini 4 Neon as orchestrator and primary builder plus subscription-clean Codex and Claude cross-family checks. [Conductor Claude](../conductor-claude/SKILL.md) is Core's mirror image: the same workflow with no Codex lane at all, carried entirely on Opus 5.5 and Fable 5.2. Do not silently change unrelated sessions, scheduled jobs or global model settings. A continued Core run retains its profile across compaction, checkpoints and worker handoffs unless the user changes it.
 
 ## Parent and transport
 
@@ -46,6 +48,23 @@ ask-codex -m gpt-6.2-sol --effort high --context <verify-order.md> --output <scr
 ```
 
 Use the harness's real concurrency and completion mechanisms. Only the Claude harness has Claude Agent/Workflow APIs; Antigravity has `invoke_subagent` / `run_workflow`; Codex has native `multi_agent_v2` collaboration agents plus background shell processes (`ask-gemini`, `ask-claude`, `ask-codex`). Orca supplies terminals and worktrees, not model selection. One owner per writable file, mutable fixture, browser or device; serialize overlapping writes or isolate worktrees. Preserve existing dirty changes and stop only owned processes.
+
+## Choosing the team
+
+After scouting, choose the team automatically. The user can simply say `$conductor` and give the goal. Keep small or tightly coupled edits in the parent. For independent backend modules, infrastructure, tests, performance work or refactors, prefer **one or more standalone Neon workers** in parallel. “Use Neon” assigns suitable work to Neon. “Use a Neon team” or “Neon fleet” prefers Neon for all independent implementation. Respect explicit model limits, including “Astra and Neon only”. Report a blocked required assignment instead of silently substituting another model.
+
+Keep planning, integration and acceptance with the Codex parent. Add Opus for a surgical edit or an independent critique where it helps. Give another Astra a separate architecture, migration or UI slice when warranted. No standing requirement to involve every provider. For Neon or Opus code, use a fresh Sol reviewer at `high` or another independent family. Split review by author on mixed diffs. Never count the parent integrating a worker’s patch as independent review.
+
+For each parallel Neon writer, choose a unique branch and separate order, report and JSON paths. Run each command as a separate background job from the same repo at the agreed committed base. Example for one worker with shell variables set by the parent:
+
+```bash
+ask-gemini -m gemini-4-neon-high --no-fallback --write --worktree "$branch" --base "$base_sha" \
+  --context "$order" --output "$report" --json "$record" "Implement the owned slice and commit only assigned files."
+```
+
+Check `ask-gemini --help` before first use on a host. If it lacks `--worktree`, create a separate checkout with `git worktree add -b "$branch" "$dir" "$base_sha"` and run the same writer inside it without `--worktree` or `--base`, using absolute artifact paths. Use a separate checkout for Opus writers too. For a second Astra use `ask-codex -m gpt-6.3-astra --effort high --worktree "$branch" --base "$base_sha"`. Keep reviews read-only. Worktrees isolate edits, not credentials or quotas. Account selection can reuse the same account. Never create vault worktrees.
+
+Wait for each job and check its exit, report, branch, dirty files and diff against the base. Inspect partial results before resuming the same branch. Integrate accepted commits, run combined checks, preserve evidence and remove only clean, integrated worktrees you own.
 
 ## Routing
 
@@ -86,7 +105,7 @@ Scout the task yourself with file reads, searches and commands. Fan out over a k
 
 For substantial independent items, give each item an owned lane. Use the available concurrency and queue the rest without dropping coverage. Group items only when they share necessary context or are too small individually. Use independent review lenses or competing approaches when the uncertainty earns them; do not invent redundant lanes to meet a target. The number of roles is not a limit on the number of agents.
 
-**Orchestration mode.** Core runs turn by turn: the parent holds the plan and dispatches workers as native collaboration agents or background `ask-codex` processes, reading each result before the next decision. It does not use Claude Code's `Workflow` tool, even when the parent happens to be Claude — a Workflow can only start Claude agents, and wrapping each Codex worker in a Claude agent is the dependency this profile removes. What that gives up has to be done by hand: a Workflow resumes completed agents from cache and keeps intermediate results out of the parent's context, so for a work-list of 3+ items the parent writes the list to a file, records each item's state and has workers deliver to known paths, so an interrupted run resumes from the file rather than from memory. When a run is dominated by a large Claude-shaped fan-out, say so and suggest the default `conductor` profile, whose **Turn-by-turn or Workflow** section decides the mode.
+**Orchestration mode.** Core runs turn by turn: the parent holds the plan and dispatches workers as native collaboration agents or background `ask-gemini`, `ask-claude` and `ask-codex` processes, reading each result before the next decision. It does not use Claude Code's `Workflow` tool, even when the parent happens to be Claude — a Workflow can only start Claude agents, and wrapping each Codex worker in a Claude agent is the dependency this profile removes. What that gives up has to be done by hand: a Workflow resumes completed agents from cache and keeps intermediate results out of the parent's context, so for a work-list of 3+ items the parent writes the list to a file, records each item's state and has workers deliver to known paths, so an interrupted run resumes from the file rather than from memory. When a run is dominated by a large Claude-shaped fan-out, say so and suggest Claude Code’s `/conductor` profile, whose **Turn-by-turn or Workflow** section decides the mode.
 
 Delegated fan-out is allowed when it serves a known sub-work-list; the parent names that scope, ownership and any real resource constraints so children do not duplicate assignments. A global work-list tracks queued, running, completed and blocked items. Continue all agreed coverage as capacity becomes available. Respect Bench heavy-work admission and device/server ownership; a machine admission deferral is not permission to bypass it with parallel retries.
 
@@ -106,7 +125,7 @@ The full run. Steps 1, 4 and 5 belong to the parent and are never delegated.
 
 **1. Plan — parent.** Scout the code yourself with reads, searches and commands; delegated discovery costs a full context per worker and answers worse than the command you could have run. Decompose into work orders carrying exact anchors, the task contract, file ownership, the deliverable path, the acceptance criteria, and the structured routing block (`profile`, `model`, `effort`, `reason`, `review_family`). Maintain a global work-list: queued, running, completed, blocked.
 
-**2. Dispatch — parallel.** Launch each independent item as its own lane, using the harness's real concurrency: native collaboration agents where they can select the requested model and effort, otherwise the Codex CLI or `ask-codex` with `-m` and effort passed explicitly on every launch, using the routing table's model for the item. Orca supplies worktrees and terminals; the command passed to the terminal determines the worker model. Use a fresh or scoped context per worker rather than a full-history fork that forces inheritance.
+**2. Dispatch — parallel.** Launch each independent item as its own lane. Use the Gemini and Claude launchers above for those families. For Codex workers use native collaboration agents where they can select the requested model and effort, otherwise the Codex CLI or `ask-codex` with `-m` and effort passed explicitly on every launch, using the routing table's model for the item. Orca supplies worktrees and terminals; the command passed to the terminal determines the worker model. Use a fresh or scoped context per worker rather than a full-history fork that forces inheritance.
 
 Queue what exceeds available concurrency instead of dropping it, and continue the agreed coverage as capacity frees. One owner per writable file, mutable fixture, browser or device; serialize overlapping writes or isolate worktrees. Respect Bench heavy-work admission — a deferral is not permission to bypass it with parallel retries.
 

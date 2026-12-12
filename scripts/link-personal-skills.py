@@ -78,7 +78,8 @@ def main(skill="conductor"):
         source_ref = '~/' + str((source / 'SKILL.md').relative_to(home))
     except ValueError:
         source_ref = str(source / 'SKILL.md')
-    bootstrap = ('---\nname: conductor\ndescription: Mixed-model orchestration with readable explanatory HTML reports and evidence for tested application changes. Use for conductor, orchestrate this, mixed-model build, or independent review.\n---\n\n# Conductor\n\nRead `' + source_ref + '` now and follow that skill. This file is only a discovery entry point; all orchestration, report design, explanation and evidence policy lives in the referenced plugin source. Reread that source before each report revision.\n')
+    codex_ref = str(Path(source_ref).parent.parent / 'conductor-core/SKILL.md')
+    bootstrap = ('---\nname: conductor\ndescription: Use $conductor for Codex-led orchestration. GPT-6.3 Astra coordinates Gemini 4 Neon workers, Opus and other Codex agents as needed, then integrates and verifies their work.\n---\n\n# Conductor\n\nRead `' + codex_ref + '` now and follow its Codex workflow. Resolve its references from there. Use `' + source_ref + '` for the shared sections it names.\n')
     titles = {'conductor-gemini': 'Conductor Gemini', 'conductor-core': 'Conductor Core', 'conductor-claude': 'Conductor Claude',
               'council': 'Council', 'mobile-app-testing': 'Mobile app testing', 'verify-skill-create': 'Create a verification skill',
               'verify-skill-maintain': 'Maintain a verification skill', 'feature-map-update': 'Update the feature map',

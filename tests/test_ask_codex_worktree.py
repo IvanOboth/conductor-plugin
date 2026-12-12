@@ -72,6 +72,7 @@ class AskCodexWorktree(unittest.TestCase):
         self.assertEqual(branch, 'lane/x')
         argv = self.calls()[0]['argv']
         self.assertEqual(argv[:1], ['exec'])
+        self.assertNotIn('multi_agent', argv)
         self.assertEqual(argv[argv.index('-C') + 1], str(path))
         self.assertIn(f'git worktree {path} on branch lane/x', argv[-1])
         self.assertTrue(argv[-1].endswith('do the order'))
@@ -91,6 +92,7 @@ class AskCodexWorktree(unittest.TestCase):
         call = self.calls()[1]
         argv = call['argv']
         self.assertEqual(argv[:2], ['exec', 'resume'])
+        self.assertNotIn('multi_agent', argv)
         self.assertNotIn('-C', argv)
         self.assertNotIn('--sandbox', argv)
         self.assertIn('sandbox_mode="workspace-write"', argv)

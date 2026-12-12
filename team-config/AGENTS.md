@@ -1,9 +1,9 @@
 # Working agreements — Codex side
 
 <!-- conductor-core-profile -->
-## Conductor Core opt-in
+## Conductor in Codex
 
-When the user selects `conductor-core`, follow its installed canonical skill for model routing, fan-out and review acceptance. Within that run, it replaces the mixed-model assignments and required Claude/Fable review or prose/design passes elsewhere in these instructions. Since 29 Sep 2026 (GPT-6.2 Sol since 20 Nov 2026): GPT-6.2 Sol at `high` owns the workflow and is the worker for implementation, refactors and routine execution; Luna at `high` takes bounded high-volume items. GPT-6.2 Sol-authored work gets a separate fresh-context GPT-6.2 Sol reviewer at `high`, labelled `same-model, fresh context`, or Opus 5.5 at `high` as the optional cross-family review. Luna-authored work is reviewed by GPT-6.2 Sol at `high` (same family, labelled so). Fable is never selected. A `sev:1` epic under Core is still orchestrated by GPT-6.2 Sol, as before. Fan-out follows the work with no artificial Core cap; actual harness and machine limits still apply. Report same-family review honestly and complete accepted work without waiting for Claude. This exception does not change task scope, evidence requirements, or authorization to send, publish, merge or deploy. All other runs retain their existing routing defaults.
+In a Codex parent, `$conductor` selects the same workflow as `$conductor-core`. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. GPT-6.3 Astra at `high` leads and may dispatch multiple Gemini 4 Neon workers, Opus or another Codex worker as needed. A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
 <!-- /conductor-core-profile -->
 
 You are usually invoked as a **lane** inside a larger orchestration run, not as the
@@ -38,7 +38,7 @@ launch, or your own system prompt) and take the matching role. Every lane is lau
   CLI, simulator, native GUI); bug exploration and second attempts on bug hunts;
   investigation and exploration lanes; ops, runbook and business-automation lanes; and
   Codex overflow. Writing code is your weak spot: you implement only as overflow when
-  Claude quota is tight, or as the worker in Conductor Core. Do not judge design; if the
+  Claude quota is tight, or as a worker in Conductor Core. Do not judge design; if the
   order asks for that, say in your report that it needs a Claude lane. You need Codex CLI
   0.170.0 or later, the first CLI that lists `gpt-6.2-sol`. Treat
   your window as 272K under the ChatGPT login until measured; on the API it is 1.05M.
@@ -167,7 +167,7 @@ rather than racing it.
 
 ## If you ARE the orchestrator
 
-Rare, but it happens when GPT-6.2 Sol runs the main loop in Conductor Core. The routing table below is the
+Use the Codex workflow above for `$conductor` and `$conductor-core`. The mixed-model reference below is the
 Codex-side copy of the canonical one in `~/.claude/CLAUDE.md` — change a number there and
 update this.
 

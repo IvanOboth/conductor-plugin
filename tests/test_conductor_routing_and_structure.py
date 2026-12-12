@@ -133,6 +133,14 @@ class ActiveRoutingTests(unittest.TestCase):
         text = core_skill.read_text()
         self.assertIn('name: conductor-core', text)
         self.assertIn('profile: conductor-core', text)
+        self.assertIn('On `$conductor`, use [Conductor Core]', SKILL.read_text())
+        self.assertIn('one or more standalone Neon workers', text)
+        self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback --write --worktree', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort high --worktree', text)
+        for doc in ('AGENTS.md', 'CLAUDE.md'):
+            block = (ROOT / 'team-config' / doc).read_text().split('<!-- /conductor-core-profile -->')[0]
+            self.assertIn('GPT-6.3 Astra', block)
+            self.assertNotIn('GPT-6.2 Sol', block)
         self.assertIn('Launch the parent in Codex on `gpt-6.3-astra` at `high`', text)
         self.assertRegex(text, r'Grounding, plan, work orders, integration, final acceptance\s*\|\s*`gpt-6\.3-astra`\s*\|')
         self.assertIn('codex exec -m <model> -c model_reasoning_effort=<level>', text)

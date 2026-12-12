@@ -1,9 +1,9 @@
 # Working agreements
 
 <!-- conductor-core-profile -->
-## Conductor Core opt-in
+## Conductor in Codex
 
-When the user selects `conductor-core`, follow its installed canonical skill for model routing, fan-out and review acceptance. Within that run, it replaces the mixed-model assignments and required Claude/Fable review or prose/design passes elsewhere in these instructions. GPT-6.2 Sol at `high` owns the workflow and is the main worker; Luna at `high` takes bounded high-volume items. GPT-6.2 Sol-authored work gets a separate fresh-context GPT-6.2 Sol reviewer at `high`, labelled `same-model, fresh context`, or Opus 5.5 at `high` as the optional cross-family review. Luna-authored work is reviewed by GPT-6.2 Sol at `high` (same family, labelled so). Fable is never selected. A `sev:1` epic under Core is still orchestrated by GPT-6.2 Sol, as before. Fan-out follows the work with no artificial Core cap; actual harness and machine limits still apply. Report same-family review honestly and complete accepted work without waiting for Claude. This exception does not change task scope, evidence requirements, or authorization to send, publish, merge or deploy. All other runs retain their existing routing defaults.
+Keep Claude Code’s normal `/conductor` routing. Only explicit `conductor-core` runs use the Codex workflow. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. GPT-6.3 Astra at `high` leads and may dispatch multiple Gemini 4 Neon workers, Opus or another Codex worker as needed. A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
 <!-- /conductor-core-profile -->
 
 <!-- conductor-claude-profile -->
