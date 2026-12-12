@@ -97,13 +97,13 @@ Return your proposal in this exact structure:
 
 Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 file:
 
-1. **Randomize labels every run:** Randomly permute the surviving proposals into `Proposal A`, `Proposal B`, `Proposal C` (and `Proposal D` if Fable was seated). Never keep a fixed order like "A is always Gemini".
-2. **Store mapping privately:** Write `$RUN_DIR/mapping.json` (e.g. `{"A": "gpt-6.2-sol", "B": "gemini-4-neon-high", "C": "claude-opus-5.5"}`) and **do not pass it to any Round 2 delegate**.
+1. **Randomize labels every run:** Randomly permute the surviving proposals into `Proposal A`, `Proposal B`, `Proposal C`, `Proposal D` (for the default 4-seat Mode B panel: Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2; `A`–`C` when running 3 seats). Never keep a fixed order like "A is always Gemini".
+2. **Store mapping privately:** Write `$RUN_DIR/mapping.json` (e.g. `{"A": "gpt-6.3-astra", "B": "gemini-4-neon-high", "C": "claude-opus-5.5", "D": "claude-fable-5.2"}`) and **do not pass it to any Round 2 delegate**.
 3. **Strip all identity cues from proposal bodies:**
    - Remove CLI wrapper banners (`--- Claude Response ---`, `--- End Claude Response ---`, `ask-gemini: path=subscription`, Codex session headers/footers).
-   - Remove any mention of model names (`Gemini`, `Claude`, `Opus`, `Fable`, `Codex`, `GPT`, `Sol`, `Anthropic`, `OpenAI`, `Google`).
-   - Remove scratch file paths that contain provider names (`r1-gemini.md`, `r1-opus.md`, `r1-sol.md`).
-   - Normalize top-level headings so every proposal uses the exact same `## Proposal A` / `## Proposal B` / `## Proposal C` skeleton.
+   - Remove any mention of model names (`Gemini`, `Neon`, `Claude`, `Opus`, `Fable`, `Codex`, `GPT`, `Astra`, `Sol`, `Anthropic`, `OpenAI`, `Google`).
+   - Remove scratch file paths that contain provider names (`r1-gemini.md`, `r1-astra.md`, `r1-sol.md`, `r1-opus.md`, `r1-fable.md`).
+   - Normalize top-level headings so every proposal uses the exact same `## Proposal A` / `## Proposal B` / `## Proposal C` / `## Proposal D` skeleton.
 4. **Preserve technical substance verbatim:** Never rewrite, soften, or editorialize a model's technical claims, code citations, or tradeoffs while anonymizing.
 
 ---
@@ -131,17 +131,20 @@ Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 fil
 ### Proposal C
 <sanitized text>
 
+### Proposal D (omit if running 3 seats)
+<sanitized text>
+
 ## Instructions
 
 Evaluate ALL proposals strictly on technical merit, codebase evidence, and operational safety. Verify contested `file:line` claims directly in the repository before criticizing or endorsing them.
 
 Return your peer review in this exact structure:
-1. **Proposal-by-Proposal Critique:** For each of Proposal A, B, C:
+1. **Proposal-by-Proposal Critique:** For each proposal (`A`, `B`, `C`, and `D` if present):
    - **Strongest insight:** What it got right that others missed.
    - **Concrete flaws / blind spots:** Specific technical gaps, false assumptions, or edge cases (cite `file:line`).
    - **Vote:** Exactly one of `ENDORSE`, `ENDORSE WITH AMENDMENTS`, or `OBJECT`.
    - **Required amendments or blocking objection:** Mandatory if voting `ENDORSE WITH AMENDMENTS` or `OBJECT`.
-2. **Ranking:** Strict order (`1st`, `2nd`, `3rd`) with a 1-sentence reason for #1 over #2.
+2. **Ranking:** Strict order (`1st`, `2nd`, `3rd`, `4th`) with a 1-sentence reason for #1 over #2.
 3. **Recommended Synthesis (optional):** Only if combining specific parts of two proposals is strictly stronger than any single proposal — state the exact boundary cleanly without kitchen-sinking.
 ```
 
@@ -154,17 +157,23 @@ After unmasking `$RUN_DIR/mapping.json` and independently checking contested cit
 ```markdown
 ## Council Consensus Verdict — <Topic>
 
-- **Quorum:** `3/3 families` *(or `DEGRADED (2/3 families — <provider> UNAVAILABLE: <reason>)`)*
+- **Quorum:** `3/3 families (4 seats: Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2)` *(or `3/3 families (3 seats)` / `DEGRADED (2/3 families — <provider> UNAVAILABLE: <reason>)`)*
 - **Status:** `CONSENSUS` | `CONSENSUS WITH AMENDMENTS` | `SPLIT — DECISION NEEDED`
 - **Commit Evaluated:** `<HEAD_SHA>`
 
 ### Unmasked Mapping & Vote Matrix
 
-| Proposal | Author Model | Gemini 4 Neon (`high`) | Claude Opus 5.5 (`high`) | GPT-6.2 Sol (`high`) |
-|---|---|---|---|---|
-| **Proposal A** | `<model>` | `<VOTE> (#rank)` | `<VOTE> (#rank)` | `<VOTE> (#rank)` |
-| **Proposal B** | `<model>` | `<VOTE> (#rank)` | `<VOTE> (#rank)` | `<VOTE> (#rank)` |
-| **Proposal C** | `<model>` | `<VOTE> (#rank)` | `<VOTE> (#rank)` | `<VOTE> (#rank)` |
+> **Verdict:** <1-line plain-English headline — who won or tied, whether proposals are merged, and any rejected proposal or notable self-vote.>  
+> *Legend: `✅` Endorse · `🟡` Endorse w/ edits · `❌` Object · `*` self-vote · `Avg Rank` = mean rank across voting seats (1.0 best, lower is better)*
+
+| Result | Proposal (Author) | Gemini | Astra | Opus | Fable | Avg Rank |
+|---|---|---:|---:|---:|---:|---:|
+| **🏆 Winner** | **B — Astra:** <tight 1-line summary of core direction> | ✅ `#1` | ✅ `#1`* | 🟡 `#2` | 🟡 `#1` | **1.3** |
+| **2nd** | **C — Opus:** <tight 1-line summary of core direction> | 🟡 `#2` | 🟡 `#2` | 🟡 `#1`* | 🟡 `#2` | **1.8** |
+| **3rd** | **D — Fable:** <tight 1-line summary of core direction> | 🟡 `#3` | 🟡 `#3` | 🟡 `#3` | 🟡 `#3`* | **3.0** |
+| **❌ Rejected (3/4)** | **A — Gemini:** <tight 1-line summary of core direction> | ❌ `#4`* | ❌ `#4` | ❌ `#4` | 🟡 `#4` | **4.0** |
+
+*(Table rules: sort rows from lowest/best `Avg Rank` to highest/worst, placing `OBJECT`-rejected proposals at the bottom; use **🏆 Tied #1** when two proposals tie on `Avg Rank` and both are merged; use short model headers `Gemini`, `Astra` (or `Sol`), `Opus`, `Fable` matching the seated models; keep every vote cell single-line with `✅` / `🟡` / `❌` + `` `#rank` `` + optional `*` for self-votes instead of wrapping `ENDORSE WITH AMENDMENTS`; compute `Avg Rank` to 1 decimal place across voting seats, excluding `UNAVAILABLE` seats. Keep full model + effort strings in the **Quorum** header above.)*
 
 ### Adopted Consensus Plan
 - **Core direction:** <clear 2–4 line summary of winning proposal / synthesis>
@@ -183,4 +192,4 @@ After unmasking `$RUN_DIR/mapping.json` and independently checking contested cit
 <1 concrete next action — e.g., proceed to `/conductor-gemini` implementation, run a falsification experiment first, or wait for Ivan's call on Dissent #1>
 ```
 
-For major irreversible architecture calls, render this Verdict & Dissent Ledger as a self-contained HTML report under `<repo>/.conductor/reports/<YYYY-MM-DD-council-slug>.html` following [../../conductor/references/report-design.md](../../conductor/references/report-design.md), publish with `~/bin/report-link.py`, and hand Ivan the verified Bench URL labelled **private — Tailscale access required**.
+For major irreversible architecture calls, render this Verdict & Dissent Ledger (preserving the same sorted-by-outcome vote matrix, compact verdict badges, self-vote markers, and `Avg Rank` total column) as a self-contained HTML report under `<repo>/.conductor/reports/<YYYY-MM-DD-council-slug>.html` following [../../conductor/references/report-design.md](../../conductor/references/report-design.md), publish with `~/bin/report-link.py`, and hand Ivan the verified Bench URL labelled **private — Tailscale access required**.
