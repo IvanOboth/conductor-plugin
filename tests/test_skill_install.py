@@ -137,7 +137,12 @@ class SkillInstallTest(unittest.TestCase):
         links = re.findall(r'\]\((\.\./[^)]+)\)', core.read_text())
         self.assertTrue(links)
         for link in links:
-            self.assertTrue((core.parent / link).is_file(), link)
+            path, _, fragment = link.partition('#')
+            target = core.parent / path
+            self.assertTrue(target.is_file(), link)
+            if fragment:
+                headings = re.findall(r'^## (.+)$', target.read_text(), re.M)
+                self.assertIn(fragment, [h.lower().replace(' ', '-') for h in headings], link)
         shared = core.parent / '../conductor/SKILL.md'
         self.assertIn(str(prefix / 'conductor/conductor-report.py'), shared.read_text())
         self.assertNotIn('${CLAUDE_PLUGIN_ROOT}/scripts', shared.read_text())

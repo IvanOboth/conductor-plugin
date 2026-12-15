@@ -32,7 +32,7 @@ From a Codex parent, dispatch every family subscription-cleanly:
 ```bash
 # Cross-family diff review of Astra-authored work via Antigravity / Gemini 4 Neon (Google AI Ultra)
 ask-gemini -m gemini-4-neon-high --no-fallback --context <order.md> --output <scratchpad>/neon-review.md \
-  "Review the diff against the acceptance criteria in the context file. Read-only: do not edit files. List only merge-blocking defects: file:line, why it is wrong, and how to show it fails."
+  "Review the diff against the acceptance criteria in the context file. Read-only: do not edit files. Check architecture and business logic. Give file:line and a realistic failing case for each blocker. Separate first-round Design guidance from the verdict."
 
 # Writable performance / dead-code / refactor / high-stakes writing lane via Gemini 4 Neon
 ask-gemini -m gemini-4-neon-high --no-fallback --write --context <order.md> --output <scratchpad>/neon-lane.md \
@@ -40,11 +40,11 @@ ask-gemini -m gemini-4-neon-high --no-fallback --write --context <order.md> --ou
 
 # Cross-family diff review or taste pass via Claude Opus 5.5 (Claude subscription; pin effortLevel=high against altered shells)
 CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus --context <order.md> \
-  "Review the diff against the acceptance criteria in the context file. List only merge-blocking defects: file:line, why it is wrong, and how to show it fails." > <scratchpad>/opus-review.md
+  "Review the diff against the acceptance criteria in the context file. Check architecture and business logic. Give file:line and a realistic failing case for each blocker. Separate first-round Design guidance from the verdict." > <scratchpad>/opus-review.md
 
 # Mechanical runtime / computer-use QA via GPT-6.2 Sol (ChatGPT Pro — lower burn, 500K window)
 ask-codex -m gpt-6.2-sol --effort high --context <verify-order.md> --output <scratchpad>/sol-verify.md \
-  "Run the runtime verification steps and assertions in the context file and write evidence to the specified paths."
+  "Try a realistic counterexample for each changed business rule. Run the runtime verification steps and assertions in the context file and write evidence to the specified paths."
 ```
 
 Use the harness's real concurrency and completion mechanisms. Only the Claude harness has Claude Agent/Workflow APIs; Antigravity has `invoke_subagent` / `run_workflow`; Codex has native `multi_agent_v2` collaboration agents plus background shell processes (`ask-gemini`, `ask-claude`, `ask-codex`). Orca supplies terminals and worktrees, not model selection. One owner per writable file, mutable fixture, browser or device; serialize overlapping writes or isolate worktrees. Preserve existing dirty changes and stop only owned processes.
@@ -53,7 +53,7 @@ Use the harness's real concurrency and completion mechanisms. Only the Claude ha
 
 After scouting, choose the team automatically. The user can simply say `$conductor` and give the goal. Keep small or tightly coupled edits in the parent. For independent backend modules, infrastructure, tests, performance work or refactors, prefer **one or more standalone Neon workers** in parallel. “Use Neon” assigns suitable work to Neon. “Use a Neon team” or “Neon fleet” prefers Neon for all independent implementation. Respect explicit model limits, including “Astra and Neon only”. Report a blocked required assignment instead of silently substituting another model.
 
-Keep planning, integration and acceptance with the Codex parent. Add Opus for a surgical edit or an independent critique where it helps. Give another Astra a separate architecture, migration or UI slice when warranted. No standing requirement to involve every provider. For Neon or Opus code, use a fresh Sol reviewer at `high` or another independent family. Split review by author on mixed diffs. Never count the parent integrating a worker’s patch as independent review.
+Keep planning, integration and acceptance with the Codex parent. Add Opus for a surgical edit or an independent critique where it helps. Give another Astra a separate architecture, migration or UI slice when warranted. No standing requirement to involve every provider. For Neon or Opus code, use a fresh GPT-6.3 Astra reviewer at `high` with the [senior code review](../conductor/SKILL.md#senior-code-review) instructions. Split review by author on mixed diffs. Never count the parent integrating a worker’s patch as independent review.
 
 For each parallel Neon writer, choose a unique branch and separate order, report and JSON paths. Run each command as a separate background job from the same repo at the agreed committed base. Example for one worker with shell variables set by the parent:
 
@@ -80,12 +80,13 @@ Wait for each job and check its exit, report, branch, dirty files and diff again
 | Long-horizon autonomous build / hill-climbing / fleet babysitting (opt-in only) | `gpt-6.3-astra` | `persistent` (or `ultra` for subagent fan-out) — ONLY when explicitly authorized with a time budget; drains Pro weekly quota rapidly, never default |
 | Runtime replay, screen-dependent QA, computer use, log tracing, routine exploration | `gpt-6.2-sol` | `high` — 500K context window, lower Pro quota burn than Astra, proven on OSWorld & runtime mechanics |
 | Ops, runbooks, business-workflow automation, routine sweeps | `gpt-6.2-sol` | `high` — keeps Pro quota free for heavy Astra lanes |
-| Cross-family diff review of GPT-6.3 Astra-authored work | `gemini-4-neon-high` (`ask-gemini --no-fallback`) and/or `opus` (`ask-claude --plan -m opus`) | `high` — genuine cross-family review (`cross-family (Gemini)` / `cross-family (Opus)`); only if both Gemini and Claude are unavailable, fall back to a separate fresh-context `gpt-6.2-sol` (`same-family, fresh context`) or `gpt-6.3-astra` (`same-model, fresh context`, strictly blocking-only + Round-2 stop) |
-| Diff review of Luna- or Sol-authored work | `gemini-4-neon-high` (`cross-family (Gemini)`) or `gpt-6.2-sol` / `gpt-6.3-astra` separate reviewer (`same-family`) | `high` — if Astra reviews, enforce strict blocking-only prompt + Round-2 stop to prevent plausible-non-issue nit loops |
+| Cross-family diff review of GPT-6.3 Astra-authored work | `gemini-4-neon-high` (`ask-gemini --no-fallback`) and/or `opus` (`ask-claude --plan -m opus`) | `high` — genuine cross-family review (`cross-family (Gemini)` / `cross-family (Opus)`); only if both Gemini and Claude are unavailable, fall back to a separate `gpt-6.3-astra` (`same-model, fresh context`, strictly blocking-only + Round-2 stop) |
+| Diff review of Claude- or Gemini-authored code | `gpt-6.3-astra` | `high` in fresh context, labelled `cross-family (Astra)` |
+| Diff review of Luna- or Sol-authored work | Gemini 4 Neon or Opus 5.5 | `high`. If both are unavailable, a separate Astra review is `same-family` |
 | Surgical existing-codebase slices (optional cross-family offload) | `opus` (`ask-claude --accept-edits -m opus`) | `high` — exclusive file ownership only, when Claude quota is available |
 | Exact mechanical edits with anchors; intake packets, classification or extraction over many items | `gpt-6-luna` | `high` — cents per task; a stronger model reads the output before anything acts on it; Luna never reviews |
 
-**GPT-6.3 Astra owns Core and is the primary Codex builder & designer** (12 Dec 2026; it replaced GPT-6.2 Sol as the Core orchestrator and builder while **GPT-6.2 Sol stays in routing** for fast runtime/computer-use QA, exploration, and low-burn sweeps, keeping Ivan's Pro quota healthy). Unlike GPT-6.2 Sol (whose weak spots were code writing and UI taste), GPT-6.3 Astra is a top-tier builder and visual/SVG/3D designer — **but** it still inherits two real limits that shape Core's cross-family routing: (1) on code reviews it can flag plausible-sounding non-issues and trigger death loops (so prefer **Gemini 4 Neon** or **Opus 5.5** to review Astra's diffs, and keep strict blocking-only + Round-2 stop whenever Astra reviews), and (2) **Gemini 4 Neon** still beats Astra on deep performance chasing and aggressive dead-code deletion. Luna is a worker tier only and never reviews. A Luna lane whose work turns out ambiguous or stateful goes back to the parent for re-routing to GPT-6.3 Astra (or GPT-6.2 Sol).
+**GPT-6.3 Astra** leads Core, builds, designs and reviews other families’ work. Sol handles runtime checks, exploration and routine sweeps. Prefer Gemini for deep performance work and dead-code removal. Return ambiguous or stateful Luna tasks to the parent for reassignment.
 
 **Critical** means any of: it deploys to production or changes production data; auth, payments, money or personal data; a schema or data migration; anything hard to reverse; a client-facing deliverable (proposal, deck, flagship UI surface); or the routing or agent configuration itself. Everything else is routine.
 
@@ -100,6 +101,8 @@ Escalate when a concrete unresolved problem warrants it, using supported effort 
 ## Fan-out follows the work
 
 Ivan's instruction, 14 September 2026: do not artificially restrict Core's capability to conserve Claude-style quota. There is **no Core worker-count cap, two-worker default, token ceiling, or fixed Opus-call allowance**. Honor explicit user budgets and real harness, provider and machine limits.
+
+Follow the shared [parallel capacity rule](../conductor/SKILL.md#sizing-the-fan-out). Use live slots and queue overflow. A list of 12 or 15 independent assignments is valid.
 
 Scout the task yourself with file reads, searches and commands. Fan out over a known work-list, not to discover the work-list. Each worker must return a concrete artifact and acceptance evidence. Small single-command work stays inline because an agent would add overhead, not because the run needs to stay small.
 
@@ -131,7 +134,7 @@ Queue what exceeds available concurrency instead of dropping it, and continue th
 
 Wait using the harness's real completion mechanism: a Codex parent resumes a running tool session with its wait/poll API; a Claude parent is re-invoked on completion and should not poll. Do useful independent work meanwhile. A timeout or lost output does not prove a mutation or a provider job failed — inspect before replacing a worker.
 
-**3. Verify.** Relevant project checks and independent runtime assertions establish behavior; a worker's prose does not. Route the adversarial pass to a separate reviewer, with the requirements and the final diff in fresh context, never the author's verdict. GPT-6.3 Astra-authored work goes first to **Gemini 4 Neon** (`ask-gemini -m gemini-4-neon-high --no-fallback`, read-only, `cross-family (Gemini)`) and/or **Opus 5.5 (`high`)** (`ask-claude --plan -m opus`, `cross-family (Opus)`) for genuine cross-family review; only when neither Gemini nor Claude is available does it fall back to a separate fresh-context `gpt-6.2-sol` (`same-family, fresh context`) or `gpt-6.3-astra` (`same-model, fresh context`, strictly blocking-only + Round-2 stop). Luna- or Sol-authored work goes to Gemini 4 Neon (`cross-family (Gemini)`) or a separate `gpt-6.2-sol` reviewer (`same-family`). Runtime and computer-use checks run on **GPT-6.2 Sol at `high`** (lower burn, 500K window), and Luna never takes this step. Label coverage honestly per the policy below.
+**3. Verify.** Use the [review policy](#review-and-acceptance) below. Run relevant project checks and independent runtime assertions. GPT-6.2 Sol at `high` handles runtime and computer-use checks. Luna never verifies.
 
 **4. Review and integrate — parent.** Read the diff, the artifacts and the actual verification output before accepting anything. Send rejected work back as a revised order stating what was wrong and what correct looks like. Merge the lanes yourself, resolve conflicts yourself, and run the gates the change actually calls for. Checkpoint completed artifacts, remaining work, actual launch settings and outstanding state changes at useful boundaries.
 
@@ -168,9 +171,11 @@ Claude unavailability does not create an approval gate or block otherwise accept
 
 ## Review and acceptance
 
-The implementing worker's self-report is a claim. The orchestrator reads the diff, relevant artifacts and actual verification output before acceptance. Use a separate reviewer for substantive work, with the requirements and final diff in fresh context: for GPT-6.3 Astra-authored work, prefer **Gemini 4 Neon** (`cross-family (Gemini)`) and/or **Opus 5.5 (`high`)** (`cross-family (Opus)`); fall back to a separate fresh-context `gpt-6.2-sol` (`same-family, fresh context`) or `gpt-6.3-astra` (`same-model, fresh context`, blocking-only + Round-2 stop) only when neither other family can run. Avoid feeding the reviewer the author's verdict as the answer. The reviewer should seek counterexamples, missing requirements and unsupported evidence. Recheck after fixes when the findings or changed scope warrant it.
+Use the shared [senior code review](../conductor/SKILL.md#senior-code-review) instructions. For Claude or Gemini code dispatch a separate Astra at `high` in fresh context (`cross-family (Astra)`). For GPT code use Gemini or Opus. Only if both are unavailable and the project permits it may a separate Astra review GPT work. Label the actual coverage. A required different-family check stays open until it runs.
 
-Keep review coverage precise: `cross-family (Gemini)` for a Gemini 4 Neon review of GPT work, `cross-family (Opus)` for an Opus 5.5 review of GPT work, `cross-family (Gemini + Opus)` when both ran, `same-family` for a GPT-6.2 Sol review of Astra or Luna work, `same-model, fresh context` for a separate Astra review of Astra work (or Sol of Sol), and `orchestrator-only` for inline work without a separate reviewer. Different effort levels do not create different model families. An optional Opus design critique does not turn the entire implementation into cross-family-reviewed code; name what it covered.
+Split mixed diffs by author, including integration changes. The parent checks architecture and business logic across the assembled result and reports useful **Design guidance** separately from blockers. Never count that read as independent review.
+
+Keep review coverage precise: `cross-family (Gemini)` for a Gemini 4 Neon review of GPT work, `cross-family (Opus)` for an Opus 5.5 review of GPT work, `cross-family (Gemini + Opus)` when both ran, `same-family` for a GPT-6.3 Astra review of Sol or Luna work, `same-model, fresh context` for a separate Astra review of Astra work, and `orchestrator-only` for inline work without a separate reviewer. Different effort levels do not create different model families. An optional Opus design critique does not turn the entire implementation into cross-family-reviewed code; name what it covered.
 
 Relevant project checks and independent runtime assertions establish behavior; review prose and screenshots alone do not prove correctness. For UI, GPT-6.3 Astra can design and build strong UI, SVGs, and interactive surfaces against the design system and visual references (banning its repetitive `1/2/3` and corner-pill patterns), while GPT-6.2 Sol runs mechanical runtime verification; add an Opus 5.5 or Gemini 4 Neon visual review on flagship surfaces when available and label what it covered honestly.
 
