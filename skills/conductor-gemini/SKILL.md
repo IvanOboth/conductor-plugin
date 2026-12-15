@@ -108,10 +108,6 @@ Cross-family CLI invocations (see [references/codex-cli.md](../conductor/referen
 ask-codex -m gpt-6.3-astra --effort high --worktree lane/<slug> --context <order.md> --output <scratchpad>/astra-build.md \
   "Execute this work order on the worktree branch. Commit your changes and return files changed, verification evidence, and anything unconfirmed."
 
-# Critical / architectural cross-family diff review via GPT-6.3 Astra (strict anti-nit guardrail)
-ask-codex -m gpt-6.3-astra --effort high --context <order.md> --output <scratchpad>/astra-review.md \
-  "Review the diff against the acceptance criteria in the context file. Do not edit files. List ONLY proven merge-blocking defects: file:line, concrete bug, and exact reproduction/proof. Zero speculative, plausible-but-unverified, or style nits."
-
 # Review Gemini code in fresh context. Include the shared senior code review instructions in the order.
 ask-codex -m gpt-6.3-astra --effort high --context <order.md> --output <scratchpad>/astra-review.md \
   "Review code, architecture and business logic against the order. Do not edit files. Give a verdict and proven blockers with file:line and a failing case. Separate non-blocking Design guidance in round 1. State material gaps."

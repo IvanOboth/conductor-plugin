@@ -294,8 +294,7 @@ explicitly on every call.
 ("Done means: …"). Do not add "think carefully" instructions, and never ask it to write its
 reasoning out in the reply; effort is the control. On tasks spread across mail, documents,
 sheets or records, tell it to look through the relevant sources before it changes
-anything. For review: "List only problems that block merge: file, line, why it is wrong,
-and how to show it fails." For a fan-out, put a time budget in the order ("aim to finish
+anything. For review: "Check architecture and business logic. Give file:line, impact and proof for each blocker. Separate first-round Design guidance from the verdict. Mark anything unconfirmed." For a fan-out, put a time budget in the order ("aim to finish
 within 20 minutes"), set somewhat above what you want spent, and keep your own timeout;
 also give a fan-out cap. Treat a text-only ending as a report, not proof the work is done:
 check its work-list and name the open items when you send it back.

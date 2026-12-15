@@ -105,6 +105,11 @@ class ActiveRoutingTests(unittest.TestCase):
                 self.assertNotIn('gpt-6.2-sol', text)
                 self.assertIn('ask-codex -m gpt-6.3-astra --effort high --clean', text)
         gemini = (ROOT / 'skills/conductor-gemini/SKILL.md').read_text()
+        self.assertEqual(gemini.count('--output <scratchpad>/astra-review.md'), 1)
+        for file in ('CLAUDE.md', 'AGENTS.md'):
+            instructions = (ROOT / 'team-config' / file).read_text()
+            self.assertIn('Separate first-round Design guidance from the verdict', instructions)
+            self.assertNotIn('List only problems that block merge', instructions)
         for row in ('Routine cross-family diff review', 'Critical / architectural cross-family diff review'):
             self.assertRegex(gemini, row + r'[^|]*\| GPT-6\.3 Astra')
         core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
