@@ -78,7 +78,7 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertFalse(any(p.search(kept) for p in PRESCRIBES_OLD_SOL))
         self.assertTrue(HISTORY_MARKER.search(kept))
 
-    def test_conductor_routes_to_gpt_6_2_sol_and_gemini(self):
+    def test_conductor_routes_to_astra_sol_and_gemini(self):
         text = re.sub(r'\s+', ' ', SKILL.read_text())
         self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
@@ -87,7 +87,29 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertRegex(text, r'Writing \(high stakes\)\s*\|\s*Gemini 4 Neon')
         self.assertIn('no personal-data or vault restrictions', text)
         self.assertNotRegex(text, r'vault runs skip Gemini|client personal-data runs[^|.\n]*skip Gemini|never on client personal-data|never client personal-data')
-        self.assertRegex(text, r'[Ss]hadow review \(trial\)')
+        self.assertRegex(text, r'Diff review .*?\| GPT-6\.3 Astra')
+        self.assertIn('independent runtime verifier (normally Sol', text)
+
+    def test_senior_review_and_capacity_across_profiles(self):
+        shared = SKILL.read_text()
+        self.assertIn('Guidance never blocks merge', shared)
+        self.assertIn('12 free slots, start 12', shared)
+        for name in ('conductor-core', 'conductor-gemini', 'codex-review'):
+            text = (ROOT / 'skills' / name / 'SKILL.md').read_text()
+            self.assertIn('../conductor/SKILL.md#senior-code-review', text)
+            self.assertIn('Design guidance', text)
+            if name != 'codex-review':
+                self.assertIn('#sizing-the-fan-out', text)
+                self.assertIn('queue overflow', text)
+            else:
+                self.assertNotIn('gpt-6.2-sol', text)
+                self.assertIn('ask-codex -m gpt-6.3-astra --effort high --clean', text)
+        gemini = (ROOT / 'skills/conductor-gemini/SKILL.md').read_text()
+        for row in ('Routine cross-family diff review', 'Critical / architectural cross-family diff review'):
+            self.assertRegex(gemini, row + r'[^|]*\| GPT-6\.3 Astra')
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertIn('Claude- or Gemini-authored code | `gpt-6.3-astra`', core)
+        self.assertIn('For GPT code use Gemini or Opus', core)
 
     def test_no_active_file_restricts_gemini_on_client_personal_data(self):
         banned = re.compile(
