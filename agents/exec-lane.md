@@ -1,9 +1,9 @@
 ---
 name: exec-lane
 description: >-
-  Conductor's default execution lane (Opus 5.5 at high effort). Use for well-specified
-  implementation, refactors, migrations, terminal/CI/infra work, and test authoring. Use
-  design-lane for taste-critical surfaces, bulk-lane for mechanical sweeps, and an Agent or
+  Opus 5.5 at high effort for targeted existing-code edits, Claude-only implementation
+  and fallback when Neon cannot take an independent slice. Use
+  design-lane for routine visual work, bulk-lane for exact mechanical sweeps, and an Agent or
   Workflow lane at medium effort for volume writing.
 model: opus
 effort: high

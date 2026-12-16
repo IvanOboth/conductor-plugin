@@ -1,21 +1,21 @@
 ---
 name: codex-computer-use
-description: Ask Codex (GPT-6.2 Sol) to run local app verification that needs computer use — launching apps, driving a browser or simulator, capturing screenshots, or any independent runtime inspection outside Claude's current context. This is how GPT-6.2 Sol is invoked for computer-use verification. Use when the user asks Claude to have Codex or GPT-6.2 Sol test a flow, verify UI behavior, inspect a running app, capture screenshots, or report confirmation and feedback about implemented behavior. Do NOT use for ordinary code reading, typechecking, linting, or tests Claude can run directly.
+description: Ask GPT-6.3 Astra to verify Neon-built changes independently, run native apps, drive a simulator or use Codex computer-use tools. Use when explicitly asked for Codex UI verification or evidence.
 ---
 
 # Codex Computer Use
 
-Use Codex as a separate **local verification agent** when the task needs real UI interaction, screenshots, simulator/browser/device state, or an independent runtime check outside Claude's current context. Codex (GPT-6.2 Sol since 20 Nov 2026; GPT-6.1 Sol replaced GPT-6 Astra here on 29 Sep 2026) drives your machine with `-m gpt-6.2-sol --effort high` for every run. On OpenAI's 29 Sep charts (vendor-reported, via Vellum), GPT-6.1 Sol at `max` scored 71.4% on OSWorld 2.0 at about \$1.30 per task, against Astra `max`'s 73.5% at about \$9.30, about a seventh of the cost; the `high` figure is not published. It needs Codex CLI 0.170.0 or later, the first CLI that lists `gpt-6.2-sol`. An account home may still default to an older model, so always pass `-m gpt-6.2-sol`. Claude reads back the screenshots and report and decides whether the behavior is right.
+Use a fresh `ask-codex -m gpt-6.3-astra --effort high` for independent checks of Neon-built changes, explicit Codex verification or tools that require Codex. For ordinary web, CLI and log verification, follow the [Neon runtime route](../conductor/SKILL.md#runtime-verification). The orchestrator reads the actual results and evidence. Keep verification separate from code review. Never count same-family execution as independent cross-family review.
 
 Do **not** reach for this for ordinary code reading, typechecking, linting, or tests Claude can run itself — those are cheaper inline. This is for when *seeing the running thing* is the acceptance test.
 
 Launching apps, simulators, or browsers to verify the requested work is fine without asking. Ask first only if the run could disrupt the user's environment beyond that — closing their apps, changing system settings, or acting on real accounts or data.
 
-For native Android/iOS QA, read [mobile-app-testing](../mobile-app-testing/SKILL.md) and use its device, authentication, evidence and cleanup workflow. Route the bounded run to `gpt-6.2-sol` at `high`, or execute directly when GPT-6.2 Sol already owns it. Mobile Next supports compatible virtual and physical targets; a mobile-sized web view is separate evidence.
+For native Android/iOS QA, read [mobile-app-testing](../mobile-app-testing/SKILL.md) and use its device, authentication, evidence and cleanup workflow. Route the bounded run to `gpt-6.3-astra` at `high`, or execute directly when GPT-6.3 Astra already owns it. Mobile Next supports compatible virtual and physical targets; a mobile-sized web view is separate evidence.
 
 ## Three ways Codex does computer use
 
-1. **Headless shell (default).** `codex exec` / `ask-codex` runs non-interactively and does computer use *through the shell*: `open -a`, `xcrun simctl` / Simulator, `agent-browser` or Playwright to drive a real browser, `screencapture` for pixels, `lsof`/`ps` to inspect a running server, `curl` against a local port. Scriptable, isolated, cheap — still the first choice for anything web, CLI, or simulator. Codex also carries the Playwright MCP (`mcp__playwright__browser_*`) headlessly, so it can drive an isolated browser without `agent-browser` at all; `ask-codex` starts it only with `--browser`, while a direct `codex exec` keeps it on. **Choose evidence first:** follow the installed Conductor skill’s evidence gate. Record video only when an application has changed and the recording demonstrates testing of that change. Static reports, research and skill edits use screenshots or command evidence. For selected web recordings, follow Conductor’s installed-version-aware Browser video evidence procedure; the work order names the output path and assertions. This rung also runs on a **headless Linux server** (`ssh <host> codex exec …`, agent-browser + Playwright MCP) — rungs 2 and 3 below are macOS-only, and so is the iOS Simulator; Android runtime selection is covered by mobile-app-testing.
+1. **Headless shell (default).** `codex exec` / `ask-codex` runs non-interactively and does computer use *through the shell*: `open -a`, `xcrun simctl` / Simulator, `agent-browser` or Playwright to drive a real browser, `screencapture` for pixels, `lsof`/`ps` to inspect a running server, `curl` against a local port. Scriptable, isolated, cheap — the first choice within a Codex verification order. Codex also carries the Playwright MCP (`mcp__playwright__browser_*`) headlessly, so it can drive an isolated browser without `agent-browser` at all; `ask-codex` starts it only with `--browser`, while a direct `codex exec` keeps it on. **Choose evidence first:** follow the installed Conductor skill’s evidence gate. Record video only when an application has changed and the recording demonstrates testing of that change. Static reports, research and skill edits use screenshots or command evidence. For selected web recordings, follow Conductor’s installed-version-aware Browser video evidence procedure; the work order names the output path and assertions. This rung also runs on a **headless Linux server** (`ssh <host> codex exec …`, agent-browser + Playwright MCP) — rungs 2 and 3 below are macOS-only, and so is the iOS Simulator; Android runtime selection is covered by mobile-app-testing.
 2. **Headless GUI computer use — `node_repl` + `@oai/sky`.** The bundled `computer-use@openai-bundled` plugin registers a `node_repl` MCP server in `~/.codex/config.toml`, and **`codex exec` loads it** — so accessibility-tree reads, clicks, typing, and per-app screenshots of *arbitrary* macOS apps are reachable from a plain Claude shell-out. Verified 2026-08-07: a headless `codex exec -s danger-full-access` bootstrapped `sky`, listed apps, and returned Finder's AX tree plus a PNG. Use it when the target has no CLI and no scriptable surface — a native app, a menu-bar flow, an Xcode/Simulator GUI step, or Chrome under the user's *real* logged-in profile.
 3. **Codex desktop app (`@Computer` / `@AppName`).** The interactive front door to the same engine, at `~/.codex/computer-use/`. Reserve it for flows where a person should watch and intervene mid-run; a headless lane no longer has to hand a task back merely because it is GUI-shaped.
 
@@ -29,22 +29,22 @@ Take the cheapest rung that can prove the assertion: shell first, `sky` when not
 
 **2. Write a self-contained prompt.** Codex does not share Claude's context — spell out how to launch/reach the thing, the exact steps, the assertion, and where to leave artifacts. See *Prompt requirements* below.
 
-**3. Invoke Codex.** Default to `ask-codex` (write access: `workspace-write`, or the account's `danger-full-access` on the bench) so Codex can run shell commands, launch the app, and write screenshots + a report to disk. Pass the model and effort every time: `-m gpt-6.2-sol --effort high`, including flows where the next step depends on reading the screen. Use `xhigh` only as the retry when a `high` run came back thin:
+**3. Invoke Codex.** Default to `ask-codex` (write access: `workspace-write`, or the account's `danger-full-access` on the bench) so Codex can run shell commands, launch the app, and write screenshots + a report to disk. Pass the model and effort every time: `-m gpt-6.3-astra --effort high`, including flows where the next step depends on reading the screen. Use `xhigh` only as the retry when a `high` run came back thin:
 
 ```bash
-ask-codex -m gpt-6.2-sol --effort high --browser --clean "
+ask-codex -m gpt-6.3-astra --effort high --browser --clean "
 <self-contained computer-use prompt — see below>
 Save screenshots to <scratchpad>/verify/ as NN-label.png.
 Write your findings to <scratchpad>/verify/report.md when done.
 "
 ```
 
-Equivalent direct form (the reference invocation): `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -s workspace-write "<prompt>"`. Use `-s danger-full-access` when Codex must act outside the repo working tree — launching a GUI app, or writing screenshots to a scratchpad path — never for acting on real accounts or data.
+Equivalent direct form (the reference invocation): `codex exec -m gpt-6.3-astra -c model_reasoning_effort=high -s workspace-write "<prompt>"`. Use `-s danger-full-access` when Codex must act outside the repo working tree — launching a GUI app, or writing screenshots to a scratchpad path — never for acting on real accounts or data.
 
 For a GUI target, drop to `codex exec` directly — the plugin's `ask-codex` has no flag for full access (it runs `workspace-write`, or the read-only sandbox with `--readonly`), and the lane needs to write screenshots outside the repo. (The bench's `ask-codex` passes no sandbox, so the account's `danger-full-access` applies there, and it refuses `--readonly`.) This is the verified form:
 
 ```bash
-codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -s danger-full-access "Use node_repl + @oai/sky for this. Bootstrap once with:
+codex exec -m gpt-6.3-astra -c model_reasoning_effort=high -s danger-full-access "Use node_repl + @oai/sky for this. Bootstrap once with:
   globalThis.sky = (await import('@oai/sky')).sky;
 <the steps, then the assertion>
 For each state that matters, call sky.get_app_state({ app: '<display name or bundle id>' }), copy the file:// path at state.screenshot.url into <scratchpad>/verify/NN-label.png, and write the verdict to <scratchpad>/verify/report.md.
@@ -70,7 +70,7 @@ A computer-use prompt Codex can execute unsupervised includes:
 - **Where to put artifacts** — screenshot directory (`NN-label.png`) and report path.
 - **What not to touch** — don't submit real forms, don't act on production data, don't close the user's other apps.
 
-Keep it lean otherwise — hand over the target, the steps, and the assertion, then trust GPT-6.2 Sol to drive. Over-specifying every click wastes its run.
+Keep it lean otherwise — hand over the target, the steps, and the assertion, then trust GPT-6.3 Astra to drive. Over-specifying every click wastes its run.
 
 ## Reporting back
 

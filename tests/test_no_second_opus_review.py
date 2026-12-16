@@ -3,7 +3,7 @@
 Opus-authored critical work, `sev:1` items and production data changes get the GPT-6.3 Astra `high` review alone
 (GPT-6.1 Sol until 20 Nov 2026), plus the orchestrator's own read of the diff. No skill, agent, team-config copy
 or README may still run the Opus 5.5 `verify-lane` beside it. Two cases stay: the `verify-lane` reviews critical
-work GPT-6.2 Sol wrote, and when Codex cannot run, Astra's review goes to Gemini 4 Neon and then to a fresh-context
+work GPT wrote, and when Codex cannot run, Astra's review goes to Gemini 4 Neon and then to a fresh-context
 Opus 5.5 reviewer (20 Nov 2026).
 """
 from pathlib import Path
@@ -58,12 +58,12 @@ class NoSecondOpusReviewTests(unittest.TestCase):
 
     def test_the_kept_cases_are_stated(self):
         agent = (ROOT / 'agents/verify-lane.md').read_text()
-        self.assertIn('critical work that GPT-6.2 Sol wrote', re.sub(r'\s+', ' ', agent))
+        self.assertIn('GPT work (cross-family review)', re.sub(r'\s+', ' ', agent))
         self.assertIn('place of the GPT-6.3 Astra review when Astra cannot run', re.sub(r'\s+', ' ', agent))
         agents_md = (ROOT / 'team-config/AGENTS.md').read_text()
-        self.assertIn('GPT-6.2 Sol-authored, critical → the Opus 5.5 `verify-lane` at `high`.', agents_md)
+        self.assertIn('GPT-authored → Gemini or Opus in fresh context.', agents_md)
         claude_md = (ROOT / 'team-config/CLAUDE.md').read_text()
-        self.assertIn('still reviews critical work that GPT-6.2 Sol wrote', claude_md)
+        self.assertIn('can independently review critical GPT work', claude_md)
         self.assertIn('its review goes to Gemini 4 Neon', claude_md)
         self.assertIn('then to Opus 5.5 `high` in a fresh context (`same-model, fresh context`), never to Fable 5.2',
                       claude_md)

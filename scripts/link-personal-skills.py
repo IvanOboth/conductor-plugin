@@ -79,7 +79,7 @@ def main(skill="conductor"):
     except ValueError:
         source_ref = str(source / 'SKILL.md')
     codex_ref = str(Path(source_ref).parent.parent / 'conductor-core/SKILL.md')
-    bootstrap = ('---\nname: conductor\ndescription: Use $conductor for Codex-led orchestration. GPT-6.3 Astra coordinates Gemini 4 Neon workers, Opus and other Codex agents as needed, then integrates and verifies their work.\n---\n\n# Conductor\n\nRead `' + codex_ref + '` now and follow its Codex workflow. Resolve its references from there. Use `' + source_ref + '` for the shared sections it names.\n')
+    bootstrap = ('---\nname: conductor\ndescription: Use $conductor for Codex-led orchestration. GPT-6.3 Astra leads parallel Gemini 4 Neon workers, pairs with Fable for ambitious design and can call Opus. Astra owns integration and acceptance.\n---\n\n# Conductor\n\nRead `' + codex_ref + '` now and follow its Codex workflow. Resolve its references from there. Use `' + source_ref + '` for the shared sections it names.\n')
     titles = {'conductor-gemini': 'Conductor Gemini', 'conductor-core': 'Conductor Core', 'conductor-claude': 'Conductor Claude',
               'council': 'Council', 'mobile-app-testing': 'Mobile app testing', 'verify-skill-create': 'Create a verification skill',
               'verify-skill-maintain': 'Maintain a verification skill', 'feature-map-update': 'Update the feature map',

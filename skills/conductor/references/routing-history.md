@@ -2,6 +2,10 @@
 
 Cold reference for [Conductor](../SKILL.md). The active routing is the skill's **Model routing and lanes** section; this file keeps the dated benchmarks, the retired models and the reasons behind past routing changes, so the skill itself stays short. Nothing here prescribes a model for a new lane: where this file and the skill disagree, the skill wins.
 
+## 16 Dec 2026 — Astra-led teams
+
+Independent implementation, investigations and routine automation moved to Neon. Astra took the Codex seat in both council modes and pairs with Fable for ambitious visual design, with Opus available for a third perspective. Neon replaced Sol for web, CLI and log verification. In one blinded local replay, each model classified 20/20 cases correctly (eight Chromium interactions, six CLI checks and six log assertions, including nine seeded faults). The replay did not cover native devices. Astra handles native or Codex-only tooling and independent verification of Neon changes.
+
 ## 12 Dec 2026: GPT-6.3 Astra joins routing (Conductor Core owner, builder, UI/SVG/3D, opt-in persistent)
 
 GPT-6.3 Astra (`gpt-6.3-astra`, verified live on `codex-cli 0.177.3`) entered routing on 12 Dec 2026 as the **Conductor Core** owner/builder/designer (upgraded from GPT-6.2 Sol, with first-class cross-family dispatch to Antigravity / Gemini 4 Neon via `ask-gemini` and Claude Opus 5.5 via `ask-claude`) and as a first-class heavy builder, migrator, and UI/SVG/3D designer inside **Conductor Gemini** and **Conductor**.

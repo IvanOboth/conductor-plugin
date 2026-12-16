@@ -1,6 +1,6 @@
 ---
 name: design-lane
-description: Conductor's taste lane (Opus 5.5 at high effort). Use for user-facing surfaces where visual quality is the acceptance test — components, layout, visual grammar, copy, API shape. For critical client-facing deliverables or flagship UI surfaces, dispatch Fable 5.2 at high instead.
+description: Opus 5.5 at high effort handles routine UI design or a third perspective on ambitious visual design. Pair Astra with Fable 5.2 first on flagship surfaces. Opus can substitute for Fable. Follow the active profile in Claude-only runs.
 model: opus
 effort: high
 experimental:

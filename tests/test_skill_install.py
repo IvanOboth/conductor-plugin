@@ -32,6 +32,8 @@ class SkillInstallTest(unittest.TestCase):
         self.assertIn(f'Read `{policy}` now', entry)
         self.assertIn('Gemini 4 Neon', entry)
         self.assertIn('Opus', entry)
+        self.assertIn('Fable', entry)
+        self.assertIn('parallel Gemini 4 Neon workers', entry)
         self.assertNotIn('## Report design contract', entry)
         linker.main('conductor-core')
         alias = (codex.parent / 'conductor-core/SKILL.md').read_text()

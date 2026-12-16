@@ -1,8 +1,8 @@
 """Conductor routing and structure (IvanOboth/conductor-plugin#59; Ivan, 20 Nov 2026).
 
-GPT-6.2 Sol (`gpt-6.2-sol`) replaced GPT-6.1 Sol in every role (bench-factory#1176: 15 of 20 known review findings
-caught against 6 of 20, same price), and Gemini 4 Neon (`ask-gemini -m gemini-4-neon-high --no-fallback`) became the
-reviewer when Sol cannot run, before the Opus 5.5 fresh-context fallback. The conductor skill was cut from 116.7 KB
+Astra leads Codex runs, Neon takes independent implementation and runtime checks and Fable pairs with
+Astra for ambitious visual design. Historical routing evidence stays in references/routing-history.md.
+The Conductor skill was cut from 116.7 KB
 to one routing section plus cold `references/` files, so it must stay small and every reference it links must exist.
 The browser-evidence marker block stays in SKILL.md: bench-factory's tools/browser-evidence/install.py copies it.
 """
@@ -78,9 +78,9 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertFalse(any(p.search(kept) for p in PRESCRIBES_OLD_SOL))
         self.assertTrue(HISTORY_MARKER.search(kept))
 
-    def test_conductor_routes_to_astra_sol_and_gemini(self):
+    def test_conductor_routes_to_astra_and_gemini(self):
         text = re.sub(r'\s+', ' ', SKILL.read_text())
-        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
         self.assertIn('`cross-family (Gemini)`', text)
         self.assertIn('`same-model, fresh context`', text)
@@ -88,7 +88,7 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('no personal-data or vault restrictions', text)
         self.assertNotRegex(text, r'vault runs skip Gemini|client personal-data runs[^|.\n]*skip Gemini|never on client personal-data|never client personal-data')
         self.assertRegex(text, r'Diff review .*?\| GPT-6\.3 Astra')
-        self.assertIn('independent runtime verifier (normally Sol', text)
+        self.assertIn('independent runtime verifier (normally Neon', text)
 
     def test_senior_review_and_capacity_across_profiles(self):
         shared = SKILL.read_text()
@@ -146,7 +146,7 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('ask-claude', text)
         self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
         self.assertIn('ask-codex -m gpt-6.3-astra --effort persistent', text)
-        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback --write', text)
         self.assertIn('cross-family (Astra); Opus skipped', text)
         self.assertIn('~/bin/report-link.py', text)
         self.assertIn('A standing instruction from the user, the person you are working for.', text)
@@ -173,8 +173,43 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('codex exec -m <model> -c model_reasoning_effort=<level>', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
         self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus', text)
-        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertIn('Fresh web, CLI or log verifier', text)
+        self.assertIn('git worktree add --detach "$verify_dir" "$candidate_sha"', text)
+        self.assertNotIn('--worktree', text.split('# Fresh web, CLI or log verifier')[1].split('```')[0])
         self.assertIn('never back to Gemini labelled as cross-family', text)
+
+    def test_astra_delegates_by_default_and_adjudicates(self):
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertIn('standalone Neon workers** in parallel by default', core)
+        self.assertIn('--write --worktree "$branch" --base "$base_sha"', core)
+        self.assertIn('Astra adjudicates each finding', core)
+        self.assertIn('only confirmed, in-scope blockers', core)
+        self.assertIn('Astra + Fable 5.2', core)
+        self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable', core)
+        self.assertIn('Opus 5.5 at `high` for a third opinion', core)
+        for name in ('conductor', 'conductor-gemini'):
+            skill = (ROOT / 'skills' / name / 'SKILL.md').read_text()
+            self.assertRegex(skill, r'(?m)^\| [^|]*[Dd]esign [^\n]*Astra[^\n]*Fable')
+        for file in ('CLAUDE.md', 'AGENTS.md'):
+            instructions = (ROOT / 'team-config' / file).read_text()
+            self.assertIn('automatically delegates independent implementation', instructions)
+            self.assertIn('pair Astra with Fable 5.2', instructions)
+
+    def test_retired_sol_and_independent_runtime(self):
+        for name, body in active_files():
+            self.assertNotRegex(body, r'gpt-6\.2-sol|GPT-6\.2 Sol', name)
+        for name in ('conductor', 'conductor-core', 'conductor-gemini'):
+            skill = (ROOT / 'skills' / name / 'SKILL.md').read_text()
+            self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback --write', skill)
+            self.assertIn('Neon-built work requiring independence', skill)
+        for name in ('codex-computer-use', 'mobile-app-testing'):
+            skill = (ROOT / 'skills' / name / 'SKILL.md').read_text()
+            self.assertIn('gpt-6.3-astra', skill)
+        self.assertIn('No source edits or commits', SKILL.read_text())
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertRegex(core, r'Investigation, [^|]*automation and routine sweeps \| `gemini-4-neon-high`')
+        for role in ('Mechanical sweep', 'Investigation and exploration', 'Ops, runbooks', 'Execution'):
+            self.assertRegex(SKILL.read_text(), rf'\| {role}[^|]*\| Gemini 4 Neon')
 
     def test_council_skill_contract(self):
         council_skill = ROOT / 'skills/council/SKILL.md'
@@ -187,7 +222,11 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('Mode B', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
         self.assertIn('ask-codex -m gpt-6.3-astra --effort high', text)
-        self.assertIn('ask-codex -m gpt-6.2-sol --effort high', text)
+        self.assertNotIn('gpt-6.2-sol', text)
+        self.assertNotIn('r1-sol.md', text)
+        self.assertEqual(text.count('--output "$RUN_DIR/r1-astra.md"'), 1)
+        self.assertIn('Gemini 4 Neon + Claude Opus 5.5 + GPT-6.3 Astra', text)
+        self.assertIn('| GPT-6.3 Astra (`high`) | Outcome |', text)
         self.assertIn('ask-claude --plan -m opus', text)
         self.assertIn('ask-claude --plan -m fable', text)
         self.assertIn('Proposal A', text)
