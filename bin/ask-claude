@@ -15,7 +15,7 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo ""
   echo "Options:"
   echo "  --context, -c FILE   Include file contents as context"
-  echo "  --model, -m MODEL    Specify model (sonnet, opus, haiku)"
+  echo "  --model, -m MODEL    Specify model (e.g. opus, fable)"
   echo "  --plan               Use plan mode (read-only analysis)"
   echo "  --accept-edits       Auto-accept file edits"
   echo "  --stream             Stream text output (useful for long responses)"

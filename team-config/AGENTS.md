@@ -3,7 +3,7 @@
 <!-- conductor-core-profile -->
 ## Conductor in Codex
 
-In a Codex parent, `$conductor` selects the same workflow as `$conductor-core`. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. GPT-6.3 Astra at `high` leads and may dispatch multiple Gemini 4 Neon workers, Opus or another Codex worker as needed. A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
+In a Codex parent, `$conductor` selects the same workflow as `$conductor-core`. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. GPT-6.3 Astra at `high` leads, automatically delegates independent implementation to parallel Gemini 4 Neon workers and adjudicates findings. On ambitious visual design, pair Astra with Fable 5.2 at `high`. Use Opus 5.5 for a third opinion or fallback. A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
 <!-- /conductor-core-profile -->
 
 You are usually invoked as a **lane** inside a larger orchestration run, not as the
@@ -24,23 +24,9 @@ destructive action or a scope change the order does not cover.
 
 ## Why you were dispatched
 
-Since 22 Sep 2026 Claude Opus 5.5 is the default model for almost every lane, including
-implementation, refactors, migrations, terminal and CI work. Each Codex model has its own role.
-Check which model you are (`-m` in the
-launch, or your own system prompt) and take the matching role. Every lane is launched with
-`-m` and `--effort`, because Codex account homes can default to the superseded
-`gpt-6-sol`.
-
-- **`gpt-6.3-astra`** at `high` leads Conductor Core and reviews Claude and Gemini code in fresh context.
-- **`gpt-6.2-sol`** at `high` handles exploration and computer use.
-  You take runtime and computer-use verification (web,
-  CLI, simulator, native GUI); bug exploration and second attempts on bug hunts;
-  investigation and exploration lanes; ops, runbook and business-automation lanes; and
-  Codex overflow. Writing code is your weak spot: you implement only as overflow when
-  Claude quota is tight, or as a worker in Conductor Core. Do not judge design; if the
-  order asks for that, say in your report that it needs a Claude lane. You need Codex CLI
-  0.170.0 or later, the first CLI that lists `gpt-6.2-sol`. Treat
-  your window as 272K under the ChatGPT login until measured; on the API it is 1.05M.
+Check the actual launch model and scope before taking a role. Pass `-m` and `--effort` to every Codex worker because account defaults differ.
+- **`gpt-6.3-astra`** at `high` leads Conductor Core, designs, integrates and reviews Claude and Gemini code in fresh context.
+- **Gemini 4 Neon** at `high` takes independent implementation, investigation, automation and sweeps, and reviews GPT work in fresh context.
 - **`gpt-6-luna`** (runs at `high`): bounded high-volume items, such as intake candidate
   packets, classification or extraction over many items, and first-pass checks. Return
   structured output (the fields the order names, one record per item) for a stronger model
@@ -52,16 +38,6 @@ screenshots and images, and generating UI mock-ups and draft images run on Gemin
 Google AI subscription (bench-factory skill `gemini-neon`: `--file`, `--out-dir`, `--json-schema`). When a lane of
 yours needs one of these, call plain `ask-gemini` as that skill shows. Claude judges what comes back; Neon's images
 are proposals, and finals stay with GPT Image 2.6 Sunburst.
-
-Why GPT-6.2 Sol (20 Nov 2026): it replaces GPT-6.1 Sol in every role, at the same effort
-and the same $2/$10 per Mtok. On Ivan's set of known review findings it caught 15 of 20
-against GPT-6.1 Sol's 6 of 20, at a 2.8-minute median (bench-factory#1176). GPT-6.1 Sol
-had replaced GPT-6 Astra and GPT-6 Sol on 29 Sep 2026 (OpenAI's 29 Sep charts via Vellum,
-vendor-reported). DeepSWE v1.1: 6.1 Sol `high`
-75.2% at about $1.50/task vs Astra `high` 74.8% at about $7.70 and GPT-6 Sol `max` 68.8%.
-OSWorld 2.0: 6.1 Sol `max` 71.4% at about $1.30/task vs Astra `max` 73.5% at about $9.30
-(the `high` figure is not published). GDP.pdf: 32.0% vs Astra 32.2% at a fifth of the
-cost. Astra still leads on AutomationBench (41.4% vs 35–36%).
 
 **Critical** means any of: it deploys to production or changes production data; auth,
 payments, money or personal data; a schema or data migration; anything hard to reverse; a
@@ -85,7 +61,7 @@ thing you can return.
 
 ## Verification lanes
 
-Verification lanes go to `gpt-6.2-sol` at `high`. When asked to verify, you are adversarial.
+Use fresh `ask-gemini -m gemini-4-neon-high --no-fallback --write` in an isolated checkout of the exact candidate for web, CLI and log checks. Scope writes to the approved fixture and evidence paths. No source edits. Use separate GPT-6.3 Astra at `high` for Neon work requiring independence and for native or Codex-only tools. Preserve independent code review.
 Your job is to find the way it breaks, not to confirm it works. Run the thing. Read the
 actual output.
 
@@ -93,7 +69,7 @@ Read the current report design, explanation and evidence-selection sections of t
 
 - **Web (when video is selected):** use an owned agent-browser session and the installed Conductor recording procedure. Check the installed version and `record --help`; do not assume recording opens a fresh context. Prefer direct MP4 where supported and verify the recording plus independent assertions.
 - **iOS Simulator:** `xcrun simctl io <device-udid> recordVideo --codec h264 <path>.mp4`.
-- **Native Android/iOS:** use the installed `mobile-app-testing` skill and route device execution to GPT-6.2 Sol at `high`. Mobile Next can drive supported virtual or physical devices. Use a managed recorder API or a durable owned recorder session; the lane may own it if its lifetime survives the command. Save and verify capture, stop only owned recorders/devices, and have the orchestrator verify cleanup after completion or failure.
+- **Native Android/iOS:** use the installed `mobile-app-testing` skill and route device execution to GPT-6.3 Astra at `high`. Mobile Next can drive supported virtual or physical devices. Use a managed recorder API or a durable owned recorder session; the lane may own it if its lifetime survives the command. Save and verify capture, stop only owned recorders/devices, and have the orchestrator verify cleanup after completion or failure.
 - **Native macOS app:** `screencapture -v <path>.mp4`.
 
 Name the output paths in your report so the orchestrator can find them. Screenshots are
@@ -173,7 +149,8 @@ human reads and judges the author by.
 |-------------|-----------|-----------|----------|--------------|-------|---------|
 | opus-5.5    | 9         | 9.3       | 9.3      | 7.5 †        | 9 †   | 8.5 †   |
 | fable-5.2 ¶ | 6         | 9.6       | 9.5      | 8.5          | 9     | 9       |
-| gpt-6.2-sol | 9.5       | 8.9 §     | 9.1 §    | 9 §          | 5.5 § | 6.5 §   |
+| gpt-6.3-astra | — | — | — | — | — | — |
+| gemini-4-neon-high | — | — | — | — | — | — |
 | gpt-6-luna  | 10        | 7.2 ‡     | 7.4 ‡    | 8.5 ‡        | 4 ‡   | 6 ‡     |
 
 † Provisional (22 Sep 2026): the only evidence so far is Anthropic's own and early-tester
@@ -182,20 +159,18 @@ quotes. Re-rate by 6 Oct 2026 from two weeks of lanes. The `opus` alias resolves
 
 ‡ Provisional (23 Sep 2026): GPT-6 Luna was released on 22 Sep 2026. These ratings are provisional internal routing estimates, not vendor or Artificial Analysis scores; steerability, taste and writing are unmeasured. Re-rate by 7 Oct 2026.
 
-§ Provisional (29 Sep 2026): vendor and Vellum evidence for GPT-6.1 Sol, carried over to GPT-6.2 Sol on 20 Nov 2026. Re-rate by 13 Oct 2026.
-
-The †, ‡ and § ratings are past their re-rate dates (6, 7 and 13 Oct 2026); re-rate them by 24 Nov 2026.
+A dash means no rating is available. Route by the current role assignments.
 
 ¶ Provisional (10 Nov 2026), vendor evidence only: Anthropic's 9 Nov launch table puts Fable 5.2 (`claude-fable-5-2`, the `fable` alias) ahead of Opus 5.5 on every row except one unlabelled Elo row. Steerability, taste and writing are carried over from Fable 5.1, unmeasured. Re-rate by 24 Nov 2026 from `bench-factory/tools/model-evals`. It replaces the Fable 5.1 row; Fable 5.1 has left routing. It costs $8/$40 per Mtok (Opus 5.5 $4/$20). Its cost-per-task claims compare with Opus 5.5 at its best-scoring effort, not at `high`, so they do not show it is cheaper per task than Opus 5.5 `high` lanes.
 
-GPT-6.3 Astra leads Core. Sol handles exploration and runtime verification. Luna follows its
+GPT-6.3 Astra leads Core. Neon explores and checks web, CLI and logs. Luna follows its
 worker role and hands anything needing judgment back to the parent. Luna never reviews.
 
 **Always pass the Codex model.** Every Codex lane you dispatch passes `-m` and `--effort`
-(for example `ask-codex -m gpt-6.2-sol --effort high …` or
-`codex exec -m gpt-6.2-sol -c model_reasoning_effort=high`; Luna lanes pass
+(for example `ask-codex -m gpt-6.3-astra --effort high …` or
+`codex exec -m gpt-6.3-astra -c model_reasoning_effort=high`; Luna lanes pass
 `-m gpt-6-luna`). Account homes can default to different models, so a lane without `-m`
-gets whichever model its account defaults to, often the superseded `gpt-6-sol`.
+gets whichever model its account defaults to, which may be outdated.
 `codex-review` runs `-m gpt-6.3-astra --effort high` for routine and critical changes
 alike.
 
@@ -211,18 +186,12 @@ agentic search, synthesis and adviser questions sent as an `Agent` call (the nat
 adviser's effort is not documented); never at `low` for anything that must look
 something up; never at `xhigh` or `max` by default.
 
-- Implementation, refactors, migrations, terminal, CI and infra → `opus` (Opus 5.5) via
-  `ask-claude`, at `high`. Keep the lane yourself at
-  `high` when it is ops-, runbook- or business-automation-shaped. When Claude quota is
-  tight, dispatch GPT-6.2 Sol at `high` for implementation and mechanical sweeps as Codex
-  overflow, and keep design judgment with Claude.
-- Mechanical sweeps → `opus` at `low`, one lane per item. GPT-6.2 Sol at `high` is the overflow,
-  and Luna at `high` takes sweeps that only classify or extract.
+- Independent implementation, refactors, tests, infra, routine sweeps and ops → Gemini 4 Neon at `high`. Use `ask-gemini -m gemini-4-neon-high --no-fallback`. For parallel writers, add `--write --worktree <branch> --base <sha>` with a unique branch per worker.
+- Complex migrations, greenfield architecture and integration → GPT-6.3 Astra at `high`. Opus 5.5 can handle surgical edits in existing code.
 - High-volume bounded work (intake packets, classifying or extracting over many items,
   first-pass checks) → Luna at `high`. A stronger model reads its output before anything
   acts on it.
-- Messy repo-level bug hunts → `opus` at `high`. The second attempt is you at `high`
-  (cross-family); Fable 5.2 at `high` when both have missed. Not Luna: a bug hunt is judgment work.
+- Investigate bugs with Neon. Escalate to Astra for a fresh diagnosis, then Fable 5.2 at `high` if needed.
 - Long-horizon lanes (hours, or across sessions) → `opus` at `high` or `gpt-6.3-astra` at `high` (`persistent` opt-in only), with the
   unattended-lane paragraph below in the order. **GPT-6.3 Astra `high`** for ambiguous
   architecture (Fable 5.2 `high` if Astra already attempted or Codex is unavailable). Documents, spreadsheets, decks,
@@ -230,22 +199,20 @@ something up; never at `xhigh` or `max` by default.
   with Fable 5.2 `high` as escalation; Gemini 4 Neon at `high`
   (`ask-gemini -m gemini-4-neon-high --no-fallback`) starts client-facing deliverables
   (Fable 5.2 or Opus 5.5 as optional second opinion).
-  Browser-, ops- or automation-shaped long lanes can stay with `gpt-6.2-sol` (500K window under ChatGPT login).
+  Keep routine automation with Neon, including on long runs.
 - Research and synthesis (deep research, agentic search, reading many sources into one
   finding) → Fable 5.2 at `medium`.
 - Plan gate on a `sev:1` or `sev:2` epic, or any critical-class epic → before wave 1,
   send the plan, the shared contract and the slice list to a fresh-context cross-family reviewer:
-  **GPT-6.3 Astra `high`** when Opus 5.5 or Gemini 4 Neon wrote the plan (falls back to Fable 5.2 `high`, then GPT-6.2 Sol `high`);
-  Gemini 4 Neon `high` or Opus 5.5 `high` when Astra wrote the plan (`conductor-core`);
-  Astra `high` or Opus 5.5 `high` whenever Fable 5.2 wrote the plan. It returns structural
+  **GPT-6.3 Astra `high`** for Claude or Neon plans. If unavailable, send Claude plans to Neon and Neon plans to Opus.
+  Use Gemini 4 Neon `high` or Opus 5.5 `high` when Astra wrote the plan.
+  The reviewer returns structural
   risks, missing contracts and a corrected slice order; the orchestrator still owns
   the plan and writes the work orders. Other epics get no plan gate.
 - Epic close on a `sev:1` or `sev:2` epic, or any critical-class epic → one judgment
   pass over the integrated diff against the epic's acceptance before the run reports
-  done, by another family: **GPT-6.3 Astra `high`** (blocking-only + Round-2 stop) when Opus 5.5 or Gemini 4 Neon
-  orchestrated (falls back to Fable 5.2 `high` or GPT-6.2 Sol `high`); Gemini 4 Neon `high` and/or Opus 5.5 `high`
-  when Astra orchestrated; Opus 5.5 `high` in fresh context beside Astra/Sol when
-  Fable 5.2 orchestrated. Slice-level review is unchanged. Other epics
+  done, by another family. Apply the same routing as the plan gate to the actual orchestrator.
+  Use the blocking-only verdict and Round-2 stop. Slice-level review is unchanged. Other epics
   close on the orchestrator's own read.
 - Severity (10 Nov 2026) → every issue and epic carries one label, `sev:1` to `sev:4`,
   the worse of its impact and its risk (definitions in `~/.claude/CLAUDE.md`, "Severity").
@@ -254,11 +221,7 @@ something up; never at `xhigh` or `max` by default.
   `priority:p1`, `priority:blocking`, `revenue` → at least `sev:2`.
 - Adviser → a lane or the orchestrator stuck on one question (a design choice, a failing
   approach after one retry, a diagnosis) asks **GPT-6.3 Astra `high`** (`ask-codex -m gpt-6.3-astra --effort high`) by default for cross-family architectural insight (or Gemini 4 Neon `high` / Opus 5.5 `high` when Astra itself is the stuck model), with Fable 5.2 (`medium` `Agent` or native `--advisor fable`) as fallback when Codex is unavailable or in Claude-only runs. The adviser answers; it does not take over the work.
-- Anything user-facing (UI, copy in a UI, API design) → `opus` at `high`; Fable 5.2 at
-  `high` when the surface is critical. The order names the stock patterns to avoid (a
-  cream or off-white background, italic accent words in headings, numbered "01 / 02 / 03"
-  section labels, monospace labels, pill-shaped buttons). **Your taste rating is a provisional
-  5.5.** Do not take design work and do not self-assess it.
+- For ambitious visual design, Astra and Fable 5.2 at `high` each develop a direction against the same brief. Select one implementation owner. Inspect rendered views together. Add Opus 5.5 at `high` for a third perspective or when Fable is unavailable.
 - Writing, volume or structured → `opus` at `medium`, with the no-mannered-prose rule in
   the order.
 - Writing, high stakes (counterparty email, proposal, investor or board document) →
@@ -273,18 +236,16 @@ something up; never at `xhigh` or `max` by default.
     (`ask-gemini -m gemini-4-neon-high --no-fallback`) takes its place, labelled `cross-family (Gemini)`, then a
     fresh-context Opus 5.5 at `high` (`same-model, fresh context`), never Fable 5.2 (Ivan,
     17 Nov 2026; Gemini step 20 Nov 2026).
-  - GPT-6.2 Sol-authored, critical → the Opus 5.5 `verify-lane` at `high`.
-  - Fable-authored → `opus` at `high`.
+  - Gemini- or Fable-authored code → fresh GPT-6.3 Astra at `high`.
   - GPT-authored → Gemini or Opus in fresh context. Follow Core for unavailable providers.
   - Luna never reviews.
   Raise your review effort to `xhigh` only after an observed failure (a `high` pass that
   came back thin or failed), never as the default for any class, and record the reason. An Opus review stays at `high`; when it falls
   short, move to another model.
-- Runtime verification (mechanics) → GPT-6.2 Sol, at `high`, on every run. Screenshots and
-  recordings go to the Claude side to judge whether it *looks* right; Gemini 4 Neon
+- Runtime verification → follow the verification rules above. Screenshots and
+  recordings go to the parent and design partners to judge the result. Gemini 4 Neon
   (`ask-gemini --file <path>`) may give a second read of images, video or audio. Luna does not
-  verify. Judgment while driving → `opus` driving a browser, or you at `high` when the
-  flow is mechanical and Codex quota is free.
+  verify. Keep visual judgment separate from mechanical checks.
 
 Reach Claude with `ask-claude` (it strips `ANTHROPIC_*` proxy vars by default, so a
 "second opinion" cannot silently be your own model answering). Pass the model and effort

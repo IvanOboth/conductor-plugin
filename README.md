@@ -12,7 +12,7 @@ Use `/conductor-gemini` in Antigravity (or `$conductor-gemini` / `skills/conduct
 
 ## Council
 
-Use `/council` (or `$council` / [`skills/council/SKILL.md`](skills/council/SKILL.md)) when one orchestrator + single reviewer is not enough — either for a high-risk PR needing calibrated multi-provider review (**Mode A**: parallel read-only audit across Gemini 4 Neon `high`, Claude Opus 5.5 `high` / optional Fable 5.2 `high`, and GPT-6.2 Sol `high`, with `/10` scorecard rounds in the PR description and strict anti-scope-creep) or for hard architecture forks and ambiguous root causes (**Mode B**: blind Round 1 investigation -> anonymized Round 2 cross-model peer review as `Proposal A/B/C` -> Round 3 consensus verdict & dissent ledger). Strictly subscription-clean (`ask-gemini --no-fallback`, `ask-claude --plan`, `ask-codex`), zero file edits during active review, honest failure with no silent substitution, and never used for filmmaking (Gemini 4 Neon only) or trivial 1-file fixes.
+Use `/council` (or `$council` / [`skills/council/SKILL.md`](skills/council/SKILL.md)) when one orchestrator + single reviewer is not enough — either for a high-risk PR needing calibrated multi-provider review (**Mode A**: parallel read-only audit across Gemini 4 Neon `high`, Claude Opus 5.5 `high` / optional Fable 5.2 `high`, and GPT-6.3 Astra `high`, with `/10` scorecard rounds in the PR description and strict anti-scope-creep) or for hard architecture forks and ambiguous root causes (**Mode B**: blind Round 1 investigation -> anonymized Round 2 cross-model peer review as `Proposal A/B/C` -> Round 3 consensus verdict & dissent ledger). Strictly subscription-clean (`ask-gemini --no-fallback`, `ask-claude --plan`, `ask-codex`), zero file edits during active review, honest failure with no silent substitution, and never used for filmmaking (Gemini 4 Neon only) or trivial 1-file fixes.
 
 ## Conductor Claude
 
@@ -22,9 +22,11 @@ Use `/conductor-claude` in Claude Code when there is no Codex lane to dispatch t
 
 ## Conductor in Codex
 
-Start Codex on GPT-6.3 Astra at `high`. Type `$conductor` and describe the outcome. Astra can assign independent work to multiple Gemini 4 Neon workers, bring in Opus for targeted edits or review, and delegate a separate slice to another Astra. The skill keeps your current parent model.
+Start Codex on GPT-6.3 Astra at `high`. Type `$conductor` and describe the outcome. Astra automatically delegates independent implementation to parallel Gemini 4 Neon workers in separate worktrees, adjudicates findings and owns final acceptance. The skill keeps your current parent model. Small or tightly coupled edits stay with the parent.
 
-- `$conductor split the backend and test work across Neon workers`
+For ambitious visual design Astra and Fable 5.2 independently propose directions, then check the rendered result. Opus 5.5 can add a third perspective or substitute for Fable. Neon handles routine investigation and ops. Fresh Neon checks web, CLI and logs. A separate Astra verifies Neon changes requiring independence and runs native or Codex-only tools.
+
+- `$conductor build the reporting backend and its integration tests`
 - `$conductor use Neon for implementation and Opus for review`
 - `$conductor use only Astra and Neon`
 
@@ -125,17 +127,17 @@ The hook only acts in conductor sessions: one that loaded a conductor skill, or 
 |---|---|
 | `skills/conductor` | The orchestration loop: model routing, lane table, dispatch, cross-verify, review HTML |
 | `skills/conductor-gemini` | Gemini-first profile: Gemini 4 Neon (`high`) Antigravity parent and builder, native subagents/workflows, subscription-clean `ask-codex`/`ask-claude` cross-family checks, HTML reports |
-| `skills/conductor-core` | Codex workflow for `$conductor` and its compatibility alias, led by GPT-6.3 Astra with Neon and optional Opus |
+| `skills/conductor-core` | Codex workflow for `$conductor` and its compatibility alias, led by GPT-6.3 Astra with Neon, Fable and optional Opus |
 | `skills/conductor-claude` | Claude-only profile: Opus 5.5 + Fable 5.2 lanes, substitutes for the cross-family gate, quota budget, honest coverage labels |
-| `skills/council` | Subscription-clean 3-family council (Gemini 4 Neon, Opus 5.5 / optional Fable 5.2, GPT-6.2 Sol): Mode A `/10` PR audit rounds and Mode B blind investigation + anonymized peer-review consensus |
+| `skills/council` | Subscription-clean 3-family council (Gemini 4 Neon, Opus 5.5 / optional Fable 5.2, GPT-6.3 Astra): Mode A `/10` PR audit rounds and Mode B blind investigation + anonymized peer-review consensus |
 | `skills/codex-review` | Cross-family review of a diff, via the Codex CLI (GPT-6.3 Astra at `high`, critical changes included) |
-| `skills/mobile-app-testing` | Native Android/iOS QA: GPT-6.2 Sol device execution, sign-in diagnosis, scoped fixes, evidence and cleanup; project profiles keep it reusable |
-| `skills/codex-computer-use` | Codex (GPT-6.2 Sol at `high`) drives the running app and captures screenshots and video you then read |
+| `skills/mobile-app-testing` | Native Android/iOS QA: GPT-6.3 Astra device execution, sign-in diagnosis, scoped fixes, evidence and cleanup; project profiles keep it reusable |
+| `skills/codex-computer-use` | Codex (GPT-6.3 Astra at `high`) drives the running app and captures screenshots and video you then read |
 | `skills/agent-browser` | Local browser automation CLI |
 | `skills/run-report` | The closing convention — GitHub run report, labels, cost ledger |
-| `agents/design-lane` | Opus 5.5 @ `high` — taste-critical surfaces; Fable 5.2 @ `high` when the surface is critical |
-| `agents/bulk-lane` | Opus 5.5 @ `low` — mechanical sweeps, one lane per item; GPT-6.2 Sol at `high` is the overflow |
-| `agents/exec-lane` | Opus 5.5 @ `high` — implementation, refactors, migrations, terminal and CI work (volume writing: an Opus `medium` Agent call) |
+| `agents/design-lane` | Opus 5.5 at `high` for routine design or a third opinion. Pair Astra with Fable 5.2 for ambitious design |
+| `agents/bulk-lane` | Opus 5.5 at `low` for mechanical sweeps when Neon is unavailable or the run is Claude-only |
+| `agents/exec-lane` | Opus 5.5 at `high` for targeted edits, Claude-only implementation or fallback |
 | `agents/verify-lane` | Opus 5.5 at `high` reviews critical GPT work and covers Claude work in fresh context when Astra and Gemini are unavailable |
 | `agents/write-lane` | Fable 5.2 @ `high` — optional second-opinion, cold-read, or final-edit lane for high-stakes prose (Gemini 4 Neon is the primary author since 21 Nov 2026) |
 | `bin/ask-codex` | Codex wrapper; lands on the Bash tool's PATH automatically. `--effort LEVEL` sets the lane's reasoning effort (`low`…`max`, or `ultra` to let the lane fan out to its own subagents); `--worktree BRANCH` runs a write lane in its own named git worktree; `--resume ID` continues an interrupted session |
@@ -152,7 +154,7 @@ Core needs an authenticated Codex runtime for its required lanes; Claude is opti
 - Claude Code with access to Opus-class models. `model: "opus"` (Opus 5.5 as of 2026-09-22) and `model: "fable"` (Fable 5.2 as of 2026-11-10) must be available on your plan, or the design/judgment/writing lanes silently fall back to your session model — which defeats the routing.
 
 **Required for the Codex lanes** (execution, `codex-review`, `codex-computer-use`)
-- Use a Codex CLI that lists `gpt-6.3-astra` (tested on 0.177.3) and `gpt-6.2-sol`. Install via `npm install -g @openai/codex`, then `codex login`. Pass `-m` and `--effort` explicitly.
+- Use a Codex CLI that lists `gpt-6.3-astra` (tested on 0.177.3). Install via `npm install -g @openai/codex`, then `codex login`. Pass `-m` and `--effort` explicitly.
 - Without it, cross-family verification degrades to Claude reviewing Claude — precisely the failure mode this plugin exists to avoid. Conductor will still run; the independence guarantee will not.
 - Check your own effort setting: `~/.codex/config.toml` → `model` and `model_reasoning_effort`. These are independent of the Claude session's effort.
 
@@ -167,7 +169,7 @@ Core needs an authenticated Codex runtime for its required lanes; Claude is opti
 
 The routing table lives in `skills/conductor/SKILL.md` and is the plugin's own source of truth — it isn't read from your `CLAUDE.md`. The short version: **effort is the first knob, not the model tier.** Re-run a lane at higher effort before escalating to a more expensive model, and drop effort before dropping to a cheaper family. Cost is per task, not per token, and a tie-breaker only; when the axes conflict for anything that ships, the axis the lane is about (reasoning for plans and reviews, autonomy for execution) > steerability > taste > cost per task.
 
-GPT-6.3 Astra at `high` reviews Claude and Gemini code in fresh context. Each [senior code review](skills/conductor/SKILL.md#senior-code-review) checks business logic and architecture alongside the patch. Guidance is separate from proven blockers. Gemini or Opus reviews GPT work. Sol handles runtime checks. Follow the selected profile for fallback and critical gates. Size the team to independent work and live capacity, queuing overflow.
+GPT-6.3 Astra at `high` reviews Claude and Gemini code in fresh context. Each [senior code review](skills/conductor/SKILL.md#senior-code-review) checks business logic and architecture alongside the patch. Guidance is separate from proven blockers. Gemini or Opus reviews GPT work. Use the [runtime verification policy](skills/conductor/SKILL.md#runtime-verification). Follow the selected profile for fallback and critical gates. Size the team to independent work and live capacity, queuing overflow.
 
 Media work goes to Gemini 4 Neon through `ask-gemini` on the Google AI subscription: watching a video with its sound, listening to audio, looking at screenshots and images, and generating UI mock-ups and draft images (bench-factory skill `gemini-neon`). Claude judges what comes back; finals stay with GPT Image 2.6 Sunburst.
 

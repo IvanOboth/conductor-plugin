@@ -1,6 +1,6 @@
 ---
 name: bulk-lane
-description: Conductor's cheap Claude execution lane (Opus 5.5 at low effort). Use for mechanical sweeps with exact anchors — renames, contract rollouts, small migrations. Use GPT-6.2 Sol at high via `ask-codex` as overflow when Claude quota is tight.
+description: Opus 5.5 at low effort handles exact mechanical sweeps when Gemini 4 Neon is unavailable or the run is Claude-only. Use for renames, contract rollouts and small migrations.
 model: opus
 effort: low
 ---

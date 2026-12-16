@@ -173,7 +173,7 @@ After unmasking `$RUN_DIR/mapping.json` and independently checking contested cit
 | **3rd** | **D — Fable:** <tight 1-line summary of core direction> | 🟡 `#3` | 🟡 `#3` | 🟡 `#3` | 🟡 `#3`* | **3.0** |
 | **❌ Rejected (3/4)** | **A — Gemini:** <tight 1-line summary of core direction> | ❌ `#4`* | ❌ `#4` | ❌ `#4` | 🟡 `#4` | **4.0** |
 
-*(Table rules: sort rows from lowest/best `Avg Rank` to highest/worst, placing `OBJECT`-rejected proposals at the bottom; use **🏆 Tied #1** when two proposals tie on `Avg Rank` and both are merged; use short model headers `Gemini`, `Astra` (or `Sol`), `Opus`, `Fable` matching the seated models; keep every vote cell single-line with `✅` / `🟡` / `❌` + `` `#rank` `` + optional `*` for self-votes instead of wrapping `ENDORSE WITH AMENDMENTS`; compute `Avg Rank` to 1 decimal place across voting seats, excluding `UNAVAILABLE` seats. Keep full model + effort strings in the **Quorum** header above.)*
+*(Table rules: sort rows from lowest/best `Avg Rank` to highest/worst, placing `OBJECT`-rejected proposals at the bottom; use **🏆 Tied #1** when two proposals tie on `Avg Rank` and both are merged; use short model headers `Gemini`, `Astra`, `Opus`, `Fable` matching the seated models; keep every vote cell single-line with `✅` / `🟡` / `❌` + `` `#rank` `` + optional `*` for self-votes instead of wrapping `ENDORSE WITH AMENDMENTS`; compute `Avg Rank` to 1 decimal place across voting seats, excluding `UNAVAILABLE` seats. Keep full model + effort strings in the **Quorum** header above.)*
 
 ### Adopted Consensus Plan
 - **Core direction:** <clear 2–4 line summary of winning proposal / synthesis>

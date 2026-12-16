@@ -8,7 +8,7 @@ Added 15 Nov 2026 (bench-factory#651). On Ivan's Bench, an orchestrator can send
 - It is an execution slice (implementation, refactor, tests, a mechanical sweep) that one Opus 5.5 lane can finish and push on one branch.
 - It is independent: no other running lane writes its files, and it builds on the default branch as it is on GitHub. A slice that needs unmerged work waits until that work is merged, or continues a pushed branch with `--continue`.
 - Its order stands alone. The lane gets a clean checkout and the order text only: no `.conductor/` files, no lane presets, no bench paths outside the repository, no development backend unless `bench-agent-run` sends that repository's env files, no signed-in browser, no device, no production key, no vault, and no `gh` call other than `gh issue view` (`bench-agent-run` keeps such an order off boat, so it could only wait for a CI box).
-- It needs no judgment the orchestrator must watch, and no GPT-6.2 Sol or Gemini 4 Neon: neither Codex nor agy runs there.
+- It needs no judgment the orchestrator must watch, and no Codex or Gemini 4 Neon: neither Codex nor agy runs there.
 
 **A slice stays on the bench** when it fails any of these: design and taste lanes, reviews (`codex-review`, `verify-lane`), runtime and device verification, anything that needs a dev server, a browser session, a phone, a production or client key, or the vault.
 
