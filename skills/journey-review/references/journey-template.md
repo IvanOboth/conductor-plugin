@@ -21,6 +21,14 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 - Where: standing at the counter, one hand on the phone, often weak network.
 - Stakes: cash and stock on the van must reconcile at settlement; a wrong receipt costs trust.
 
+### Outcome for this role
+
+- Arrival and safe defaults. A checked-in visit identifies the outlet. The rep confirms quantities and tender.
+- Proof and correction. Show the posted payment and remaining balance. Identify who can see the receipt and who can reverse an error.
+- Stopping point and handoff. After checkout, the receipt is retrievable and the next outlet is available. Walk settlement separately as the cashier.
+- Recovery. Interrupt the save, retry after reconnecting and check that only one payment was recorded. Try a different signed-in rep and an unfinished earlier visit.
+- Measures. Compare elapsed time to a correct receipt and duplicate payments per 100 retried visits before and after the change. Label unmeasured outcomes.
+
 ## Steps the user expects
 
 1. See the next outlet on today's route and arrive (check in).

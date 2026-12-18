@@ -25,6 +25,29 @@ layout; hand that to `uiux-review`.
 - The product's own rules: `AGENTS.md`, any product contract (`docs/product-contract.md` in Mikono),
   domain rules that constrain order (an invoice before a receipt; stock issued before it is sold).
 
+### Choose the outcome for each role
+
+Answer these questions in the journey's goal and context for each role, including people who
+receive the handoff. A preliminary brief can use source evidence while a feature map is pending.
+Mark it as a desk review and reserve verification claims for observed runs.
+
+- **Arrival.** What brought them here? Which saved fact justifies the next action? Check that
+  different entry points select the same account, date and task.
+- **Defaults.** Which destination can the app safely choose? Identify facts the person must
+  supply or authorize. Editable suggestions need confirmation before becoming recorded results.
+- **Confirmation.** What proves the operation succeeded? Identify who can see it and how to
+  correct it. Show pending, failed and committed states using actual events.
+- **Stopping.** What can wait? Give the person a clear finish and a useful reason to return.
+- **Recovery.** Try an interruption, an earlier unfinished task, a wrong account and a failed
+  save. Preserve new drafts separately from retryable work. Choose one speed measure and one
+  error measure now. Record a baseline in the walkthrough and compare it with the revised path.
+
+For personal use, measure time to the first correct entry and wrong-day corrections. Let people
+record an activity even if optional details are missing. For business work, measure time to the
+right case and wrong-account actions. Keep queues predictable, show ownership and scope before
+acting, and verify that resolving one item leaves unrelated work open. A person who trains and
+coaches should have a predictable sign-in destination and an explicit way to enter the other role.
+
 ## 1. Write the journey file
 
 `features/journeys/<id>.md` next to the feature map, so the journey is maintained like a feature and
