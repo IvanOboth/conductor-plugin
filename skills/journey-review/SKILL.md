@@ -42,11 +42,11 @@ Mark it as a desk review and reserve verification claims for observed runs.
   save. Preserve new drafts separately from retryable work. Choose one speed measure and one
   error measure now. Record a baseline in the walkthrough and compare it with the revised path.
 
-For personal use, measure time to the first correct entry and wrong-day corrections. Let people
-record an activity even if optional details are missing. For business work, measure time to the
-right case and wrong-account actions. Keep queues predictable, show ownership and scope before
-acting, and verify that resolving one item leaves unrelated work open. A person who trains and
-coaches should have a predictable sign-in destination and an explicit way to enter the other role.
+Decide whether each role is a consumer recording their own activity or a business user acting on a
+shared record. The two need different defaults, ownership, correction rules and measures. When you
+build or verify a whole workflow, read
+[`references/complete-workflows.md`](references/complete-workflows.md) for that comparison, the
+interruption and correction checks, and worked examples.
 
 ## 1. Write the journey file
 
@@ -132,6 +132,7 @@ Sort the changes:
 - **Fix now**: copy, defaults, pre-fills, ordering within a screen, a missing link or back path, a
   confirmation on a destructive action. Implement in the project's normal PR flow, update the feature
   and journey files in the same PR (`feature-map-update`), and re-walk the journey.
+  For a change to saved state, write the state rows in `references/complete-workflows.md` first.
 - **Propose**: merging or removing screens, changing the order the domain enforces, new components.
   File an issue with the before ledger, the target ledger, the alternatives considered, the wireframe
   and the acceptance checks. Follow the repo's rules on what needs the owner first.
@@ -141,10 +142,11 @@ Sort the changes:
 ## 7. Prove it and keep it proved
 
 After a fix, walk the journey again and compare the ledgers: overhead steps removed, time, the
-findings closed. Record the after video next to the before. Turn the journey's measurable facts into
-a flow contract with `build-flow-contract` (for example: essential steps unchanged, overhead steps at
-most N, no re-entry of the customer, a receipt reachable in one action after payment), so
-`run-flow-contract` catches a regression later.
+findings closed. Run the fault, correction, error and speed checks in
+`references/complete-workflows.md` against the saved records. Record the after video next to the
+before. Turn the journey's measurable facts into a flow contract with `build-flow-contract` (for
+example: essential steps unchanged, overhead steps at most N, no re-entry of the customer, a receipt
+reachable in one action after payment), so `run-flow-contract` catches a regression later.
 
 ## Report
 
