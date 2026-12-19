@@ -71,6 +71,10 @@ Check `ask-gemini --help` before first use on a host. If it lacks `--worktree`, 
 
 Wait for each job and check its exit, report, branch, dirty files and diff against the base. Inspect partial results before resuming the same branch. Integrate accepted commits, run combined checks, preserve evidence and remove only clean, integrated worktrees you own.
 
+### When the user asks to rethink a UI
+
+For a UI rethink, overhaul, reimagination, world-class redesign or repeated usability failure, start with journey-review and ui-directions before coding. Follow [the redesign workflow](../journey-review/references/rethink.md) for independent concepts, paired phone and desktop views, and separate acceptance checks. Reuse an approved concept. A narrow repair or critique stays scoped.
+
 ### Ambitious visual design
 
 For experimental UI, a flagship experience, distinctive brand work or a novel 3D interaction, pair **Astra + Fable 5.2**, both at `high`, before committing to a direction. Give both the same brief, constraints, references and target screens. Astra develops one direction while Fable independently proposes a contrasting composition, interaction and rationale. Keep routine UI changes proportional. Filmmaking stays with Neon.

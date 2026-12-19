@@ -123,6 +123,10 @@ Once lanes are earned, choose who holds the plan. Both modes are legitimate:
 
 Mixed runs are normal: scout and hold the judgment calls turn by turn, hand the enumerated wave to a Workflow, then review its result turn by turn. Never dispatch a pinned taste or judgment lane (`design-lane`, `verify-lane`) to scout.
 
+### When the user asks to rethink a UI
+
+For a UI rethink, overhaul, reimagination, world-class redesign or repeated usability failure, start with journey-review and ui-directions before coding. Follow [the redesign workflow](../journey-review/references/rethink.md) for independent concepts, paired phone and desktop views, and separate acceptance checks. Reuse an approved concept. A narrow repair or critique stays scoped.
+
 ## What earns an agent (gate this before sizing anything)
 
 Sizing answers *how many*; this answers *whether*, and runs first. A wasted agent costs its full run and returns nothing.

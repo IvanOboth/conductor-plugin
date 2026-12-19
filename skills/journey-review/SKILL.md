@@ -116,6 +116,11 @@ fix of all.
 
 ## 5. Design the better flow
 
+For a complete rethink or a repeated usability problem, use ui-directions and
+[the redesign workflow](references/rethink.md) before selecting a layout.
+Use the same decision and difficult example for every concept. Keep proposals separate
+from authorized implementation. Score the implemented phone and desktop journeys separately.
+
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
 constraint allows it). Judge them against the yardstick, the domain rules and the product contract,
