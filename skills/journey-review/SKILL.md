@@ -31,8 +31,12 @@ Answer these questions in the journey's goal and context for each role, includin
 receive the handoff. A preliminary brief can use source evidence while a feature map is pending.
 Mark it as a desk review and reserve verification claims for observed runs.
 
-- **Arrival.** What brought them here? Which saved fact justifies the next action? Check that
-  different entry points select the same account, date and task.
+- **Arrival.** What brought them here? What do they need to understand or accomplish?
+  Check that different entry points select the same account, period and scope.
+- **Reading.** For a report or overview, check whether the person can explain the result,
+  comparison and any limits before opening details. Understanding can complete the visit.
+  Keep notifications and approvals available separately. Test a quiet day without any tasks.
+  Apply the operation checks below only where a real operation exists.
 - **Defaults.** Which destination can the app safely choose? Identify facts the person must
   supply or authorize. Editable suggestions need confirmation before becoming recorded results.
 - **Confirmation.** What proves the operation succeeded? Identify who can see it and how to
@@ -118,7 +122,7 @@ fix of all.
 
 For a complete rethink or a repeated usability problem, use ui-directions and
 [the redesign workflow](references/rethink.md) before selecting a layout.
-Use the same decision and difficult example for every concept. Keep proposals separate
+Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
