@@ -121,7 +121,9 @@ fix of all.
 ## 5. Design the better flow
 
 For a complete rethink or a repeated usability problem, use ui-directions and
-[the redesign workflow](references/rethink.md) before selecting a layout.
+[the redesign workflow](references/rethink.md) before selecting a layout. Start with the actual page and a question in the person's own words.
+Carry the selected reference through every revision. Compare the full first view with it before accepting
+the result. Choose the emphasis for this journey without prescribing a number of figures or panels.
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
