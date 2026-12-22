@@ -1,7 +1,7 @@
 ---
 name: bulk-lane
-description: Opus 5.5 at low effort handles exact mechanical sweeps when Gemini 4 Neon is unavailable or the run is Claude-only. Use for renames, contract rollouts and small migrations.
-model: opus
+description: Opus at low effort handles exact mechanical sweeps when Gemini 4 Neon is unavailable or the run is Claude-only. Use for renames, contract rollouts and small migrations.
+model: claude-opus-5-6
 effort: low
 ---
 

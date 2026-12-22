@@ -1,11 +1,11 @@
 ---
 name: exec-lane
 description: >-
-  Opus 5.5 at high effort for targeted existing-code edits, Claude-only implementation
+  Opus at high effort for targeted existing-code edits, Claude-only implementation
   and fallback when Neon cannot take an independent slice. Use
-  design-lane for routine visual work, bulk-lane for exact mechanical sweeps, and an Agent or
+  design-lane for UI/UX, visual design, 3D, modeling and rendering, bulk-lane for exact mechanical sweeps, and an Agent or
   Workflow lane at medium effort for volume writing.
-model: opus
+model: claude-opus-5-6
 effort: high
 experimental:
   cacheTtl: 5m

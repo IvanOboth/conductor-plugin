@@ -47,7 +47,7 @@ alone, and file an issue if the run is authorised to).
    `route_ignore` with a reason.
 
 2. **Source wave.** One read-only lane per feature file (Gemini 4 Neon via `ask-gemini -m gemini-4-neon-high --no-fallback`, with
-   "do not edit files" in the order and Opus 5.5 `medium` when Neon is unavailable), at most 6 at once
+   "do not edit files" in the order and Opus `medium` when Neon is unavailable), at most 6 at once
    on the bench. Prioritise the features the checker
    flagged; a full pass covers all of them. Each lane reads the feature file (with its pending notes
    in `features/notes/<id>/` and its `### Change notes`; a pending note wins over the body, a later
@@ -66,7 +66,7 @@ alone, and file an issue if the run is authorised to).
    bullets. A note that contradicts what the live pass shows is drift like any other.
 
 4. **Live pass.** Required even when the source looks clean. One driver owns the browser (you, or
-   one Opus 5.5 lane). Use the helper's own commands. Three invariants for the whole pass:
+   one Opus lane). Use the helper's own commands. Three invariants for the whole pass:
    - run `doctor` before the first drive and after any failed drive; when doctor cannot see the
      failure (a stuck dialog on a healthy app), reset with `open` on the persona's home or `stop`
      and sign in again, rather than hoping;

@@ -13,16 +13,16 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BANNED = [
-    re.compile(r'GPT-6\.(?:[12] Sol|3 Astra) `?high`? (and|plus|\+) (the |an )?(Opus( 5\.5)? )?`?verify-lane'),
+    re.compile(r'GPT-6\.(?:[12] Sol|3 Astra) `?high`? (and|plus|\+) (the |an )?(Opus(?: 5\.5)? )?`?verify-lane'),
     re.compile(r'plus `verify-lane` `high` review'),
     re.compile(r'always runs beside (it|the GPT-6\.(?:[12] Sol|3 Astra))'),
-    re.compile(r'beside the Opus 5\.5 `verify-lane` judgment review for critical'),
-    re.compile(r'critical beside the Opus 5\.5 `verify-lane`'),
+    re.compile(r'beside the Opus(?: 5\.5)? `verify-lane` judgment review for critical'),
+    re.compile(r'critical beside the Opus(?: 5\.5)? `verify-lane`'),
     re.compile(r'critical work two independent'),
-    re.compile(r'two independent (fresh-context )?Opus 5\.5 (reviews|lanes) for critical'),
+    re.compile(r'two independent (fresh-context )?Opus(?: 5\.5)? (reviews|lanes) for critical'),
     re.compile(r'one of the two critical reviews'),
-    re.compile(r'GPT-6\.(?:[12] Sol|3 Astra) (at )?`high` and an Opus 5\.5 judgment review'),
-    re.compile(r'beside an Opus 5\.5 fresh-context judgment review'),
+    re.compile(r'GPT-6\.(?:[12] Sol|3 Astra) (at )?`high` and an Opus(?: 5\.5)? judgment review'),
+    re.compile(r'beside an Opus(?: 5\.5)? fresh-context judgment review'),
     re.compile(r'both reviews on critical work'),
 ]
 
@@ -65,7 +65,7 @@ class NoSecondOpusReviewTests(unittest.TestCase):
         claude_md = (ROOT / 'team-config/CLAUDE.md').read_text()
         self.assertIn('can independently review critical GPT work', claude_md)
         self.assertIn('its review goes to Gemini 4 Neon', claude_md)
-        self.assertIn('then to Opus 5.5 `high` in a fresh context (`same-model, fresh context`), never to Fable 5.2',
+        self.assertIn('then to Opus `high` in a fresh context (`same-model, fresh context`), never to Fable 5.2',
                       claude_md)
 
 

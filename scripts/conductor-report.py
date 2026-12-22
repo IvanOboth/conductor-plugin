@@ -68,6 +68,7 @@ def save_active(d):
 # cache_read ≈ 10% of input; cache_write ≈ 1.25x input (5m tier; 1h tier is 2x —
 # we use 1.25x, so treat cache-write cost as a floor estimate).
 PRICES = {
+    "claude-opus-5-6":  (4.00, 20.00, 0.20, 5.00),
     "claude-opus-5-5":  (4.00, 20.00, 0.20, 5.00),
     "claude-opus-5":    (5.00, 25.00, 0.50, 6.25),
     "claude-fable-5-2": (8.00, 40.00, 0.20, 10.00),   # 10 Nov 2026; replaces 5.1 in routing

@@ -17,6 +17,7 @@ HISTORY_FILE = 'skills/conductor/references/routing-history.md'
 MAX_SKILL_BYTES = 65_000
 
 OLD_SOL = re.compile(r'gpt-6\.1-sol|GPT-6\.1 Sol')
+OLD_OPUS = re.compile(r'Opus 5\.5|opus-5\.5|claude-opus-5-5|claude-opus-5\.5')
 # Wording that prescribes a model for a lane: an invocation, a table model cell or a role/effort clause.
 PRESCRIBES_OLD_SOL = [
     re.compile(r'-m\s+gpt-6\.1-sol'),
@@ -26,9 +27,18 @@ PRESCRIBES_OLD_SOL = [
     re.compile(r'GPT-6\.1 Sol,? (at )?\(?`(high|xhigh|max)`\)?(?! scored)'),
     re.compile(r'GPT-6\.1 Sol (is the only GPT model|takes|reviews|owns|runs)'),
 ]
-# A line that still names GPT-6.1 Sol must read as dated history.
+PRESCRIBES_OLD_OPUS = [
+    re.compile(r'-m\s+claude-opus-5[.-]5'),
+    re.compile(r'model[\'"]?\s*[:=]\s*[\'"]?claude-opus-5[.-]5'),
+    re.compile(r'\|\s*`?opus-5\.5`?\s*\|'),
+    re.compile(r'Opus 5\.5\s*\(?`(low|medium|high|xhigh|max)`\)?'),
+    re.compile(r'Opus 5\.5 (at|leads|handles|starts|orchestrates|reviews|runs|stays|uses|costs|paces|reads|carries|is the default)'),
+    re.compile(r'Claude Opus 5\.5'),
+]
+# A line that still names a retired model must read as dated history.
 HISTORY_MARKER = re.compile(
-    r'20 Nov 2026|29 Sep 2026|17 Nov 2026|replaced|replaces|measured on|retired|history|scored|carried over|'
+    r'20 Nov 2026|29 Sep 2026|17 Nov 2026|22 Sep 2026|27 Sep 2026|10 Nov 2026|9 Nov 2026|18 Nov 2026|'
+    r'replaced|replaces|measured on|retired|history|historical|scored|carried over|'
     r'bench-factory#1176|refused')
 EPIC_CLOSE_READERS = 'Readers left behind: search the whole tree for anything that still decides this by itself'
 LINK = re.compile(r'\]\(([^)\s]+)\)')
@@ -178,22 +188,112 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertNotIn('--worktree', text.split('# Fresh web, CLI or log verifier')[1].split('```')[0])
         self.assertIn('never back to Gemini labelled as cross-family', text)
 
+    def test_active_agent_pins_and_retired_opus_instructions(self):
+        wrapper = (ROOT / 'bin/ask-claude').read_text()
+        current = re.search(r'(?m)^  MODEL=(claude-opus-\d+-\d+)$', wrapper).group(1)
+        hits = []
+        for name, text in active_files():
+            if name.startswith('bin/'):
+                continue
+            for number, line in enumerate(text.splitlines(), 1):
+                if name.startswith('agents/') and line.startswith('model: claude-opus-'):
+                    self.assertEqual(line, 'model: ' + current, name)
+                    continue
+                if not OLD_OPUS.search(line):
+                    continue
+                if any(p.search(line) for p in PRESCRIBES_OLD_OPUS):
+                    hits.append(f'{name}:{number}: prescribes Opus 5.5')
+                elif not HISTORY_MARKER.search(line):
+                    hits.append(f'{name}:{number}: names Opus 5.5 without a dated history marker')
+        self.assertEqual(hits, [])
+
+    def test_old_opus_5_5_clauses_are_caught_and_history_is_allowed(self):
+        for old in (
+            '| opus-5.5 | 9 | 9.3 | 9.3 | 7.5 † | 9 † | 8.5 † |',
+            'Claude Opus 5.5 (`high`)',
+            'Opus 5.5 at `high` for targeted edits',
+            'Run the main loop on Opus 5.5 (`high`)',
+            'ask-claude --plan -m claude-opus-5-5',
+        ):
+            line_ok = (not any(p.search(old) for p in PRESCRIBES_OLD_OPUS)) and bool(HISTORY_MARKER.search(old))
+            self.assertFalse(line_ok, old)
+        kept = 'Changed 22 Sep 2026: Opus 5.5 replaced Opus 5 in every row'
+        self.assertFalse(any(p.search(kept) for p in PRESCRIBES_OLD_OPUS))
+        self.assertTrue(HISTORY_MARKER.search(kept))
+
+    def test_no_opus_5_5_ratings_copied_onto_active_opus(self):
+        for doc in ('CLAUDE.md', 'AGENTS.md'):
+            text = (ROOT / 'team-config' / doc).read_text()
+            self.assertRegex(text, r'(?m)^\|\s*opus\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|$')
+            self.assertNotRegex(text, r'(?m)^\|\s*opus(?:-5\.5)?\s*\|\s*9\s*\|\s*9\.3\s*\|')
+
+    def test_named_agents_match_pinned_opus_cli_alias(self):
+        wrapper = (ROOT / 'bin/ask-claude').read_text()
+        pinned = re.search(r'(?m)^  MODEL=(claude-opus-\d+-\d+)$', wrapper)
+        self.assertIsNotNone(pinned)
+        for agent_name in ('bulk-lane', 'design-lane', 'exec-lane', 'verify-lane'):
+            text = (ROOT / 'agents' / f'{agent_name}.md').read_text()
+            self.assertIn('model: ' + pinned.group(1), text.splitlines())
+        for skill_name in ('conductor-gemini', 'conductor-core', 'council'):
+            text = (ROOT / 'skills' / skill_name / 'SKILL.md').read_text()
+            self.assertIn('ask-claude --plan -m opus', text)
+
+    def test_neon_default_new_lead_and_host_retention(self):
+        for rel in (
+            'README.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-gemini/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'team-config/CLAUDE.md',
+            'team-config/AGENTS.md',
+        ):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            self.assertRegex(
+                text,
+                r'(?i)standalone\s+\*{0,2}Gemini 4 Neon.*default recommended lead for.*new.*automated epics|'
+                r'standalone\s+\*{0,2}Gemini 4 Neon.*default for new runs and automated epics',
+                rel,
+            )
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertIn('GPT-6.3 Astra (`gpt-6.3-astra`, `high`)', core)
+        self.assertIn('A continued Core run retains its profile', core)
+        claude_only = (ROOT / 'skills/conductor-claude/SKILL.md').read_text()
+        self.assertIn('Run the full Conductor workflow with no Codex lane.', claude_only)
+        self.assertIn('`gate not run`', claude_only)
+        self.assertIn('`same-model, fresh context`', claude_only)
+        self.assertIn('`cross-model, fresh context`', claude_only)
+
+    def test_opus_leads_ui_visual_3d_and_architecture_trial(self):
+        for rel in (
+            'README.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-gemini/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'team-config/CLAUDE.md',
+            'team-config/AGENTS.md',
+        ):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            self.assertRegex(text, r'(?i)UI/UX, visual design, 3D, modeling,? and rendering', rel)
+            self.assertRegex(text, r'(?i)Fable 5\.2.*optional', rel)
+            self.assertRegex(text, r'(?i)one implementation owner', rel)
+            self.assertRegex(text, r'(?i)architecture trial', rel)
+            self.assertRegex(text, r'(?i)no extra.*gate', rel)
+            self.assertRegex(text, r'(?i)no two writers', rel)
+        design_agent = (ROOT / 'agents/design-lane.md').read_text()
+        self.assertIn('UI/UX, visual design, 3D, modeling, and rendering', design_agent)
+        self.assertIn('Fable 5.2 optional only', design_agent)
+
     def test_astra_delegates_by_default_and_adjudicates(self):
         core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
         self.assertIn('standalone Neon workers** in parallel by default', core)
         self.assertIn('--write --worktree "$branch" --base "$base_sha"', core)
         self.assertIn('Astra adjudicates each finding', core)
         self.assertIn('only confirmed, in-scope blockers', core)
-        self.assertIn('Astra + Fable 5.2', core)
-        self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable', core)
-        self.assertIn('Opus 5.5 at `high` for a third opinion', core)
-        for name in ('conductor', 'conductor-gemini'):
-            skill = (ROOT / 'skills' / name / 'SKILL.md').read_text()
-            self.assertRegex(skill, r'(?m)^\| [^|]*[Dd]esign [^\n]*Astra[^\n]*Fable')
+        self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus', core)
         for file in ('CLAUDE.md', 'AGENTS.md'):
             instructions = (ROOT / 'team-config' / file).read_text()
             self.assertIn('automatically delegates independent implementation', instructions)
-            self.assertIn('pair Astra with Fable 5.2', instructions)
+            self.assertNotIn('pair Astra with Fable 5.2', instructions)
 
     def test_retired_sol_and_independent_runtime(self):
         for name, body in active_files():
@@ -225,7 +325,10 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertNotIn('gpt-6.2-sol', text)
         self.assertNotIn('r1-sol.md', text)
         self.assertEqual(text.count('--output "$RUN_DIR/r1-astra.md"'), 1)
-        self.assertIn('Gemini 4 Neon + Claude Opus 5.5 + GPT-6.3 Astra', text)
+        self.assertIn('Gemini 4 Neon + Claude Opus + GPT-6.3 Astra', text)
+        self.assertNotIn('Opus 5.5', text)
+        self.assertNotIn('Opus 5.5', protocol.read_text())
+        self.assertNotIn('claude-opus-5.5', protocol.read_text())
         self.assertIn('| GPT-6.3 Astra (`high`) | Outcome |', text)
         self.assertIn('ask-claude --plan -m opus', text)
         self.assertIn('ask-claude --plan -m fable', text)

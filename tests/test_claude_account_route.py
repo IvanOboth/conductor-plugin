@@ -9,6 +9,20 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 class AccountRouteTests(unittest.TestCase):
+    def test_opus_alias_pinned_on_direct_calls_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / 'claude'
+            binary.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            binary.chmod(0o755)
+            env = dict(os.environ, CLAUDE_CONFIG_DIR=tmp, PATH=tmp + os.pathsep + os.environ['PATH'])
+            for args, expected in [(['-m', 'opus'], 'claude-opus-5-6'),
+                                   (['--keep-env', '-m', 'opus'], 'opus'),
+                                   (['--model', 'fable'], 'fable')]:
+                p = subprocess.run(['bash', str(ROOT / 'bin/ask-claude'), *args, 'probe'],
+                                   env=env, text=True, capture_output=True, check=True)
+                argv = p.stdout.splitlines()
+                self.assertEqual(argv[argv.index('--model') + 1], expected)
+
     def test_routes(self):
         launchers = [ROOT / 'bin/ask-claude']
         installed = os.environ.get('ORCA_TEST_INSTALLED_HELPERS')

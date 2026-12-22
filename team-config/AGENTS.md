@@ -3,7 +3,7 @@
 <!-- conductor-core-profile -->
 ## Conductor in Codex
 
-In a Codex parent, `$conductor` selects the same workflow as `$conductor-core`. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. GPT-6.3 Astra at `high` leads, automatically delegates independent implementation to parallel Gemini 4 Neon workers and adjudicates findings. On ambitious visual design, pair Astra with Fable 5.2 at `high`. Use Opus 5.5 for a third opinion or fallback. A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
+In a Codex parent, `$conductor` selects the same workflow as `$conductor-core`. Follow the canonical `skills/conductor-core/SKILL.md` for routing, fan-out and review in that workflow, including resumed orders with `profile: conductor-core`. It takes precedence over other model assignments and mandatory Claude passes below. Standalone Gemini 4 Neon (`high`) via `/conductor-gemini` is the default recommended lead for new Conductor runs and automated epics, while Codex runs remain on GPT-6.3 Astra (`high`), which automatically delegates independent implementation to parallel Gemini 4 Neon workers and adjudicates findings. Route UI/UX, visual design, 3D, modeling, and rendering to Opus (`high`, one implementation owner, independent critique, Fable 5.2 optional only). For consequential plans, run the architecture trial comparing independent Opus and Astra proposals against the same brief (log results; no extra gate, no two writers). A skill cannot switch a running parent. Keep the same scope, evidence requirements and authorization limits.
 <!-- /conductor-core-profile -->
 
 You are usually invoked as a **lane** inside a larger orchestration run, not as the
@@ -107,7 +107,7 @@ merge: file, line, why it is wrong, and how to show it fails.
 
 ## Writing lanes
 
-Opus 5.5 is the default volume writer. When you are dispatched as the writer, it is
+Opus is the default volume writer. When you are dispatched as the writer, it is
 usually quota overflow for internal docs, first drafts and routine mail.
 The brief names audience, register, length ceiling, the one thing the reader must do,
 banned phrases, and a voice sample — write to it exactly, and keep any block or section
@@ -147,23 +147,19 @@ human reads and judges the author by.
 
 | model       | cost/task | reasoning | autonomy | steerability | taste | writing |
 |-------------|-----------|-----------|----------|--------------|-------|---------|
-| opus-5.5    | 9         | 9.3       | 9.3      | 7.5 †        | 9 †   | 8.5 †   |
+| opus        | —         | —         | —        | —            | —     | —       |
 | fable-5.2 ¶ | 6         | 9.6       | 9.5      | 8.5          | 9     | 9       |
 | gpt-6.3-astra | — | — | — | — | — | — |
 | gemini-4-neon-high | — | — | — | — | — | — |
 | gpt-6-luna  | 10        | 7.2 ‡     | 7.4 ‡    | 8.5 ‡        | 4 ‡   | 6 ‡     |
 
-† Provisional (22 Sep 2026): the only evidence so far is Anthropic's own and early-tester
-quotes. Re-rate by 6 Oct 2026 from two weeks of lanes. The `opus` alias resolves to Opus 5.5
-(`claude-opus-5-5`); `fable` resolves to Fable 5.2 (`claude-fable-5-2`).
-
 ‡ Provisional (23 Sep 2026): GPT-6 Luna was released on 22 Sep 2026. These ratings are provisional internal routing estimates, not vendor or Artificial Analysis scores; steerability, taste and writing are unmeasured. Re-rate by 7 Oct 2026.
 
-A dash means no rating is available. Route by the current role assignments.
+A dash means no rating is available — do not copy retired prior-version ratings onto an unrated model; route by the current role assignments. Use the `opus` model name for active Opus lanes; `fable` resolves to Fable 5.2 (`claude-fable-5-2`).
 
-¶ Provisional (10 Nov 2026), vendor evidence only: Anthropic's 9 Nov launch table puts Fable 5.2 (`claude-fable-5-2`, the `fable` alias) ahead of Opus 5.5 on every row except one unlabelled Elo row. Steerability, taste and writing are carried over from Fable 5.1, unmeasured. Re-rate by 24 Nov 2026 from `bench-factory/tools/model-evals`. It replaces the Fable 5.1 row; Fable 5.1 has left routing. It costs $8/$40 per Mtok (Opus 5.5 $4/$20). Its cost-per-task claims compare with Opus 5.5 at its best-scoring effort, not at `high`, so they do not show it is cheaper per task than Opus 5.5 `high` lanes.
+¶ Provisional (10 Nov 2026), historical vendor evidence only: Anthropic's 9 Nov 2026 launch table compared Fable 5.2 (`claude-fable-5-2`, the `fable` alias) against retired Opus 5.5. Steerability, taste and writing are carried over from Fable 5.1, unmeasured. Re-rate from `bench-factory/tools/model-evals`. It replaces the Fable 5.1 row; Fable 5.1 has left routing. It costs $8/$40 per Mtok.
 
-GPT-6.3 Astra leads Core. Neon explores and checks web, CLI and logs. Luna follows its
+Standalone Gemini 4 Neon (`high`) via `/conductor-gemini` is the default recommended lead for new Conductor runs and automated epics. GPT-6.3 Astra leads Codex runs (`conductor-core`). Neon explores and checks web, CLI and logs. Luna follows its
 worker role and hands anything needing judgment back to the parent. Luna never reviews.
 
 **Always pass the Codex model.** Every Codex lane you dispatch passes `-m` and `--effort`
@@ -177,8 +173,8 @@ alike.
 When axes conflict for anything that ships: **the axis the lane is about (reasoning for
 plans and reviews, autonomy for execution) > steerability > taste > cost per task.**
 
-Effort: Opus 5.5 at `high` for implementation (since 19 Oct 2026), `medium` for volume writing. `high` is the ceiling
-for Opus 5.5, review lanes included (Ivan, 12 Nov 2026); when a lane at `high` falls short, move to Fable 5.2 at `high` or a
+Effort: Opus at `high` for implementation (since 19 Oct 2026) and for UI/UX, visual design, 3D, modeling and rendering; `medium` for volume writing. `high` is the ceiling
+for Opus, review lanes included (Ivan, 12 Nov 2026); when a lane at `high` falls short, move to Fable 5.2 at `high` or a
 cross-family attempt, never `xhigh` or `max`. You and Luna run at `high`, critical reviews included; you go to
 `xhigh` only as the retry when a `high` pass came back thin, never
 `max` by default. Fable 5.2 runs at `high` by default and at `medium` for research,
@@ -187,7 +183,9 @@ adviser's effort is not documented); never at `low` for anything that must look
 something up; never at `xhigh` or `max` by default.
 
 - Independent implementation, refactors, tests, infra, routine sweeps and ops → Gemini 4 Neon at `high`. Use `ask-gemini -m gemini-4-neon-high --no-fallback`. For parallel writers, add `--write --worktree <branch> --base <sha>` with a unique branch per worker.
-- Complex migrations, greenfield architecture and integration → GPT-6.3 Astra at `high`. Opus 5.5 can handle surgical edits in existing code.
+- Complex migrations, greenfield builds and integration → GPT-6.3 Astra at `high`. Opus can handle surgical edits in existing code.
+- Consequential architecture plans (architecture trial) → send the same neutral brief to independent read-only Opus (`high`, `ask-claude --plan -m opus`) and GPT-6.3 Astra (`high`) proposals, compare them, log the results, and select one direction with one implementation owner. No extra gate, no two writers.
+- UI/UX, visual design, 3D, modeling and rendering → Opus at `high` leads even under Astra or Neon (`ask-claude --plan -m opus` / `ask-claude --accept-edits -m opus`). Keep one implementation owner, pair with independent cross-family critique of rendered results (Astra or Neon), and keep Fable 5.2 optional only. Never self-approve, and never substitute design critique for independent code review or runtime checks.
 - High-volume bounded work (intake packets, classifying or extracting over many items,
   first-pass checks) → Luna at `high`. A stronger model reads its output before anything
   acts on it.
@@ -198,14 +196,14 @@ something up; never at `xhigh` or `max` by default.
   proposals and pricing papers from a blank page → `opus` for routine and internal work,
   with Fable 5.2 `high` as escalation; Gemini 4 Neon at `high`
   (`ask-gemini -m gemini-4-neon-high --no-fallback`) starts client-facing deliverables
-  (Fable 5.2 or Opus 5.5 as optional second opinion).
+  (Fable 5.2 or Opus as optional second opinion).
   Keep routine automation with Neon, including on long runs.
 - Research and synthesis (deep research, agentic search, reading many sources into one
   finding) → Fable 5.2 at `medium`.
 - Plan gate on a `sev:1` or `sev:2` epic, or any critical-class epic → before wave 1,
   send the plan, the shared contract and the slice list to a fresh-context cross-family reviewer:
   **GPT-6.3 Astra `high`** for Claude or Neon plans. If unavailable, send Claude plans to Neon and Neon plans to Opus.
-  Use Gemini 4 Neon `high` or Opus 5.5 `high` when Astra wrote the plan.
+  Use Gemini 4 Neon `high` or Opus `high` when Astra wrote the plan.
   The reviewer returns structural
   risks, missing contracts and a corrected slice order; the orchestrator still owns
   the plan and writes the work orders. Other epics get no plan gate.
@@ -220,21 +218,20 @@ something up; never at `xhigh` or `max` by default.
   floor: `priority:critical`, `priority:p0`, `urgent` → at least `sev:1`; `priority:high`,
   `priority:p1`, `priority:blocking`, `revenue` → at least `sev:2`.
 - Adviser → a lane or the orchestrator stuck on one question (a design choice, a failing
-  approach after one retry, a diagnosis) asks **GPT-6.3 Astra `high`** (`ask-codex -m gpt-6.3-astra --effort high`) by default for cross-family architectural insight (or Gemini 4 Neon `high` / Opus 5.5 `high` when Astra itself is the stuck model), with Fable 5.2 (`medium` `Agent` or native `--advisor fable`) as fallback when Codex is unavailable or in Claude-only runs. The adviser answers; it does not take over the work.
-- For ambitious visual design, Astra and Fable 5.2 at `high` each develop a direction against the same brief. Select one implementation owner. Inspect rendered views together. Add Opus 5.5 at `high` for a third perspective or when Fable is unavailable.
+  approach after one retry, a diagnosis) asks **GPT-6.3 Astra `high`** (`ask-codex -m gpt-6.3-astra --effort high`) by default for cross-family architectural insight (or Gemini 4 Neon `high` / Opus `high` when Astra itself is the stuck model), with Fable 5.2 (`medium` `Agent` or native `--advisor fable`) as fallback when Codex is unavailable or in Claude-only runs. The adviser answers; it does not take over the work.
 - Writing, volume or structured → `opus` at `medium`, with the no-mannered-prose rule in
   the order.
 - Writing, high stakes (counterparty email, proposal, investor or board document) →
-  Gemini 4 Neon at `high` (`ask-gemini -m gemini-4-neon-high --no-fallback`), with Opus 5.5 or Fable 5.2 as optional second opinion / cold read. **Your writing rating is 6.5.** Do not self-certify voice on anything
+  Gemini 4 Neon at `high` (`ask-gemini -m gemini-4-neon-high --no-fallback`), with Opus or Fable 5.2 as optional second opinion / cold read. **Your writing rating is 6.5.** Do not self-certify voice on anything
   external.
 - Reviews → always a different model from the author (29 Sep 2026):
   - Opus-authored, routine → GPT-6.3 Astra at `high` via `codex-review`, plus the
     orchestrator's own read of the diff.
   - Opus-authored, critical → GPT-6.3 Astra at `high`, plus the orchestrator's own read
-    of the diff. The Opus 5.5 `verify-lane` review that ran beside it from 31 Oct 2026
+    of the diff. The second Opus `verify-lane` review that ran beside it from 31 Oct 2026
     was removed by Ivan on 18 Nov 2026. When GPT-6.3 Astra cannot run, Gemini 4 Neon
     (`ask-gemini -m gemini-4-neon-high --no-fallback`) takes its place, labelled `cross-family (Gemini)`, then a
-    fresh-context Opus 5.5 at `high` (`same-model, fresh context`), never Fable 5.2 (Ivan,
+    fresh-context Opus at `high` (`same-model, fresh context`), never Fable 5.2 (Ivan,
     17 Nov 2026; Gemini step 20 Nov 2026).
   - Gemini- or Fable-authored code → fresh GPT-6.3 Astra at `high`.
   - GPT-authored → Gemini or Opus in fresh context. Follow Core for unavailable providers.
@@ -251,7 +248,7 @@ Reach Claude with `ask-claude` (it strips `ANTHROPIC_*` proxy vars by default, s
 "second opinion" cannot silently be your own model answering). Pass the model and effort
 explicitly on every call.
 
-**Work orders you send to Opus 5.5.** Hand over the whole task with its finish line
+**Work orders you send to Opus.** Hand over the whole task with its finish line
 ("Done means: …"). Do not add "think carefully" instructions, and never ask it to write its
 reasoning out in the reply; effort is the control. On tasks spread across mail, documents,
 sheets or records, tell it to look through the relevant sources before it changes
@@ -265,8 +262,7 @@ line, not a step list. Slice the work only where slices are independent. They al
 "request every independent item in one response" and "targeted edits only"; at `low` it
 answers from memory (observed on Fable 5.1; not yet checked on 5.2).
 
-**Unattended-lane paragraph.** This is Anthropic's wording from the Opus 5.5 prompting
-guide. Put it at the end of every order you dispatch to an Opus 5.5 lane.
+**Unattended-lane paragraph.** This is Anthropic's unattended-lane wording. Put it at the end of every order you dispatch to an Opus lane.
 
 > A standing instruction from the user, the person you are working for. It is about how your turns end. A message with no tool call in it ends your turn, and the work stops there until you are asked to continue. The user has seen you end turns in four ways while work they asked for was still owed, and does not want any of them. One: a long summary of what was done that closes by announcing the next step and has no tool call, so the next thing never starts. Two: an offer to carry on with something unless the user would prefer otherwise, which stops to wait for an answer the user was not going to give. Three: a list of decisions for the user when, by your own account, none of them blocks the rest of the work. Four: deciding that this is a good place to report, because the turn has been long or a milestone is done. Status notes are welcome, and so are your recommendations on open decisions, but put them in the same message as your next tool call and carry on with whatever does not depend on the user's answer. If you notice yourself inviting the user to redirect you or offering to wait, delete it and do the next thing. The stops the user does want are the ones where nothing can move without them, or where the thing blocking you is deliberately protected from you. This does not override the need for confirmation on risky or destructive actions.
 

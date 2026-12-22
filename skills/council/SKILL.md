@@ -1,16 +1,16 @@
 ---
 name: council
-description: Multi-provider, subscription-clean council across Gemini 4 Neon (high), GPT-6.3 Astra (high), Claude Opus 5.5 (high), and Claude Fable 5.2 (high). Supports Mode A (fast 3-family read-only PR audit with /10 round scorecard tables) and Mode B (blind Round 1 investigation, anonymized Round 2 cross-model peer review across all 4 frontier seats, and Round 3 consensus verdict & dissent ledger). Use for /council, $council, "run the council", "council review", "multi-model consensus", "peer-review deliberation", hard architecture forks, ambiguous root causes, or high-risk PR audits.
+description: Multi-provider, subscription-clean council across Gemini 4 Neon (high), GPT-6.3 Astra (high), Claude Opus (high), and Claude Fable 5.2 (high). Supports Mode A (fast 3-family read-only PR audit with /10 round scorecard tables) and Mode B (blind Round 1 investigation, anonymized Round 2 cross-model peer review across all 4 frontier seats, and Round 3 consensus verdict & dissent ledger). Use for /council, $council, "run the council", "council review", "multi-model consensus", "peer-review deliberation", hard architecture forks, ambiguous root causes, or high-risk PR audits.
 ---
 
 # Council — Multi-Provider Review & Peer-Review Consensus
 
-Run an independent, subscription-clean council across all three frontier model families — **Gemini 4 Neon (`high`)**, **GPT-6.3 Astra (`high`)**, **Claude Opus 5.5 (`high`)**, and **Claude Fable 5.2 (`high`)** — with zero extra API billing and zero anchoring bias.
+Run an independent, subscription-clean council across all three frontier model families — **Gemini 4 Neon (`high`)**, **GPT-6.3 Astra (`high`)**, **Claude Opus (`high`)**, and **Claude Fable 5.2 (`high`)** — with zero extra API billing and zero anchoring bias.
 
 Built on two modes:
 
-1. **Mode A — Review Council.** For a PR or diff, run **Gemini 4 Neon + Claude Opus 5.5 + GPT-6.3 Astra** in parallel, read-only on the same snapshot. Add **Claude Fable 5.2** for ambitious UI or strategy. The parent validates blockers and records the `/10` scorecard.
-2. **Mode B — Consensus Deliberation Council (3-round blind peer review):** For hard architecture forks, ambiguous root causes, and major design bets — defaults to the **full 4-seat frontier panel** (**Gemini 4 Neon + GPT-6.3 Astra + Claude Opus 5.5 + Claude Fable 5.2**, covering 3/3 model families; drop Fable to a 3-seat `Neon + Astra + Opus` panel only when Fable weekly quota is tight):
+1. **Mode A — Review Council.** For a PR or diff, run **Gemini 4 Neon + Claude Opus + GPT-6.3 Astra** in parallel, read-only on the same snapshot. Add **Claude Fable 5.2** optionally for ambitious UI or strategy. The parent validates blockers and records the `/10` scorecard.
+2. **Mode B — Consensus Deliberation Council (3-round blind peer review):** For hard architecture forks, ambiguous root causes, and major design bets — defaults to the **full 4-seat frontier panel** (**Gemini 4 Neon + GPT-6.3 Astra + Claude Opus + Claude Fable 5.2**, covering 3/3 model families; drop Fable to a 3-seat `Neon + Astra + Opus` panel only when Fable weekly quota is tight):
    - **Round 1 (Blind Investigation & Proposal):** Every member independently inspects the codebase/evidence and writes its own root-cause theory and concrete plan — 100% blind to the other models.
    - **Round 2 (Anonymized Cross-Model Peer Review):** Every member receives all Round 1 proposals anonymized as `Proposal A`, `Proposal B`, `Proposal C`, `Proposal D` (model names and provider cues stripped so nobody defers to prestige), critiques concrete flaws/blind spots, ranks proposals, and votes `ENDORSE`, `ENDORSE WITH AMENDMENTS`, or `OBJECT`.
    - **Round 3 (Consensus Verdict & Dissent Ledger):** The orchestrator synthesizes the agreed consensus and surviving amendments, explicitly surfaces every unresolved dissent for Ivan, and outputs a crisp verdict table (or a Bench HTML decision ledger for major calls).
@@ -39,12 +39,12 @@ Read [references/peer-review-protocol.md](references/peer-review-protocol.md) fo
 1. **Subscription-clean routing only (zero extra API billing):**
    - **Gemini 4 Neon (`high`):** `ask-gemini -m gemini-4-neon-high --no-fallback` (Google AI Ultra subscription). Always pass `--no-fallback` so it never silently switches to the paid API (`\$3/\$15` per Mtok, no tools). Never pass `--write`.
    - **GPT-6.3 Astra (`high`)** occupies the Codex seat in both modes. Use `ask-codex -m gpt-6.3-astra --effort high` explicitly. For Mode A require proof for blockers and stop after Round 2 unless its fix caused a confirmed regression.
-   - **Claude Opus 5.5 (`high`):** `CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus` (Claude subscription via Orca selected account; strips `ANTHROPIC_*` proxy vars automatically).
-   - **Claude Fable 5.2 (`high`):** `CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable` (default 4th seat alongside Opus in Mode B deliberation; add in Mode A for ambitious UI or strategy; never silently substitute a second Claude seat for a missing Gemini or Codex family).
+   - **Claude Opus (`high`):** `CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus` (Claude subscription via Orca selected account; strips `ANTHROPIC_*` proxy vars automatically).
+   - **Claude Fable 5.2 (`high`):** `CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable` (default 4th seat alongside Opus in Mode B deliberation; optional in Mode A for ambitious UI or strategy; never silently substitute a second Claude seat for a missing Gemini or Codex family).
    - **NEVER use Antigravity `/swarm` Opus** (which bills against Google AI Ultra quota instead of Claude subscriptions).
 2. **Fail honestly — never substitute:**
    - If a provider fails, times out, or is out of quota, record `UNAVAILABLE (<reason>)` in the scorecard or ledger.
-   - **NEVER silently substitute** a second model from an already-represented family (e.g., seating both Opus 5.5 and Fable 5.2 counts as **2 Claude seats = 1 Claude family**, never 2 families — report `3/3 families (<N> seats: <responding models>)`, such as `3/3 families (4 seats: Neon, Astra, Opus, Fable)` when all 4 respond or `3/3 families (3 seats: Neon, Astra, Opus)` if Fable is omitted or unavailable, and `DEGRADED (2/3 families — <missing> unavailable)` if Gemini or Codex fails).
+   - **NEVER silently substitute** a second model from an already-represented family (e.g., seating both Opus and Fable 5.2 counts as **2 Claude seats = 1 Claude family**, never 2 families — report `3/3 families (<N> seats: <responding models>)`, such as `3/3 families (4 seats: Neon, Astra, Opus, Fable)` when all 4 respond or `3/3 families (3 seats: Neon, Astra, Opus)` if Fable is omitted or unavailable, and `DEGRADED (2/3 families — <missing> unavailable)` if Gemini or Codex fails).
    - A 2-family council may proceed only if explicitly labelled `DEGRADED (2/3 families — <missing> unavailable)`; if full 3-family quorum is required for the decision, stop and tell Ivan.
 3. **Zero file edits during active review or investigation:**
    - While any council delegate is inspecting the repository (any Mode A round, or Mode B Rounds 1–2), **nobody — neither delegates nor the orchestrator — may edit, stage, checkout, rebase, or write files inside the repo**. Every member must evaluate the exact same commit SHA and diff.
@@ -83,7 +83,7 @@ ask-codex -m gpt-6.3-astra --effort high \
   --output "$RUN_DIR/r1-astra.md" \
   "Follow the instructions in the context file. Do not edit, write, or create any repository files."
 
-# Seat 3: Claude Opus 5.5 (high) — Claude subscription (read-only plan mode; pin effortLevel=high)
+# Seat 3: Claude Opus (high) — Claude subscription (read-only plan mode; pin effortLevel=high)
 CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus \
   --context "$RUN_DIR/r1-brief.md" \
   "Follow the instructions in the context file. Read-only inspection only; do not edit files." \
@@ -107,7 +107,7 @@ CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable \
 Use Mode A for high-risk PRs and multi-file diffs where you want fast, calibrated `/10` verification from all 3 families.
 
 1. **Freeze snapshot & write brief:** Record `BASE_SHA` and `HEAD_SHA` (`git rev-parse HEAD`), confirm `git status --short` is clean (or snapshot exact unstaged diff), and write `$RUN_DIR/r1-brief.md` with: PR goal/acceptance criteria, exact diff range (`git diff <base>...<head>`), files changed, and the Mode A Round 1 prompt from [references/peer-review-protocol.md](references/peer-review-protocol.md#mode-a-review-prompts-and-10-rubric).
-2. **Parallel read-only Round 1.** Launch Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3 Astra. Add Fable 5.2 for ambitious UI or strategy. Each seat must be fresh. For each changed slice, only a different family from its author counts toward cross-family review. **Touch zero repo files while they run.**
+2. **Parallel read-only Round 1.** Launch Gemini 4 Neon, Claude Opus, and GPT-6.3 Astra. Add Fable 5.2 optionally for ambitious UI or strategy. Each seat must be fresh. For each changed slice, only a different family from its author counts toward cross-family review. **Touch zero repo files while they run.**
 3. **Verify & triage:** Check `git status --short` is unchanged. Read all active seat outputs and verify every cited blocker against the real code. Sort into:
    - **Fix now** (confirmed bugs, security/data/contract defects, broken invariants)
    - **Dismissed / out-of-scope** (false positives, style preferences, unrequested scope expansion — state why in 1 line)
@@ -119,7 +119,7 @@ Use Mode A for high-risk PRs and multi-file diffs where you want fast, calibrate
 ```markdown
 ## Council Review Scorecard
 
-| Round | Commit | Gemini 4 Neon (`high`) | Claude Opus 5.5 (`high`) | GPT-6.3 Astra (`high`) | Outcome |
+| Round | Commit | Gemini 4 Neon (`high`) | Claude Opus (`high`) | GPT-6.3 Astra (`high`) | Outcome |
 |---|---|---|---|---|---|
 | Round 1 | `abc1234` | 7/10 — 2 blockers | 8/10 — 1 blocker | 7/10 — 2 blockers | Fixes applied |
 | Round 2 | `def5678` | 9/10 — LGTM | 9/10 — LGTM | 9/10 — LGTM | Ship-ready |
@@ -140,7 +140,7 @@ Use Mode B for ambiguous root causes, irreversible architecture choices, and hig
 ### Round 1 — Blind Independent Investigation & Proposal
 
 1. Write `$RUN_DIR/r1-brief.md` with **strictly neutral framing**: the symptom or decision fork, exact `HEAD` SHA, observable facts/logs, hard constraints, and non-goals. **Do not include your own hypothesis or preferred option.**
-2. Launch all 4 frontier seats in parallel (**Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2**; or 3 seats `Neon + Astra + Opus` if Fable weekly quota is tight), read-only with zero repo edits. Each member independently investigates the codebase and writes its proposal to `$RUN_DIR/r1-<model>.md` following the Round 1 schema in [references/peer-review-protocol.md](references/peer-review-protocol.md#round-1-blind-investigation-prompt).
+2. Launch all 4 frontier seats in parallel (**Gemini 4 Neon, GPT-6.3 Astra, Claude Opus, Claude Fable 5.2**; or 3 seats `Neon + Astra + Opus` if Fable weekly quota is tight), read-only with zero repo edits. Each member independently investigates the codebase and writes its proposal to `$RUN_DIR/r1-<model>.md` following the Round 1 schema in [references/peer-review-protocol.md](references/peer-review-protocol.md#round-1-blind-investigation-prompt).
 3. Wait until every running seat finishes (or cleanly times out / fails honestly) before starting Round 2. Verify `git status --short` is unchanged.
 
 ### Round 2 — Anonymized Cross-Model Peer Review

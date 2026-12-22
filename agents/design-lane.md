@@ -1,7 +1,7 @@
 ---
 name: design-lane
-description: Opus 5.5 at high effort handles routine UI design or a third perspective on ambitious visual design. Pair Astra with Fable 5.2 first on flagship surfaces. Opus can substitute for Fable. Follow the active profile in Claude-only runs.
-model: opus
+description: Opus at high effort leads UI/UX, visual design, 3D, modeling, and rendering (one implementation owner, paired with independent cross-family critique; Fable 5.2 optional only). Follow the active profile in Claude-only runs.
+model: claude-opus-5-6
 effort: high
 experimental:
   cacheTtl: 5m

@@ -98,7 +98,7 @@ Return your proposal in this exact structure:
 Before building `r2-packet.md`, the orchestrator MUST sanitize every Round 1 file:
 
 1. **Randomize labels every run:** Randomly permute all surviving proposals into `Proposal A` through `Proposal <N>` (typically `A`–`D` for the 4-seat Mode B panel, `A`–`C` for 3 seats, or `A`–`B` in a degraded 2-family run). Never keep a fixed order like "A is always Gemini".
-2. **Store mapping privately:** Write `$RUN_DIR/mapping.json` (e.g. `{"A": "gpt-6.3-astra", "B": "gemini-4-neon-high", "C": "claude-opus-5.5", "D": "claude-fable-5.2"}`) and **do not pass it to any Round 2 delegate**.
+2. **Store mapping privately:** Write `$RUN_DIR/mapping.json` (e.g. `{"A": "gpt-6.3-astra", "B": "gemini-4-neon-high", "C": "opus", "D": "claude-fable-5.2"}`) and **do not pass it to any Round 2 delegate**.
 3. **Strip all authorship & identity cues from proposal bodies:**
    - Remove CLI wrapper banners (`--- Claude Response ---`, `--- End Claude Response ---`, `ask-gemini: path=subscription`, Codex session headers/footers).
    - Remove self-identifying or authorship mentions of model/provider names (`Gemini`, `Neon`, `Claude`, `Opus`, `Fable`, `Codex`, `GPT`, `Astra`, `Sol`, `Anthropic`, `OpenAI`, `Google`), while **preserving genuine technical subjects** (e.g., if a routing proposal discusses target runtime flags like `-m gpt-6.3-astra`, keep the technical model ID intact rather than redacting the proposal's substance).
@@ -157,7 +157,7 @@ After unmasking `$RUN_DIR/mapping.json` and independently checking contested cit
 ```markdown
 ## Council Consensus Verdict — <Topic>
 
-- **Quorum:** `3/3 families (4 seats: Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.5, Claude Fable 5.2)` *(or `3/3 families (3 seats)` / `DEGRADED (2/3 families — <provider> UNAVAILABLE: <reason>)`)*
+- **Quorum:** `3/3 families (4 seats: Gemini 4 Neon, GPT-6.3 Astra, Claude Opus, Claude Fable 5.2)` *(or `3/3 families (3 seats)` / `DEGRADED (2/3 families — <provider> UNAVAILABLE: <reason>)`)*
 - **Status:** `CONSENSUS` | `CONSENSUS WITH AMENDMENTS` | `SPLIT — DECISION NEEDED`
 - **Commit Evaluated:** `<HEAD_SHA>`
 
