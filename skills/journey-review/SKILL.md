@@ -1,6 +1,6 @@
 ---
 name: journey-review
-description: Walk a persona's real job through a product (a salesperson visiting an outlet, taking an order, adjusting it, collecting payment, giving a receipt; a back-office user settling a truck) using the project's feature map and helper, find where the flow does not match how that person works or is not intuitive, investigate why in the code, design the better workflow, and fix it or file it with the proposal. Use for "/journey-review", "is this flow intuitive", "walk the salesperson's day", "the visit flow feels clunky", "review the UX of <journey>", "make the payment flow easier", or after a feature map exists and a journey matters to clients. Works with verify-skill-* (maps and helpers), build-flow-contract (scored checks), uiux-review (screen polish) and flow-wireframe (proposals).
+description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, run blind multi-model competing single-page Nano Banana 3 workflow boards (Opus 5.6 + GPT-6.3 Astra + Gemini 4 Neon) to compare and blend the best design, and hand the winning workflow to builders with full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
 disable-model-invocation: true
 ---
 
@@ -127,17 +127,22 @@ the result. Choose the emphasis for this journey without prescribing a number of
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
-### Single-page coherent workflow board (Opus 5.6 → Nano Banana 3 → Builders)
+### Single-page coherent workflow boards (3-Model Blind Panel → Nano Banana 3 → Pick/Blend → Builders)
 
-When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), run the **single-page coherent workflow board** pass before writing code:
+When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **do not settle for a single model's first guess** — run a **3-model blind competing panel** before writing code:
 
-1. **Opus 5.6 directs the workflow and writes the Nano Banana 3 prompt** (`CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus`): from either a recorded journey critique or a plain-English feature/workflow brief, Opus 5.6 defines the 3–5 screens, transitions, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
-2. **Nano Banana 3 renders the entire workflow on ONE page in ONE generation** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` / `--input-image` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII): all 3–5 screens sit on one coherent sheet with numbered step headers, subtle transition arrows, locked palette/typography/chrome, and consistent fictional figures across steps — avoiding the visual drift of disconnected single-screen mocks.
-3. **Hand the board + Opus 5.6 guidance to builders**: pass the generated `workflow-board.png`, `opus-workflow-prompt.md`, and `builder-handoff.md` directly to **Opus 5.6** and/or **GPT-6.3 Astra** so they implement the whole coherent flow (live code still owns exact data, arithmetic, permissions, and domain rules).
+1. **Three blind workflow architects design in parallel** on the exact same brief/critique, each from a distinct starting perspective:
+   - **Claude Opus 5.6 (`high`)** — Operational Clarity & Reconciliation Bridge
+   - **GPT-6.3 Astra (`high`)** — Daily Trend & Exception-First Comparison
+   - **Gemini 4 Neon (`high`)** — Split-Context Workspace & Instant Scope Switching
+   Each writes a structured workflow map, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
+2. **Nano Banana 3 renders 3 competing single-page boards in parallel** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII). Each board puts **all 3–5 screens of that proposal on ONE coherent page in ONE generation** with numbered step headers, transition arrows, locked design tokens, and reconciled fictional figures.
+3. **Compare side by side, pick/blend the best, then hand to builders**: show all 3 competing boards in a side-by-side HTML comparison, pick the winning structure + borrow the strongest elements from the other two, and pass the blended spec + boards (`builder-handoff.md`) directly to **Opus 5.6** and/or **GPT-6.3 Astra** to build (live code still owns exact data, arithmetic, permissions, and domain rules).
 
 On the bench, run this directly via `bench-journey-review` (always using cleared, synthetic/privacy-safe PNG/JPEG/WebP `--ref` screenshots):
-- From a cleared synthetic Ardia recording: `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
-- Directly from a feature or workflow explanation (no recording needed): `bench-journey-review --brief feature-brief.md [--ref existing.png]` or `bench-journey-review --feature "<workflow description>" [--ref existing.png]`
+- **Recommended 3-model blind panel from a feature/workflow brief:** `bench-journey-review --brief feature-brief.md --panel [--ref existing.png]` (or `--feature "<description>" --panel`)
+- **3-model blind panel from a cleared synthetic Ardia recording:** `bench-journey-review --synthetic-reviewed "$RUN" --concept --panel [--ref existing.png]`
+- **Fast single-board pass (Opus 5.6 only, omit `--panel`):** `bench-journey-review --brief feature-brief.md [--ref existing.png]`
 
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
