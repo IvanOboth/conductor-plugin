@@ -424,6 +424,13 @@ class ActiveRoutingTests(unittest.TestCase):
             self.assertNotIn('| Volume writing (film blocks, storyboards, internal docs, drafts) | Opus `medium` |', raw, rel)
             self.assertNotIn('Opus is the default volume writer.', raw, rel)
             self.assertNotIn('Writing, volume or structured → `opus` at `medium`', raw, rel)
+            self.assertNotIn('optional Opus or Fable 5.2 cold read', raw, rel)
+            self.assertNotIn('Opus (`high`) or Fable 5.2 (`high`)', raw, rel)
+        write_lane = (ROOT / 'agents/write-lane.md').read_text()
+        self.assertNotIn('Volume writing goes to Opus at medium', write_lane)
+        self.assertIn('Gemini 4 Neon (`high`) is the primary author for high-stakes prose, volume writing', write_lane)
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertIn('run a Gemini 4 Neon copy scrub before shipping', core)
 
     def test_claudemd_stripped_prose_policing_and_effort_guardrails(self):
         claude_md = (ROOT / 'team-config/CLAUDE.md').read_text()
