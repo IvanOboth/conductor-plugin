@@ -127,11 +127,23 @@ the result. Choose the emphasis for this journey without prescribing a number of
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
+### Single-page coherent workflow board (Opus 5.6 → Nano Banana 3 → Builders)
+
+When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), run the **single-page coherent workflow board** pass before writing code:
+
+1. **Opus 5.6 directs the workflow and writes the Nano Banana 3 prompt** (`CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus`): from either a recorded journey critique or a plain-English feature/workflow brief, Opus 5.6 defines the 3–5 screens, transitions, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
+2. **Nano Banana 3 renders the entire workflow on ONE page in ONE generation** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` / `--input-image` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII): all 3–5 screens sit on one coherent sheet with numbered step headers, subtle transition arrows, locked palette/typography/chrome, and consistent fictional figures across steps — avoiding the visual drift of disconnected single-screen mocks.
+3. **Hand the board + Opus 5.6 guidance to builders**: pass the generated `workflow-board.png`, `opus-workflow-prompt.md`, and `builder-handoff.md` directly to **Opus 5.6** and/or **GPT-6.3 Astra** so they implement the whole coherent flow (live code still owns exact data, arithmetic, permissions, and domain rules).
+
+On the bench, run this directly via `bench-journey-review` (always using cleared, synthetic/privacy-safe PNG/JPEG/WebP `--ref` screenshots):
+- From a cleared synthetic Ardia recording: `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
+- Directly from a feature or workflow explanation (no recording needed): `bench-journey-review --brief feature-brief.md [--ref existing.png]` or `bench-journey-review --feature "<workflow description>" [--ref existing.png]`
+
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
 constraint allows it). Judge them against the yardstick, the domain rules and the product contract,
 and pick one with the reason. Write the chosen flow as a target ledger: the same columns, fewer
-overhead steps. For non-trivial UI, produce a `flow-wireframe` in the project's design language.
+overhead steps. For non-trivial UI, produce either the single-page coherent Nano Banana 3 workflow board above or a `flow-wireframe` in the project's design language.
 
 Money, stock and anything a client sees is a critical design surface: Opus at `high` leads the design pass with one implementation owner and an independent cross-family critique (Fable 5.2 optional only).
 
