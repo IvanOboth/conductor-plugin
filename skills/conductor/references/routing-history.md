@@ -2,6 +2,14 @@
 
 Cold reference for [Conductor](../SKILL.md). The active routing is the skill's **Model routing and lanes** section; this file keeps the dated benchmarks, the retired models and the reasons behind past routing changes, so the skill itself stays short. Nothing here prescribes a model for a new lane: where this file and the skill disagree, the skill wins.
 
+## 22 Dec 2026 — Gemini Helium & `agy` v1.6.2+ Orchestrator
+
+Verified against live `https://antigravity.google/docs/models.md` on 22 Dec 2026 (`agy` v1.6.2+):
+
+- **Antigravity Orchestrator executors updated:** Gemini Helium (`High`) replaced `gemini-4-hydrogen` as the default Orchestrator executor, and **Gemini Neon** became eligible as an Orchestrator executor as well (e.g. `Neon High` planner + `Helium High` executor, or `Neon High` planner + `Neon Low` executor), superseding the `agy` v1.5.16 executor restriction (`gemini-4-hydrogen` or `claude-sonnet-5-5` only).
+- **Headless `ask-gemini` models:** Supports `gemini-helium-{low,medium,high,xhigh}` alongside `gemini-4-neon-{low,medium,high,xhigh}` and `gemini-pro-orchestrator-neon` (`Neon High` planner + `Helium High` executor on `agy` v1.6.2+).
+- **Role split:** Standalone **Gemini 4 Neon High** (`gemini-4-neon-high`) stays the default Conductor lead, epic orchestrator, high-stakes code builder, and 100% filmmaking model; **Gemini Helium** enters routing as the fast workhorse / Orchestrator executor / parallel subagent model for bounded CRUD, mechanical sweeps, and test lanes.
+
 ## 16 Dec 2026 — Astra-led teams
 
 Independent implementation, investigations and routine automation moved to Neon. Astra took the Codex seat in both council modes and pairs with Fable for ambitious visual design, with Opus available for a third perspective. Neon replaced Sol for web, CLI and log verification. In one blinded local replay, each model classified 20/20 cases correctly (eight Chromium interactions, six CLI checks and six log assertions, including nine seeded faults). The replay did not cover native devices. Astra handles native or Codex-only tooling and independent verification of Neon changes.

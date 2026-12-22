@@ -349,6 +349,45 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertRegex(text, r'Adviser\s*\|\s*GPT-6\.3 Astra')
         self.assertRegex(text, r'Long reasoning\s*\|\s*GPT-6\.3 Astra')
 
+    def test_no_stale_agy_1_5_16_or_hydrogen_executor_claims_and_helium_documented(self):
+        stale = re.compile(
+            r'1\.5\.16|'
+            r'gemini-4-hydrogen|'
+            r'Hydrogen High|'
+            r'only allows.*Hydrogen|'
+            r'only permits.*gemini-4-hydrogen|'
+            r'no `Neon \+ Neon` Orchestrator mode',
+            re.IGNORECASE,
+        )
+        hits = []
+        for name, text in active_files():
+            for number, line in enumerate(text.splitlines(), 1):
+                if stale.search(line):
+                    hits.append(f'{name}:{number}: {line.strip()}')
+        self.assertEqual(hits, [])
+
+        gemini = (ROOT / 'skills/conductor-gemini/SKILL.md').read_text()
+        self.assertIn('agy` v1.6.2+', gemini)
+        self.assertIn('Gemini Helium', gemini)
+        self.assertIn('gemini-helium-{low,medium,high,xhigh}', gemini)
+        self.assertIn('gemini-4-neon-{low,medium,high,xhigh}', gemini)
+        self.assertIn('gemini-pro-orchestrator-neon', gemini)
+        self.assertIn('Neon High` planner + `Helium High` executor', gemini)
+        self.assertIn('Neon High` planner + `Neon Low` executor', gemini)
+        self.assertIn('100% of filmmaking', gemini)
+
+        readme = (ROOT / 'README.md').read_text()
+        self.assertIn('agy` v1.6.2+', readme)
+        self.assertIn('Gemini Helium', readme)
+        self.assertIn('gemini-helium-{low,medium,high,xhigh}', readme)
+        self.assertIn('gemini-pro-orchestrator-neon', readme)
+
+        codex_cli = (ROOT / 'skills/conductor/references/codex-cli.md').read_text()
+        self.assertIn('agy` v1.6.2+', codex_cli)
+        self.assertIn('gemini-helium-{low,medium,high,xhigh}', codex_cli)
+        self.assertIn('gemini-4-neon-{low,medium,high,xhigh}', codex_cli)
+        self.assertIn('gemini-pro-orchestrator-neon', codex_cli)
+
 
 class ConductorStructureTests(unittest.TestCase):
     def test_skill_stays_small(self):
