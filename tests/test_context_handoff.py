@@ -84,7 +84,7 @@ print(json.dumps({'ok': True, 'result': r}))
 '''
 
 
-def assistant(tokens, model='claude-opus-5-5', sidechain=False):
+def assistant(tokens, model='claude-opus-5-5', sidechain=False):  # historical-opus
     return {'type': 'assistant', 'isSidechain': sidechain, 'message': {'model': model, 'usage': {
         'input_tokens': 10, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': tokens - 10}}}
 
@@ -402,7 +402,7 @@ class HandoffTest(unittest.TestCase):
         self.state = self.dir / 'state'
         sd = self.state / 'conductor/context'
         sd.mkdir(parents=True)
-        (sd / 's1.json').write_text(json.dumps({'skill': 'conductor-claude', 'model': 'claude-opus-5-5',
+        (sd / 's1.json').write_text(json.dumps({'skill': 'conductor-claude', 'model': 'claude-opus-5-5',  # historical-opus
                                                 'permission_mode': 'bypassPermissions', 'pct': 72}))
 
     def tearDown(self):
@@ -441,7 +441,7 @@ class HandoffTest(unittest.TestCase):
         start = next(c for c in calls if c['argv'][:2] == ['thread', 'start'])
         argv = start['argv']
         self.assertEqual(argv[2:4], [str(self.wt.resolve()), '-'])
-        self.assertEqual(argv[argv.index('--model') + 1], 'claude-opus-5-5')
+        self.assertEqual(argv[argv.index('--model') + 1], 'claude-opus-5-6')
         self.assertEqual(argv[argv.index('--provider') + 1], 'claudeAgent')
         self.assertEqual(argv[argv.index('--title') + 1], 'Old conductor run (cont.)')
         self.assertTrue(start['stdin'].startswith('/conductor-claude Read '))
@@ -519,7 +519,7 @@ class HandoffTest(unittest.TestCase):
         calls = self.calls()
         create = next(c for c in calls if c[:2] == ['terminal', 'create'])
         launch = create[create.index('--command') + 1]
-        self.assertIn('claude --model opus --effort high --dangerously-skip-permissions', launch)
+        self.assertIn('claude --model claude-opus-5-6 --effort high --dangerously-skip-permissions', launch)
         self.assertEqual(create[create.index('--title') + 1], '#896 API v1 conductor (cont.)')
         send = next(c for c in calls if c[:2] == ['terminal', 'send'])
         prompt = send[send.index('--text') + 1]
@@ -655,7 +655,7 @@ class HandoffTest(unittest.TestCase):
     def test_successor_skips_permissions_whatever_this_session_was_in(self):
         sd = self.state / 'conductor/context/s1.json'
         for mode in ('plan', 'default', None):
-            sd.write_text(json.dumps({'skill': 'conductor', 'model': 'claude-opus-5-5', 'pct': 72,
+            sd.write_text(json.dumps({'skill': 'conductor', 'model': 'claude-opus-5-5', 'pct': 72,  # historical-opus
                                       **({'permission_mode': mode} if mode else {})}))
             p = self.run_handoff('--dry-run')
             self.assertIn('--dangerously-skip-permissions', json.loads(p.stdout)['launch'], mode)
@@ -675,7 +675,7 @@ class HandoffTest(unittest.TestCase):
         (self.state / 'conductor/context/s1.json').write_text(json.dumps(
             {'skill': 'conductor', 'model': 'claude-fable-5-2', 'pct': 72}))
         launch = json.loads(self.run_handoff('--dry-run').stdout)['launch']
-        self.assertIn('claude --model fable --fallback-model opus --effort high', launch)
+        self.assertIn('claude --model fable --fallback-model claude-opus-5-6 --effort high', launch)
 
     def test_every_permission_mode_is_explicit(self):
         for mode, flag in (('manual', '--permission-mode manual'), ('default', '--permission-mode default')):
@@ -690,7 +690,7 @@ class HandoffTest(unittest.TestCase):
     def test_orca_not_ready_prints_the_manual_command(self):
         p = self.run_handoff(ORCA_STATE='starting')
         self.assertEqual(p.returncode, 3)
-        self.assertIn('claude --model opus', p.stderr)
+        self.assertIn('claude --model claude-opus-5-6', p.stderr)
         self.assertFalse(any(c[:2] == ['terminal', 'create'] for c in self.calls()))
 
     def test_chain_guard(self):

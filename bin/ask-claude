@@ -258,6 +258,12 @@ elif [[ -n "$ANTHROPIC_BASE_URL" ]]; then
   echo "ask-claude: --keep-env set — request goes through $ANTHROPIC_BASE_URL, NOT to Claude" >&2
 fi
 
+# Keep subscription lanes on the release selected by the factory.
+# Explicit provider IDs and intentional proxy traffic remain caller-owned.
+if [[ "$KEEP_ENV" != true && "$MODEL" == opus ]]; then
+  MODEL=claude-opus-5-6
+fi
+
 # Build command
 CMD="$ENV_PREFIX claude --print"
 

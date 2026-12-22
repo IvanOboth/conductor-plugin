@@ -1,4 +1,4 @@
 interface:
   display_name: "Conductor"
-  short_description: "Lead Neon workers and design with Astra, Fable and Opus"
+  short_description: "Lead Neon workers, route UI/3D to Opus and pair with Astra"
   default_prompt: "Use $conductor to choose workers for this task, integrate their work and verify the result."

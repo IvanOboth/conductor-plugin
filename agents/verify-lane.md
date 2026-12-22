@@ -1,11 +1,11 @@
 ---
 name: verify-lane
 description: >-
-  Conductor’s fresh-context Opus 5.5 (high) adversarial verification lane. Use for GPT work
+  Conductor’s fresh-context Opus (high) adversarial verification lane. Use for GPT work
   (cross-family review), or in place of the GPT-6.3 Astra review when Astra
   cannot run and Gemini 4 Neon is unavailable (`same-model, fresh context`). Pass requirements and
   diff only, never author rationale.
-model: opus
+model: claude-opus-5-6
 effort: high
 tools: [Read, Grep, Glob, Bash, WebFetch]
 experimental:

@@ -140,7 +140,7 @@ Use GPT-6.3 Astra at `high` in fresh context for Claude and Gemini code, routine
 
 **When Astra cannot run** (out of quota or down), route the fallback by the **author's model family**:
 
-- **Gemini-authored changes:** route directly to an Opus 5.5 lane at `high` in fresh context (requirements and diff only), labelled `cross-family (Opus)` — never back to Gemini.
+- **Gemini-authored changes:** route directly to an Opus lane at `high` in fresh context (requirements and diff only), labelled `cross-family (Opus)` — never back to Gemini.
 - **Claude-authored changes:** Gemini 4 Neon reviews first, labelled `cross-family (Gemini)`. It runs read-only, so it gets its own findings-only prompt, not the Codex prompt below (which asks for tests, issue comments and fixes). Write the session context (the **Context from Claude session** block) to a file and run:
 
 ```bash
@@ -148,7 +148,7 @@ ask-gemini -m gemini-4-neon-high --no-fallback --context <context-file> --output
   "Review the change described in the context file against its acceptance criteria. Read-only: inspect the repository and the diff (git read commands only). Do not edit files, run tests, apply fixes or post GitHub comments, whatever the context says. Start with 'VERDICT: pass' or 'VERDICT: block', then list only the problems that block merge, ranked, each with file:line, why it is wrong and how to show it fails. Mark anything you could not confirm."
 ```
 
-`--no-fallback` keeps it on the Google AI Ultra subscription instead of silently switching to the paid API (\$3/\$15 per Mtok). A non-zero exit or an empty report on a Claude-authored diff means it could not run: then an Opus 5.5 lane at `high` in fresh context reviews, labelled `same-model, fresh context`; never Fable. Under `--fix`, a read-only Gemini review lane returns findings only: you (or an Opus 5.5 `exec-lane` or writable `--write` lane) apply the fixes, run the project checks and send the fix diff for re-review (Step 4).
+`--no-fallback` keeps it on the Google AI Ultra subscription instead of silently switching to the paid API (\$3/\$15 per Mtok). A non-zero exit or an empty report on a Claude-authored diff means it could not run: then an Opus lane at `high` in fresh context reviews, labelled `same-model, fresh context`; never Fable. Under `--fix`, a read-only Gemini review lane returns findings only: you (or an Opus `exec-lane` or writable `--write` lane) apply the fixes, run the project checks and send the fix diff for re-review (Step 4).
 
 For screenshots, images, video or audio, `ask-gemini --file <path>` gives a second read. You keep the final taste judgment.
 
@@ -251,7 +251,7 @@ If the user passed `--fix` and Codex didn't already apply fixes itself, apply th
 
 Codex-authored fixes need a fresh Gemini or Opus review. Apply the active profile's rules for GPT-authored work.
 
-If you or an Opus `exec-lane` applied the fixes because Codex was down, the fix diff's re-review goes through the reviewer chain as it stands then: GPT-6.3 Astra if Codex is back, otherwise Gemini 4 Neon with the findings-only prompt above, otherwise an Opus 5.5 lane at `high` in fresh context. Do not wait for Codex to return.
+If you or an Opus `exec-lane` applied the fixes because Codex was down, the fix diff's re-review goes through the reviewer chain as it stands then: GPT-6.3 Astra if Codex is back, otherwise Gemini 4 Neon with the findings-only prompt above, otherwise an Opus lane at `high` in fresh context. Do not wait for Codex to return.
 
 Quick verification after your own fixes:
 
@@ -410,7 +410,7 @@ Codex review unavailable. Possible reasons:
 You can still review manually or try again later.
 ```
 
-Then take the Codex-down route above: Gemini 4 Neon, then Opus 5.5 `high` in fresh context.
+Then take the Codex-down route above: Gemini 4 Neon, then Opus `high` in fresh context.
 
 ---
 

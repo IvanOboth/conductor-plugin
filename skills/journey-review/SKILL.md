@@ -133,8 +133,7 @@ constraint allows it). Judge them against the yardstick, the domain rules and th
 and pick one with the reason. Write the chosen flow as a target ledger: the same columns, fewer
 overhead steps. For non-trivial UI, produce a `flow-wireframe` in the project's design language.
 
-Money, stock and anything a client sees is a critical design surface: the design pass runs on
-Fable 5.2 at `high`, or Opus 5.5 at `high` with a Fable review.
+Money, stock and anything a client sees is a critical design surface: Opus at `high` leads the design pass with one implementation owner and an independent cross-family critique (Fable 5.2 optional only).
 
 ## 6. Fix or file
 
@@ -170,9 +169,9 @@ publish a report page.
 
 - Lanes return the ledger and findings in their final message when the harness refuses report-like
   files from subagents; the orchestrator saves them.
-- Walking and judging intuitiveness: Opus 5.5 at `high` (taste and judgment); runtime mechanics on a
+- Walking and judging intuitiveness: Opus at `high` (taste and judgment); runtime mechanics on a
   device can go to GPT-6.3 Astra at `high` through `mobile-app-testing`, with Claude judging the screens.
-- On ambitious visual design, pair GPT-6.3 Astra and Fable 5.2 at `high` with Opus 5.5 as a third perspective or fallback.
-- Use Neon at `high` for independent implementation and Opus 5.5 for surgical edits. Have a fresh
+- For UI/UX, visual design, 3D, modeling and rendering, Opus at `high` leads (even under Astra or Neon) with one implementation owner and independent cross-family critique; Fable 5.2 is optional only.
+- Use Neon at `high` for independent implementation and Opus for surgical edits. Have a fresh
   GPT-6.3 Astra at `high` review either. For GPT-authored changes, use Neon or Opus. Apply the
   critical gate to money, stock and client-facing flows. Verify the implementation as well as the design.

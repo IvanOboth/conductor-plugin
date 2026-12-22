@@ -39,4 +39,4 @@ A model can be strong on capability and still drift from the order: expand the s
 declare a fix done with pieces missing, or delegate more than it was asked to. Encoding that
 as a lower reasoning score would send hard problems to a weaker model. So steerability is a
 separate axis, and it decides *which* work you route away — steerability-sensitive work,
-not merely hard work. Opus 5.5's 7.5 is provisional; re-rate it from your own lanes.
+not merely hard work. Provisional ratings must be re-rated from your own lanes; unrated models (`—`) route by current role assignments rather than copying prior-version scores.

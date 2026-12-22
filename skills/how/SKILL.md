@@ -25,7 +25,7 @@ Two modes:
 Say what you take the question to cover in one sentence and start; the asker can redirect. Then:
 
 - **Simple** (one module, one function, a narrow question): no explorers. Explore and explain in
-  one pass yourself, or with one Opus 5.5 lane at `high`. Go to Step 4.
+  one pass yourself, or with one Opus lane at `high`. Go to Step 4.
 - **Complex** (a subsystem across many files or services, a cross-cutting flow, an architectural
   overview): explorers first. When in doubt, take the simple path; add explorers if you hit a wall.
 
@@ -42,14 +42,14 @@ with `references/explorer-prompt.md` filled in (`{QUESTION}`, `{EXPLORATION_ANGL
 - Gemini 4 Neon at `high` via `ask-gemini -m gemini-4-neon-high --no-fallback --context <filled-prompt>.md --output <scratch>/explorer-N.md "Follow the prompt. Return only the findings." </dev/null`
   run in the background, with "Do not edit any file" added to the prompt. Investigation that does
   not change code is its lane.
-- When Neon is unavailable, Opus 5.5 at `high` (`exec-lane`) with the same prompt and an
+- When Neon is unavailable, Opus at `high` (`exec-lane`) with the same prompt and an
   instruction not to edit files.
 
 Each returns components, flow, files read, boundaries, non-obvious things and open questions.
 
 ### Step 3. Synthesize (complex only)
 
-One Opus 5.5 lane at `high` (or you, if the findings fit comfortably in your context) gets
+One Opus lane at `high` (or you, if the findings fit comfortably in your context) gets
 `references/explainer-prompt.md` with all the explorers' findings and writes the explanation. It may
 read code to resolve a contradiction; it does not re-explore.
 
@@ -86,7 +86,7 @@ Run when the asker wants problems or improvements, not only understanding.
 
    | Critic | Model |
    |---|---|
-   | A | Opus 5.5 at `high` |
+   | A | Opus at `high` |
    | B | GPT-6.3 Astra at `high` (`ask-codex -m gpt-6.3-astra --effort high`) |
    | C | Fable 5.2 at `high` (`Agent` with `model: "fable"`, `effort: "high"`; `verify-lane` is Opus since 31 Oct 2026), only when the area is critical (money, auth, data migrations, production) or the architecture is genuinely ambiguous; otherwise run A and B |
 

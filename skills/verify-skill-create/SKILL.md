@@ -127,7 +127,7 @@ harness name) and copy the checker into the skill:
 cp <this skill's directory>/scripts/feature_map_check.py .claude/skills/verify-<app>/scripts/
 ```
 
-Fan out one lane per feature (Opus 5.5 `medium`; at most 6 concurrent browser lanes on the bench),
+Fan out one lane per feature (Opus `medium`; at most 6 concurrent browser lanes on the bench),
 each with its route list, the entry contract, a read-only rule for shared data, its own
 `VERIFY_RUN_ID`, the rule "use `target` on the deployed test track; never `launch`, never start a
 dev server or a backend watcher", and the instruction to read the source and then drive every entry
