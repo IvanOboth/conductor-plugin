@@ -20,7 +20,11 @@ Cold reference for [Conductor](../SKILL.md). The routing (which model, which eff
 
 ## Gemini lanes (`ask-gemini`)
 
-- `ask-gemini` runs Gemini 4 Neon headless through the Antigravity CLI (`agy`) on Ivan's Google AI Ultra subscription. Pass the model every time: `ask-gemini -m gemini-4-neon-high --no-fallback --context <order> --output <report> "<prompt>"`. `--no-fallback` forbids the silent switch to the paid API path (USD 3/15 per Mtok, no tools, no repository): when agy cannot serve the run, the lane fails and the reviewer chain moves on. stderr always names the path that ran (`path=subscription` or `path=api`).
+- `ask-gemini` runs Gemini models headless through the Antigravity CLI (`agy` v1.6.2+, verified against `https://antigravity.google/docs/models.md` on 22 Dec 2026) on Ivan's Google AI Ultra subscription. Pass the model every time:
+  - **`gemini-4-neon-{low,medium,high,xhigh}`** — default `ask-gemini -m gemini-4-neon-high --no-fallback --context <order> --output <report> "<prompt>"` for Conductor leads, epic orchestration, high-stakes code, core builds, reviews, media reads, and 100% of filmmaking.
+  - **`gemini-helium-{low,medium,high,xhigh}`** — default `ask-gemini -m gemini-helium-high --no-fallback --write ...` for fast workhorse bounded CRUD, mechanical sweeps, and parallel test lanes.
+  - **`gemini-pro-orchestrator-neon`** — Antigravity `Orchestrator (Neon)`, which defaults to **`Neon High` planner + `Helium High` executor** when available (with **Gemini Hydrogen** as fallback, and **Gemini Neon** also eligible as an executor at lower effort, e.g. `Neon High` planner + `Neon Low` executor) on `agy` v1.6.2+.
+  `--no-fallback` forbids the silent switch to the paid API path (USD 3/15 per Mtok, no tools, no repository): when agy cannot serve the run, the lane fails and the reviewer chain moves on. stderr always names the path that ran (`path=subscription` or `path=api`).
 - Repository runs are read-only by default (git read commands only); `--write` allows every command and edit, so state the scope in the order. A review lane never needs `--write`.
 - Media runs (`--file <path>`, repeatable) copy images, video, audio or documents into a scratch workspace under `~/runs/ask-gemini/`; agy views them there.
 - It works across all repositories — product repos, client personal-data runs, and the vault (personal records included; Ivan, 21 Nov 2026). It refuses to start in a folder above the vault (`~/dev`, `~` or `/`).
