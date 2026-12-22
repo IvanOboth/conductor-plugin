@@ -1,6 +1,6 @@
 ---
 name: journey-review
-description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, generate 3 competing single-page Nano Banana 3 workflow boards (default: 3 independent Opus 5.6 variations across distinct structural perspectives; optional cross-family panel) to compare and blend the best design, and hand the winning workflow to builders with full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
+description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, generate 3 competing single-page Nano Banana 3 workflow boards (default: 2 × Opus 5.6 + 1 × GPT-6.3 Astra) plus a Gemini 4 Neon UI copy & wording spec, compare and blend the best design, and hand the winning workflow to builders with Neon owning final UI wording and full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
 disable-model-invocation: true
 ---
 
@@ -127,22 +127,23 @@ the result. Choose the emphasis for this journey without prescribing a number of
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
-### Single-page coherent workflow boards (3 × Opus 5.6 Variations → Nano Banana 3 → Pick/Blend → Builders)
+### Single-page coherent workflow boards (2 × Opus 5.6 + 1 × GPT-6.3 Astra → Nano Banana 3 + Neon Copy Spec)
 
-When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **never settle for a single shot** — generate **3 competing variations** before writing code:
+When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **never settle for a single shot** — generate **3 competing variations** plus a **Gemini 4 Neon UI copy spec** before writing code:
 
-1. **Three independent Opus 5.6 (`high`) passes design in parallel** on the exact same brief/critique, each from a genuinely different starting perspective (default; pass `--cross-family` if you also want GPT-6.3 Astra and Gemini 4 Neon in the panel):
+1. **Three independent architects design in parallel** on the exact same brief/critique, each from a genuinely different starting perspective (default: **2 × Opus 5.6 + 1 × GPT-6.3 Astra**; optional `--all-opus` or `--cross-family`):
    - **Variation A (Opus 5.6)** — Operational Clarity & Reconciliation Bridge
-   - **Variation B (Opus 5.6)** — Trend & Exception-First Comparison
-   - **Variation C (Opus 5.6)** — Split-Context Workspace & Rapid Drill-Down
+   - **Variation B (Opus 5.6)** — Split-Context Workspace & Rapid Drill-Down
+   - **Variation C (GPT-6.3 Astra)** — Trend & Exception-First Comparison
    Each writes a structured workflow map, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
 2. **Nano Banana 3 renders 3 competing single-page boards in parallel** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII). Each board puts **all 3–5 screens of that variation on ONE coherent page in ONE generation** with numbered step headers, transition arrows, locked design tokens, and reconciled fictional figures.
-3. **Compare side by side, pick/blend the best, then hand to builders**: show all 3 competing boards in a side-by-side HTML comparison, pick the winning structure + borrow the strongest elements from the other two, and pass the blended spec + boards (`builder-handoff.md`) directly to **Opus 5.6** and/or **GPT-6.3 Astra** to build (live code still owns exact data, arithmetic, permissions, and domain rules).
+3. **Gemini 4 Neon (`high`) owns real in-app UI copy & wording (`copy-spec-neon.md`):** Text inside Nano Banana 3 boards is visual layout guidance only — never copy vague wording from images into production. **Gemini 4 Neon** authors the authoritative UI copy spec (headings, labels, filter chips, button verbs, empty/quiet/error/incomplete states, export scope descriptions) and **reviews/tightens the actual UI copy in code** before shipping so applications stay direct, concrete, and unambiguous.
+4. **Compare side by side, pick/blend the best, then hand to builders**: show all 3 competing boards in a side-by-side HTML comparison, pick the winning structure + borrow the strongest elements from the other two, and pass the blended spec + boards + `copy-spec-neon.md` (`builder-handoff.md`) directly to **Opus 5.6** and/or **GPT-6.3 Astra** for implementation, with **Gemini 4 Neon** finalizing all user-facing copy (live code owns exact data, arithmetic, permissions, and domain rules).
 
 On the bench, run this directly via `bench-journey-review` (always using cleared, synthetic/privacy-safe PNG/JPEG/WebP `--ref` screenshots):
-- **Default (3 Opus 5.6 variations from a feature/workflow brief):** `bench-journey-review --brief feature-brief.md [--ref existing.png]` (or `--feature "<description>"`)
-- **Default (3 Opus 5.6 variations from a cleared synthetic Ardia recording):** `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
-- **Optional modes:** add `--cross-family` (Opus 5.6 + GPT-6.3 Astra + Gemini 4 Neon) or `--single-board` (1 quick Opus 5.6 board)
+- **Default (2 × Opus 5.6 + 1 × GPT-6.3 Astra + Neon copy spec from a brief):** `bench-journey-review --brief feature-brief.md [--ref existing.png]` (or `--feature "<description>"`)
+- **Default from a cleared synthetic Ardia recording:** `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
+- **Optional modes:** `--all-opus` (3 × Opus 5.6), `--cross-family` (Opus 5.6 + Astra + Neon), or `--single-board` (1 fast Opus 5.6 board)
 
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
