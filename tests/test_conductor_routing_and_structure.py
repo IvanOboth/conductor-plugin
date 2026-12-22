@@ -395,6 +395,65 @@ class ActiveRoutingTests(unittest.TestCase):
         shared = SKILL.read_text()
         self.assertIn('| Mechanical sweep | Gemini 4 Neon (`high`) or Gemini Helium (`high`), Opus (`low`, `bulk-lane`) as fallback | Renames and contract sweeps with exact anchors |', shared)
 
+    def test_deep_perf_escalation_to_opus_5_6_and_neon_first_pass(self):
+        for rel in (
+            'skills/conductor-gemini/SKILL.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'team-config/CLAUDE.md',
+        ):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            self.assertRegex(text, r'(?i)fast first-pass perf.*dead-code pruning', rel)
+            self.assertRegex(text, r'(?i)hard/plateaued perf.*compiler/runtime bottlenecks.*Opus 5\.6', rel)
+            self.assertRegex(text, r'(?i)Opus 5\.6 \(`high`, optional `xhigh` only when stuck\)', rel)
+
+    def test_no_opus_5_6_user_facing_copy_and_no_stale_writing_rows(self):
+        for rel in (
+            'skills/conductor-gemini/SKILL.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'team-config/CLAUDE.md',
+            'team-config/AGENTS.md',
+        ):
+            raw = (ROOT / rel).read_text()
+            text = re.sub(r'\s+', ' ', raw)
+            self.assertRegex(text, r'(?i)Neon-written copy', rel)
+            self.assertRegex(text, r'(?i)Neon copy scrub', rel)
+            self.assertRegex(text, r'(?i)never Opus 5\.6', rel)
+            self.assertNotIn('| Writing (volume) | Opus (`medium`)', raw, rel)
+            self.assertNotIn('| Volume writing (film blocks, storyboards, internal docs, drafts) | Opus `medium` |', raw, rel)
+            self.assertNotIn('Opus is the default volume writer.', raw, rel)
+            self.assertNotIn('Writing, volume or structured → `opus` at `medium`', raw, rel)
+            self.assertNotIn('optional Opus or Fable 5.2 cold read', raw, rel)
+            self.assertNotIn('Opus (`high`) or Fable 5.2 (`high`)', raw, rel)
+        write_lane = (ROOT / 'agents/write-lane.md').read_text()
+        self.assertNotIn('Volume writing goes to Opus at medium', write_lane)
+        self.assertIn('Gemini 4 Neon (`high`) is the primary author for high-stakes prose, volume writing', write_lane)
+        core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
+        self.assertIn('run a Gemini 4 Neon copy scrub before shipping', core)
+
+    def test_claudemd_stripped_prose_policing_and_effort_guardrails(self):
+        claude_md = (ROOT / 'team-config/CLAUDE.md').read_text()
+        self.assertNotIn('\n## Writing\n', claude_md)
+        self.assertNotIn('Mannered prose substitutes metaphor', claude_md)
+        self.assertNotIn('put a paragraph break every three or four sentences', claude_md)
+        for heading in ('## When to keep going and when to stop', '## Doing the work', '## Reporting'):
+            self.assertIn(heading, claude_md)
+
+        for rel in (
+            'skills/conductor-gemini/SKILL.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'team-config/CLAUDE.md',
+            'team-config/AGENTS.md',
+        ):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            self.assertRegex(text, r'(?i)never (?:use Opus )?`?max`?', rel)
+            self.assertRegex(text, r'(?i)review lanes stay capped at `high`', rel)
+            self.assertRegex(text, r'(?i)explicit time budgets? and (?:clear )?stop conditions', rel)
+            self.assertRegex(text, r'(?i)Opus 5\.6 (?:still )?has no audio', rel)
+            self.assertRegex(text, r'(?i)`--effort persistent`.*live in `ask-codex`|`persistent` \(already live in `ask-codex`', rel)
+
 
 class ConductorStructureTests(unittest.TestCase):
     def test_skill_stays_small(self):

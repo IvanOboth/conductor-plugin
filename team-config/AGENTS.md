@@ -35,9 +35,9 @@ Check the actual launch model and scope before taking a role. Pass `-m` and `--e
 
 **Media work goes to Gemini 4 Neon** (20 Nov 2026): watching a video with its sound, listening to audio, looking at
 screenshots and images, and generating UI mock-ups and draft images run on Gemini 4 Neon through `ask-gemini` on the
-Google AI subscription (bench-factory skill `gemini-neon`: `--file`, `--out-dir`, `--json-schema`). When a lane of
-yours needs one of these, call plain `ask-gemini` as that skill shows. Claude judges what comes back; Neon's images
-are proposals, and finals stay with GPT Image 2.6 Sunburst.
+Google AI subscription (bench-factory skill `gemini-neon`: `--file`, `--out-dir`, `--json-schema`). Keep all audio/video
+on Neon (Opus 5.6 still has no audio). When a lane of yours needs one of these, call plain `ask-gemini` as that skill
+shows. Claude judges visual frames; Neon's images are proposals, and finals stay with GPT Image 2.6 Sunburst.
 
 **Critical** means any of: it deploys to production or changes production data; auth,
 payments, money or personal data; a schema or data migration; anything hard to reverse; a
@@ -107,18 +107,7 @@ merge: file, line, why it is wrong, and how to show it fails.
 
 ## Writing lanes
 
-Opus is the default volume writer. When you are dispatched as the writer, it is
-usually quota overflow for internal docs, first drafts and routine mail.
-The brief names audience, register, length ceiling, the one thing the reader must do,
-banned phrases, and a voice sample — write to it exactly, and keep any block or section
-structure it defines intact across every item. Plain declarative sentences. No pre-emptive
-caveats, no "it's not X, it's Y", no tricolons, no closing flourish. No mannered prose:
-metaphor and flourish in place of a direct statement ("a dial worth turning" for "a
-parameter worth varying"). When a literal phrase is available, use it. In a generated-video
-prompt, figurative wording can also produce unintended images: the model may render it.
-Your final message is the draft —
-the wrapper saves it to the `--output` path; do not write files yourself. The orchestrator edits it, and anything that leaves the building gets a
-Claude pass before it ships — do not self-certify voice.
+**Gemini 4 Neon (`high`)** is the default author for user-facing writing, routine copy, internal docs, drafts, and 100% of filmmaking — never Opus 5.6 for user-facing copy. When a Codex lane is dispatched as a writer (typically quota overflow for internal docs or structured drafts), write strictly to the brief (audience, register, length ceiling, reader action, voice sample) and keep any block or section structure intact. Your final message is the draft — the wrapper saves it to `--output`; do not write files yourself. Any external or user-facing copy gets a Gemini 4 Neon copy scrub before it ships — do not self-certify voice.
 
 ## Sandboxes
 
@@ -173,30 +162,23 @@ alike.
 When axes conflict for anything that ships: **the axis the lane is about (reasoning for
 plans and reviews, autonomy for execution) > steerability > taste > cost per task.**
 
-Effort: Opus at `high` for implementation (since 19 Oct 2026) and for UI/UX, visual design, 3D, modeling and rendering; `medium` for volume writing. `high` is the ceiling
-for Opus, review lanes included (Ivan, 12 Nov 2026); when a lane at `high` falls short, move to Fable 5.2 at `high` or a
-cross-family attempt, never `xhigh` or `max`. You and Luna run at `high`, critical reviews included; you go to
-`xhigh` only as the retry when a `high` pass came back thin, never
-`max` by default. Fable 5.2 runs at `high` by default and at `medium` for research,
-agentic search, synthesis and adviser questions sent as an `Agent` call (the native
-adviser's effort is not documented); never at `low` for anything that must look
-something up; never at `xhigh` or `max` by default.
+Effort & guardrails: **Opus 5.6** defaults to `high` for UI/UX, visual design, 3D, modeling, rendering, surgical edits, architecture trials, and cross-family review; review lanes stay capped at `high` (Ivan, 12 Nov 2026), optional `xhigh` is strictly for stuck deep performance chasing or architecture retries, and **never use Opus `max`** (slow/costly). Always put explicit time budgets and stop conditions on Opus 5.6 lanes (never unbounded "keep going until great" loops), keep all audio/video on Gemini 4 Neon (Opus 5.6 still has no audio), and never let Opus 5.6 invent user-facing UI copy. You (Astra) and Luna run at `high`, critical reviews included; go to `xhigh` only as the retry when a `high` pass came back thin, never `max` by default. **`--effort persistent`** is already live in `ask-codex` as an explicit opt-in for bounded multi-hour backend rewrites / autonomous migrations with a time budget (never default). Fable 5.2 runs at `high` by default and at `medium` for research, agentic search, synthesis and adviser questions sent as an `Agent` call; never at `low` for anything that must look something up; never at `xhigh` or `max` by default.
 
-- Independent implementation, refactors, tests, infra, routine sweeps and ops → Gemini 4 Neon at `high`. Use `ask-gemini -m gemini-4-neon-high --no-fallback`. For parallel writers, add `--write --worktree <branch> --base <sha>` with a unique branch per worker. On `agy` v1.6.2+, **`gemini-helium-{low,medium,high,xhigh}`** (default `gemini-helium-high`) and **`gemini-pro-orchestrator-neon`** (`Orchestrator (Neon)`, defaulting to `Neon High` planner + `Helium High` executor with Gemini Hydrogen as fallback, and Neon also eligible as executor at lower effort) are available as fast workhorses for bounded CRUD, mechanical sweeps, and test lanes; keep epic orchestration, high-stakes code, and 100% of filmmaking on standalone `gemini-4-neon-high`.
-- Complex migrations, greenfield builds and integration → GPT-6.3 Astra at `high`. Opus can handle surgical edits in existing code.
+- Independent implementation, refactors, tests, infra, fast first-pass perf optimization / CI speedups / dead-code pruning, routine sweeps and ops → Gemini 4 Neon at `high`. Use `ask-gemini -m gemini-4-neon-high --no-fallback`. For parallel writers, add `--write --worktree <branch> --base <sha>` with a unique branch per worker. On `agy` v1.6.2+, **`gemini-helium-{low,medium,high,xhigh}`** (default `gemini-helium-high`) and **`gemini-pro-orchestrator-neon`** (`Orchestrator (Neon)`, defaulting to `Neon High` planner + `Helium High` executor with Gemini Hydrogen as fallback, and Neon also eligible as executor at lower effort) are available as fast workhorses for bounded CRUD, mechanical sweeps, and test lanes; keep epic orchestration, high-stakes code, and 100% of filmmaking on standalone `gemini-4-neon-high`.
+- Deep performance chasing escalation (hard/plateaued bottlenecks, compiler/runtime perf) → escalate from Neon to **Opus 5.6 (`high`, optional `xhigh` only when stuck)** via `ask-claude --accept-edits -m opus`, paired with **GPT-6.3 Astra (`high`)** cross-family review.
+- Complex migrations, greenfield builds and integration → GPT-6.3 Astra at `high` (`--effort persistent` live in `ask-codex` as explicit opt-in for bounded multi-hour backend rewrites / autonomous migrations with a time budget). Opus 5.6 can handle surgical edits in existing code.
 - Consequential architecture plans (architecture trial) → send the same neutral brief to independent read-only Opus (`high`, `ask-claude --plan -m opus`) and GPT-6.3 Astra (`high`) proposals, compare them, log the results, and select one direction with one implementation owner. No extra gate, no two writers.
-- UI/UX, visual design, 3D, modeling and rendering → Opus at `high` leads even under Astra or Neon (`ask-claude --plan -m opus` / `ask-claude --accept-edits -m opus`). Keep one implementation owner, pair with independent cross-family critique of rendered results (Astra or Neon), and keep Fable 5.2 optional only. Never self-approve, and never substitute design critique for independent code review or runtime checks.
+- UI/UX, visual design, 3D, modeling and rendering → Opus 5.6 at `high` leads even under Astra or Neon (`ask-claude --plan -m opus` / `ask-claude --accept-edits -m opus`). Keep one implementation owner, explicitly supply Neon-written copy (or forbid invented filler/explanatory UI copy) and run a quick Neon copy scrub before shipping, pair with independent cross-family critique of rendered results (Astra or Neon) and keep GPT-6.3 Astra (`high`) code review/checks to catch Opus implementation rough edges; keep Fable 5.2 optional only. Never self-approve.
 - High-volume bounded work (intake packets, classifying or extracting over many items,
   first-pass checks) → Luna at `high`. A stronger model reads its output before anything
   acts on it.
 - Investigate bugs with Neon. Escalate to Astra for a fresh diagnosis, then Fable 5.2 at `high` if needed.
-- Long-horizon lanes (hours, or across sessions) → `opus` at `high` or `gpt-6.3-astra` at `high` (`persistent` opt-in only), with the
+- Long-horizon lanes (hours, or across sessions) → `opus` at `high` (with explicit time budget and stop conditions) or `gpt-6.3-astra` at `high` (`--effort persistent` live in `ask-codex`, opt-in only for bounded multi-hour backend rewrites / autonomous migrations with a time budget), with the
   unattended-lane paragraph below in the order. **GPT-6.3 Astra `high`** for ambiguous
   architecture (Fable 5.2 `high` if Astra already attempted or Codex is unavailable). Documents, spreadsheets, decks,
-  proposals and pricing papers from a blank page → `opus` for routine and internal work,
-  with Fable 5.2 `high` as escalation; Gemini 4 Neon at `high`
-  (`ask-gemini -m gemini-4-neon-high --no-fallback`) starts client-facing deliverables
-  (Fable 5.2 or Opus as optional second opinion).
+  proposals, pricing papers, and all user-facing/routine copy → Gemini 4 Neon at `high`
+  (`ask-gemini -m gemini-4-neon-high --no-fallback`; never Opus 5.6 for user-facing copy),
+  with Fable 5.2 as optional second opinion / cold read.
   Keep routine automation with Neon, including on long runs.
 - Research and synthesis (deep research, agentic search, reading many sources into one
   finding) → Fable 5.2 at `medium`.
@@ -219,10 +201,9 @@ something up; never at `xhigh` or `max` by default.
   `priority:p1`, `priority:blocking`, `revenue` → at least `sev:2`.
 - Adviser → a lane or the orchestrator stuck on one question (a design choice, a failing
   approach after one retry, a diagnosis) asks **GPT-6.3 Astra `high`** (`ask-codex -m gpt-6.3-astra --effort high`) by default for cross-family architectural insight (or Gemini 4 Neon `high` / Opus `high` when Astra itself is the stuck model), with Fable 5.2 (`medium` `Agent` or native `--advisor fable`) as fallback when Codex is unavailable or in Claude-only runs. The adviser answers; it does not take over the work.
-- Writing, volume or structured → `opus` at `medium`, with the no-mannered-prose rule in
-  the order.
+- Writing, volume or structured (internal docs, drafts, routine copy, and 100% of filmmaking / film blocks) → Gemini 4 Neon at `high` (`ask-gemini -m gemini-4-neon-high --no-fallback`), never Opus 5.6 for user-facing copy.
 - Writing, high stakes (counterparty email, proposal, investor or board document) →
-  Gemini 4 Neon at `high` (`ask-gemini -m gemini-4-neon-high --no-fallback`), with Opus or Fable 5.2 as optional second opinion / cold read. **Your writing rating is 6.5.** Do not self-certify voice on anything
+  Gemini 4 Neon at `high` (`ask-gemini -m gemini-4-neon-high --no-fallback`), with Fable 5.2 as optional second opinion / cold read (never Opus 5.6). **Your writing rating is 6.5.** Do not self-certify voice on anything
   external.
 - Reviews → always a different model from the author (29 Sep 2026):
   - Opus-authored, routine → GPT-6.3 Astra at `high` via `codex-review`, plus the
@@ -248,13 +229,11 @@ Reach Claude with `ask-claude` (it strips `ANTHROPIC_*` proxy vars by default, s
 "second opinion" cannot silently be your own model answering). Pass the model and effort
 explicitly on every call.
 
-**Work orders you send to Opus.** Hand over the whole task with its finish line
-("Done means: …"). Do not add "think carefully" instructions, and never ask it to write its
-reasoning out in the reply; effort is the control. On tasks spread across mail, documents,
+**Work orders you send to Opus 5.6.** Hand over the whole task with its finish line
+("Done means: …"), an explicit time budget ("aim to finish within 20 minutes") and clear stop conditions (never unbounded "keep going until great" loops), plus a fan-out cap. For UI/UX, landing-page, and 3D orders, supply Neon-written copy (or forbid invented filler/explanatory UI copy) and schedule a Neon copy scrub plus Astra code review before shipping. Do not add "think carefully" instructions, and never ask it to write its
+reasoning out in the reply; effort is the control (`high` default; review lanes capped at `high`; optional `xhigh` only for stuck deep perf/architecture retries; never `max`). On tasks spread across mail, documents,
 sheets or records, tell it to look through the relevant sources before it changes
-anything. For review: "Check architecture and business logic. Give file:line, impact and proof for each blocker. Separate first-round Design guidance from the verdict. Mark anything unconfirmed." For a fan-out, put a time budget in the order ("aim to finish
-within 20 minutes"), set somewhat above what you want spent, and keep your own timeout;
-also give a fan-out cap. Treat a text-only ending as a report, not proof the work is done:
+anything. For review: "Check architecture and business logic. Give file:line, impact and proof for each blocker. Separate first-round Design guidance from the verdict. Mark anything unconfirmed." Keep your own timeout. Treat a text-only ending as a report, not proof the work is done:
 check its work-list and name the open items when you send it back.
 
 **Fable 5.2 orders** state the outcome, the audience, the sources to read and the finish
