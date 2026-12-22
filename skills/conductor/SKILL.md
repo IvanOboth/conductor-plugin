@@ -11,7 +11,7 @@ description: Coordinate mixed-model work across Claude Code and Codex. Keep the 
 
 **What this is for.** Conductor accomplishes work too large, too long-running or too multi-stranded for one agent in one pass — a repository migration, a feature with design, data and copy strands, an epic across sessions, a research or document build that runs for hours. The unit of ambition is the *run*, not the turn; the work orders, lanes, review gates and report are machinery for holding a large piece of work together until it finishes and can be trusted. **Verification is part of that machinery, not its purpose**, and the restraint sections direct capacity to where it produces work — they are not a reason to attempt less.
 
-**The premise.** Ultracode is not a model — it is `xhigh` reasoning plus a standing "workflow everything" instruction, and fan-out needs neither: `Workflow` and `Agent` work at any effort. Conductor gets Ultracode-grade output for a fraction of the cost by running the main loop at `high` (Opus in Claude Code), fanning out **on demand**, and spending high-judgment tokens only where judgment lives — decomposition, work orders, review, integration.
+Run the main loop at `high` (Opus in Claude Code). Use `Workflow` and `Agent` on demand at any effort. Reserve judgment for decomposition, work orders, review and integration.
 
 **The orchestrator never delegates three things: the plan, the work orders, the final review.** Everything else is dispatched. This holds whichever model runs the main loop.
 

@@ -188,12 +188,17 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertNotIn('--worktree', text.split('# Fresh web, CLI or log verifier')[1].split('```')[0])
         self.assertIn('never back to Gemini labelled as cross-family', text)
 
-    def test_no_active_file_prescribes_opus_5_5(self):
+    def test_active_agent_pins_and_retired_opus_instructions(self):
+        wrapper = (ROOT / 'bin/ask-claude').read_text()
+        current = re.search(r'(?m)^  MODEL=(claude-opus-\d+-\d+)$', wrapper).group(1)
         hits = []
         for name, text in active_files():
             if name.startswith('bin/'):
                 continue
             for number, line in enumerate(text.splitlines(), 1):
+                if name.startswith('agents/') and line.startswith('model: claude-opus-'):
+                    self.assertEqual(line, 'model: ' + current, name)
+                    continue
                 if not OLD_OPUS.search(line):
                     continue
                 if any(p.search(line) for p in PRESCRIBES_OLD_OPUS):
