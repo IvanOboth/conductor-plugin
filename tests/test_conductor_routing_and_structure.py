@@ -222,10 +222,13 @@ class ActiveRoutingTests(unittest.TestCase):
             self.assertRegex(text, r'(?m)^\|\s*opus\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|\s*—\s*\|$')
             self.assertNotRegex(text, r'(?m)^\|\s*opus(?:-5\.5)?\s*\|\s*9\s*\|\s*9\.3\s*\|')
 
-    def test_short_opus_model_name_preserved_in_agents_and_cli(self):
+    def test_named_agents_match_pinned_opus_cli_alias(self):
+        wrapper = (ROOT / 'bin/ask-claude').read_text()
+        pinned = re.search(r'(?m)^  MODEL=(claude-opus-\d+-\d+)$', wrapper)
+        self.assertIsNotNone(pinned)
         for agent_name in ('bulk-lane', 'design-lane', 'exec-lane', 'verify-lane'):
             text = (ROOT / 'agents' / f'{agent_name}.md').read_text()
-            self.assertRegex(text, r'(?m)^model:\s*opus$')
+            self.assertIn('model: ' + pinned.group(1), text.splitlines())
         for skill_name in ('conductor-gemini', 'conductor-core', 'council'):
             text = (ROOT / 'skills' / skill_name / 'SKILL.md').read_text()
             self.assertIn('ask-claude --plan -m opus', text)
