@@ -1,6 +1,6 @@
 ---
 name: journey-review
-description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, run blind multi-model competing single-page Nano Banana 3 workflow boards (Opus 5.6 + GPT-6.3 Astra + Gemini 4 Neon) to compare and blend the best design, and hand the winning workflow to builders with full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
+description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, generate 3 competing single-page Nano Banana 3 workflow boards (default: 3 independent Opus 5.6 variations across distinct structural perspectives; optional cross-family panel) to compare and blend the best design, and hand the winning workflow to builders with full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
 disable-model-invocation: true
 ---
 
@@ -127,22 +127,22 @@ the result. Choose the emphasis for this journey without prescribing a number of
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
-### Single-page coherent workflow boards (3-Model Blind Panel → Nano Banana 3 → Pick/Blend → Builders)
+### Single-page coherent workflow boards (3 × Opus 5.6 Variations → Nano Banana 3 → Pick/Blend → Builders)
 
-When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **do not settle for a single model's first guess** — run a **3-model blind competing panel** before writing code:
+When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **never settle for a single shot** — generate **3 competing variations** before writing code:
 
-1. **Three blind workflow architects design in parallel** on the exact same brief/critique, each from a distinct starting perspective:
-   - **Claude Opus 5.6 (`high`)** — Operational Clarity & Reconciliation Bridge
-   - **GPT-6.3 Astra (`high`)** — Daily Trend & Exception-First Comparison
-   - **Gemini 4 Neon (`high`)** — Split-Context Workspace & Instant Scope Switching
+1. **Three independent Opus 5.6 (`high`) passes design in parallel** on the exact same brief/critique, each from a genuinely different starting perspective (default; pass `--cross-family` if you also want GPT-6.3 Astra and Gemini 4 Neon in the panel):
+   - **Variation A (Opus 5.6)** — Operational Clarity & Reconciliation Bridge
+   - **Variation B (Opus 5.6)** — Trend & Exception-First Comparison
+   - **Variation C (Opus 5.6)** — Split-Context Workspace & Rapid Drill-Down
    Each writes a structured workflow map, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
-2. **Nano Banana 3 renders 3 competing single-page boards in parallel** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII). Each board puts **all 3–5 screens of that proposal on ONE coherent page in ONE generation** with numbered step headers, transition arrows, locked design tokens, and reconciled fictional figures.
+2. **Nano Banana 3 renders 3 competing single-page boards in parallel** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII). Each board puts **all 3–5 screens of that variation on ONE coherent page in ONE generation** with numbered step headers, transition arrows, locked design tokens, and reconciled fictional figures.
 3. **Compare side by side, pick/blend the best, then hand to builders**: show all 3 competing boards in a side-by-side HTML comparison, pick the winning structure + borrow the strongest elements from the other two, and pass the blended spec + boards (`builder-handoff.md`) directly to **Opus 5.6** and/or **GPT-6.3 Astra** to build (live code still owns exact data, arithmetic, permissions, and domain rules).
 
 On the bench, run this directly via `bench-journey-review` (always using cleared, synthetic/privacy-safe PNG/JPEG/WebP `--ref` screenshots):
-- **Recommended 3-model blind panel from a feature/workflow brief:** `bench-journey-review --brief feature-brief.md --panel [--ref existing.png]` (or `--feature "<description>" --panel`)
-- **3-model blind panel from a cleared synthetic Ardia recording:** `bench-journey-review --synthetic-reviewed "$RUN" --concept --panel [--ref existing.png]`
-- **Fast single-board pass (Opus 5.6 only, omit `--panel`):** `bench-journey-review --brief feature-brief.md [--ref existing.png]`
+- **Default (3 Opus 5.6 variations from a feature/workflow brief):** `bench-journey-review --brief feature-brief.md [--ref existing.png]` (or `--feature "<description>"`)
+- **Default (3 Opus 5.6 variations from a cleared synthetic Ardia recording):** `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
+- **Optional modes:** add `--cross-family` (Opus 5.6 + GPT-6.3 Astra + Gemini 4 Neon) or `--single-board` (1 quick Opus 5.6 board)
 
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
