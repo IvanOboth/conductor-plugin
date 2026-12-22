@@ -356,6 +356,7 @@ class ActiveRoutingTests(unittest.TestCase):
             r'Hydrogen High|'
             r'only allows.*Hydrogen|'
             r'only permits.*gemini-4-hydrogen|'
+            r'replacing Gemini Hydrogen as the fallback|'
             r'no `Neon \+ Neon` Orchestrator mode',
             re.IGNORECASE,
         )
@@ -369,6 +370,7 @@ class ActiveRoutingTests(unittest.TestCase):
         gemini = (ROOT / 'skills/conductor-gemini/SKILL.md').read_text()
         self.assertIn('agy` v1.6.2+', gemini)
         self.assertIn('Gemini Helium', gemini)
+        self.assertIn('Gemini Hydrogen** as fallback', gemini)
         self.assertIn('gemini-helium-{low,medium,high,xhigh}', gemini)
         self.assertIn('gemini-4-neon-{low,medium,high,xhigh}', gemini)
         self.assertIn('gemini-pro-orchestrator-neon', gemini)
@@ -379,14 +381,19 @@ class ActiveRoutingTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text()
         self.assertIn('agy` v1.6.2+', readme)
         self.assertIn('Gemini Helium', readme)
+        self.assertIn('Gemini Hydrogen** as fallback', readme)
         self.assertIn('gemini-helium-{low,medium,high,xhigh}', readme)
         self.assertIn('gemini-pro-orchestrator-neon', readme)
 
         codex_cli = (ROOT / 'skills/conductor/references/codex-cli.md').read_text()
         self.assertIn('agy` v1.6.2+', codex_cli)
+        self.assertIn('Gemini Hydrogen** as fallback', codex_cli)
         self.assertIn('gemini-helium-{low,medium,high,xhigh}', codex_cli)
         self.assertIn('gemini-4-neon-{low,medium,high,xhigh}', codex_cli)
         self.assertIn('gemini-pro-orchestrator-neon', codex_cli)
+
+        shared = SKILL.read_text()
+        self.assertIn('| Mechanical sweep | Gemini 4 Neon (`high`) or Gemini Helium (`high`), Opus (`low`, `bulk-lane`) as fallback | Renames and contract sweeps with exact anchors |', shared)
 
 
 class ConductorStructureTests(unittest.TestCase):

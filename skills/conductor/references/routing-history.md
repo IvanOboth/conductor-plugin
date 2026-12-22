@@ -6,8 +6,8 @@ Cold reference for [Conductor](../SKILL.md). The active routing is the skill's *
 
 Verified against live `https://antigravity.google/docs/models.md` on 22 Dec 2026 (`agy` v1.6.2+):
 
-- **Antigravity Orchestrator executors updated:** Gemini Helium (`High`) replaced `gemini-4-hydrogen` as the default Orchestrator executor, and **Gemini Neon** became eligible as an Orchestrator executor as well (e.g. `Neon High` planner + `Helium High` executor, or `Neon High` planner + `Neon Low` executor), superseding the `agy` v1.5.16 executor restriction (`gemini-4-hydrogen` or `claude-sonnet-5-5` only).
-- **Headless `ask-gemini` models:** Supports `gemini-helium-{low,medium,high,xhigh}` alongside `gemini-4-neon-{low,medium,high,xhigh}` and `gemini-pro-orchestrator-neon` (`Neon High` planner + `Helium High` executor on `agy` v1.6.2+).
+- **Antigravity Orchestrator executors updated:** **Gemini Helium (`High`)** became the default Orchestrator executor when available (with **Gemini Hydrogen** remaining as fallback), and **Gemini Neon** became eligible as an Orchestrator executor at lower effort as well (e.g. `Neon High` planner + `Helium High` executor, or `Neon High` planner + `Neon Low` executor), superseding the `agy` v1.5.16 executor restriction (`gemini-4-hydrogen` or `claude-sonnet-5-5` only).
+- **Headless `ask-gemini` models:** Supports `gemini-helium-{low,medium,high,xhigh}` alongside `gemini-4-neon-{low,medium,high,xhigh}` and `gemini-pro-orchestrator-neon` (`Orchestrator (Neon)`, defaulting to `Neon High` planner + `Helium High` executor with Gemini Hydrogen as fallback and Neon also eligible as executor at lower effort on `agy` v1.6.2+).
 - **Role split:** Standalone **Gemini 4 Neon High** (`gemini-4-neon-high`) stays the default Conductor lead, epic orchestrator, high-stakes code builder, and 100% filmmaking model; **Gemini Helium** enters routing as the fast workhorse / Orchestrator executor / parallel subagent model for bounded CRUD, mechanical sweeps, and test lanes.
 
 ## 16 Dec 2026 — Astra-led teams
