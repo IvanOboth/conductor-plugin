@@ -17,7 +17,9 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo "  --context, -c FILE   Include file contents as context"
   echo "  --model, -m MODEL    Specify model (e.g. opus, fable)"
   echo "  --plan               Use plan mode (read-only analysis)"
-  echo "  --accept-edits       Auto-accept file edits"
+  echo "  --accept-edits       Auto-accept edits. Project scripts need approval."
+  echo "  --allow-command CMD  Preapprove a literal Bash command for this edit run"
+  echo "                       Repeat for each trusted command. No globs or chaining."
   echo "  --stream             Stream text output (useful for long responses)"
   echo "  --keep-env           Do NOT strip ANTHROPIC_* proxy vars (see below)"
   echo "  --help, -h           Show this help"
@@ -34,6 +36,7 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo "  ask-claude \"Explain this architecture\""
   echo "  ask-claude --plan \"What's the best approach for caching?\""
   echo "  ask-claude --context plan.md \"Implement step 3\""
+  echo "  ask-claude --accept-edits --allow-command 'pnpm lint:tokens' 'Run pnpm lint:tokens'"
   echo "  ask-claude --plan --stream \"Write a longer plan\""
   exit 0
 fi
@@ -43,6 +46,8 @@ CONTEXT_FILE=""
 PROMPT=""
 MODEL=""
 PERMISSION_MODE="default"
+PLAN_REQUESTED=false
+COMMAND_RULES=()
 STREAM_MODE="false"
 KEEP_ENV="false"
 
@@ -61,12 +66,24 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --plan)
+      PLAN_REQUESTED=true
       PERMISSION_MODE="plan"
       shift
       ;;
     --accept-edits)
       PERMISSION_MODE="acceptEdits"
       shift
+      ;;
+    --allow-command)
+      # One literal command per rule. Reject permission patterns, rule separators,
+      # substitutions and shell syntax instead of trying to escape a second language.
+      literal_command='^[a-zA-Z0-9_./~][a-zA-Z0-9_./+~-]*( [a-zA-Z0-9_./+:=@~-]+)*$'
+      if [[ ! ${2:-} =~ $literal_command ]]; then
+        echo "ask-claude: --allow-command needs one literal command with simple arguments" >&2
+        exit 2
+      fi
+      COMMAND_RULES+=("Bash($2)")
+      shift 2
       ;;
     --stream)
       STREAM_MODE="true"
@@ -79,13 +96,18 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if (( ${#COMMAND_RULES[@]} )) && [[ "$PLAN_REQUESTED" == true || "$PERMISSION_MODE" != acceptEdits ]]; then
+  echo "ask-claude: --allow-command requires --accept-edits and cannot be used with --plan" >&2
+  exit 2
+fi
+
 # Read from stdin if no prompt provided and stdin is not a terminal
 if [[ -z "$PROMPT" ]] && [[ ! -t 0 ]]; then
   PROMPT=$(cat)
 fi
 
 if [[ -z "$PROMPT" ]]; then
-  echo "Usage: ask-claude [--context file.md] [--model model] [--plan|--accept-edits] \"prompt\"" >&2
+  echo "Usage: ask-claude [--context file.md] [--model model] [--plan|--accept-edits [--allow-command CMD]...] \"prompt\"" >&2
   echo "Run 'ask-claude --help' for more information." >&2
   exit 1
 fi
@@ -246,14 +268,14 @@ fi
 # child process and the request loops straight back to the caller — a second
 # opinion that is actually the same model answering itself, with nothing in the
 # output to reveal it. Strip them so the call uses the real Claude login.
-ENV_PREFIX=""
+ENV_PREFIX=()
 if [[ "$KEEP_ENV" != "true" ]]; then
   if [[ -n "$ANTHROPIC_BASE_URL" ]]; then
     echo "ask-claude: stripping ANTHROPIC_* (proxy detected at $ANTHROPIC_BASE_URL) — calling Claude directly" >&2
   fi
-  ENV_PREFIX="env -u ANTHROPIC_BASE_URL -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_API_KEY \
+  ENV_PREFIX=(env -u ANTHROPIC_BASE_URL -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_API_KEY \
 -u ANTHROPIC_MODEL -u ANTHROPIC_DEFAULT_OPUS_MODEL -u ANTHROPIC_DEFAULT_SONNET_MODEL \
--u ANTHROPIC_DEFAULT_HAIKU_MODEL -u ANTHROPIC_SMALL_FAST_MODEL -u CLAUDE_CODE_SUBAGENT_MODEL"
+-u ANTHROPIC_DEFAULT_HAIKU_MODEL -u ANTHROPIC_SMALL_FAST_MODEL -u CLAUDE_CODE_SUBAGENT_MODEL)
 elif [[ -n "$ANTHROPIC_BASE_URL" ]]; then
   echo "ask-claude: --keep-env set — request goes through $ANTHROPIC_BASE_URL, NOT to Claude" >&2
 fi
@@ -265,13 +287,17 @@ if [[ "$KEEP_ENV" != true && "$MODEL" == opus ]]; then
 fi
 
 # Build command
-CMD="$ENV_PREFIX claude --print"
+CMD=("${ENV_PREFIX[@]}" claude --print)
 
 if [[ -n "$MODEL" ]]; then
-  CMD="$CMD --model $MODEL"
+  CMD+=(--model "$MODEL")
 fi
 
-CMD="$CMD --permission-mode $PERMISSION_MODE"
+if (( ${#COMMAND_RULES[@]} )); then
+  CMD+=(--allowedTools "${COMMAND_RULES[@]}")
+fi
+# End the variadic --allowedTools list before the prompt.
+CMD+=(--permission-mode "$PERMISSION_MODE")
 
 # Execute and capture output
 echo "--- Claude Response ---" >&2
@@ -281,11 +307,11 @@ if [[ "$STREAM_MODE" == "true" ]]; then
   #
   # NOTE: We do NOT merge stderr into stdout here; stderr may contain non-JSON output
   # which would break the JSON parser.
-  $CMD --verbose --output-format=stream-json --include-partial-messages "$PROMPT" \
+  "${CMD[@]}" --verbose --output-format=stream-json --include-partial-messages -- "$PROMPT" \
     2> >(cat >&2) \
     | python3 -u -c $'import json,sys\nprinted_any=False\nlast_char=\"\"\n\ndef emit(s):\n  global printed_any,last_char\n  if not s:\n    return\n  printed_any=True\n  last_char=s[-1]\n  sys.stdout.write(s)\n  sys.stdout.flush()\n\nfor line in sys.stdin:\n  line=line.strip()\n  if not line:\n    continue\n  try:\n    obj=json.loads(line)\n  except Exception:\n    continue\n  t=obj.get(\"type\")\n  if t==\"stream_event\":\n    ev=obj.get(\"event\") or {}\n    ev_t=ev.get(\"type\")\n    if ev_t==\"content_block_start\":\n      cb=ev.get(\"content_block\") or {}\n      if cb.get(\"type\")==\"text\":\n        emit(cb.get(\"text\") or \"\")\n    elif ev_t==\"content_block_delta\":\n      delta=ev.get(\"delta\") or {}\n      if delta.get(\"type\")==\"text_delta\":\n        emit(delta.get(\"text\") or \"\")\n  elif t==\"result\" and not printed_any:\n    emit(obj.get(\"result\") or \"\")\n\nif printed_any and last_char!=\"\\n\":\n  sys.stdout.write(\"\\n\")\n'
 else
-  $CMD "$PROMPT" 2>&1
+  "${CMD[@]}" -- "$PROMPT" 2>&1
 fi
 
 echo "--- End Claude Response ---" >&2
