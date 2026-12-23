@@ -148,6 +148,19 @@ The hook only acts in conductor sessions: one that loaded a conductor skill, or 
 | `scripts/context-watch.py` | PostToolUse, Stop and SessionStart hook: tells a conductor session to update its work-list before it is compacted, and to re-read it after |
 | `scripts/conductor-report.py` | Telemetry — parses the session + codex rollouts, emits a cost table |
 
+## Running project checks with Claude
+
+`ask-claude --accept-edits` can edit files but still needs approval to run project scripts. A headless worker cannot answer a prompt. Inspect the scripts in a trusted, isolated checkout and authorize the commands needed for that invocation.
+
+```bash
+ask-claude --accept-edits -m opus \
+  --allow-command 'pnpm tokens:generate' \
+  --allow-command 'node scripts/design-tokens.mjs --check' \
+  'Run pnpm tokens:generate and then node scripts/design-tokens.mjs --check as separate commands.'
+```
+
+Each flag adds one Claude Code Bash rule for this session. Use simple space-separated arguments and include any required wrapper, for example `--allow-command '~/bin/bench-test-run -- pnpm exec vitest run app.test.ts'`. Wildcards, shell operators and quoted arguments inside the rule are unsupported. Existing hooks and deny rules still apply. The rule matches command text, so a change to the script or working directory can change what runs. Keep untrusted code out of these sessions. Review and plan runs cannot use this flag.
+
 ## Prerequisites
 
 Core needs an authenticated Codex runtime for its required lanes; Claude is optional. The following Claude requirements apply to the default mixed-model profile and to optional Claude lanes, not to Core completion:
