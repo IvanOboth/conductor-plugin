@@ -25,6 +25,26 @@ Use a separate visual reviewer and keep that verdict distinct from code review.
 - The product's own rules: `AGENTS.md`, any product contract (`docs/product-contract.md` in Mikono),
   domain rules that constrain order (an invoice before a receipt; stock issued before it is sold).
 
+### Start with ordinary work
+
+Write the brief in the user's terms before naming components. What do people check on most
+visits, what do they need before acting, and what is rare? Mark frequency as an assumption
+unless someone observed or reported it. Walk one routine day with no exceptions and no second
+record selected. Someone should be able to read the operation, understand a figure and reach
+the normal next step from that state. Give the first screen to that work.
+
+When a user likes an example, record why. Seeing a whole fleet progress is different from
+pinning two trucks. Comparing a build with a reference is a review method. It creates no
+requirement for comparison controls in the product. Give optional tools space in proportion
+to their use. Before adding a repeated control, identify the decision it changes, the evidence
+for that decision and the information it would displace. Remove it from the ordinary path if
+the task works as well without it. Apply this test again for each journey.
+
+For example, a storekeeper may need physical stock, commitments and available units for one
+product. Show how these amounts relate, where issued stock went and what is due in. Keep
+incoming supply separate from available stock. Use a trend only with a meaningful time series,
+consistent units, a stated period and honest gaps. Verify it against the underlying report.
+
 ### Preserve the information people rely on
 
 Before drawing a screen, inventory what this role reads, compares and acts on. Agree which facts
@@ -37,6 +57,31 @@ unexpected changes. A dashboard should still be useful when the task queue is em
 underlying operation visible on a busy day. Avoid filling a dashboard with an inbox, explanatory
 prose or repeated cards of equal weight. Choose a table, diagram, comparison or control only when
 it helps this job. An actual inbox can focus on its queue.
+
+### Does this feel made for the person using it?
+
+Judge character separately from accuracy, coverage and ease of use. For a report, review
+or workspace, identify the detail that makes the work recognisable before reading the title.
+Start with a relationship the person cares about. Decide how scale, rhythm, contrast, space,
+illustration or interaction can make it easy to read and memorable. Keep familiar controls.
+
+For example, the check-in, store and cashier times form a handoff trail across a returning
+fleet. The same layout would tell a storekeeper little. A stock view can show exactly how
+much of the physical stock is committed, with custody elsewhere and deliveries due kept
+distinct. In a cash register, the alignment of a dated ledger and its reconciliation marks
+may do more than an illustration. A quiet table can have character.
+
+Ask an independent reviewer to hide the title mentally and swap in another department.
+What would stop making sense? Point to the choice in the rendered screen, the specific
+person it serves and what they can see or do because of it. If only labels, icon or colours
+would change, reconsider the composition. A logo, greeting or ornamental chart alone
+cannot pass this check. Personal relevance comes from the work and permitted context.
+It never requires gathering more personal data.
+
+For a redesign, record **character** as pass, rework or untested with visual evidence and
+one sentence of reasoning per supported size and theme. Check an ordinary and a quiet
+state. When the character disappears on a phone or in the other theme, revise that view.
+Limit this design check to the surface in scope. A small bug fix can preserve a good design.
 
 ### Choose the outcome for each role
 
@@ -147,7 +192,7 @@ When designing a new feature or rethinking a multi-step software workflow (3–5
 1. **Competing blind architects build live clickable HTML apps in parallel** on the exact same brief/critique (default: **2 × Opus 5.6 + 1 × GPT-6.3 Astra** across distinct structural lenses; add **`--broad`** for a **6-seat flagship studio** adding **Fable 5.2** — `3 × Opus 5.6 + 2 × GPT-6.3 Astra + 1 × Fable 5.2` — on app-wide/flagship redesigns):
    - **Variation A (Opus 5.6)** — Operational Clarity & Reconciliation Bridge
    - **Variation B (Opus 5.6)** — Split-Context Workspace & Rapid Drill-Down
-   - **Variation C (GPT-6.3 Astra)** — Trend & Exception-First Comparison
+   - **Variation C (GPT-6.3 Astra)** — Routine work, supporting evidence and recovery
    Each outputs a complete, offline-safe single-file HTML/CSS/JS app under a neutral blind filename (`prototypes/option-*.html`) with working clicks/filters/drawers, honest quiet/empty/error states, and responsive `1440px` desktop + `390px` phone layouts.
 2. **Browser-verify every prototype at `1440px` and `390px`** (`scrollWidth <= clientWidth`, real screenshots captured) and publish **`studio.html`** via `~/bin/report-link.py` so the owner can actually **launch and click through every live prototype** on desktop and phone before choosing or blending.
 3. **Gemini 4 Neon (`high`) owns real in-app UI copy & wording (`copy-spec-neon.md`):** Neon authors the authoritative screen-by-screen UI copy spec (headings, labels, filter chips, button verbs, empty/quiet/error/incomplete states, export scope descriptions) and **reviews/tightens the actual UI wording in code** before shipping so applications stay direct, concrete, and free of vague filler.
@@ -199,7 +244,11 @@ example in every build and review order. Give one writer the implementation. A f
 reviewer compares the rendered screens, and an independent reviewer checks the information
 and task outcomes. Review the actual revision even when code checks pass.
 
-Record pass, rework or untested for visual quality, information coverage and function separately
+A visual pass requires a character pass. If character needs rework or remains untested,
+give visual quality the same verdict unless there is already a reason for rework. In the
+review record, include the visible choice, the role it serves and its effect in `character_reason`.
+
+Record pass, rework or untested for visual quality, character, information coverage and function separately
 for each supported surface and theme. Hold a redesign when a required comparison is missing
 or loses to the reference. Revisit grouping when a flaw survives a revision. Keep a proposal
 or prototype at the proposal stage until a build is authorized and verified.

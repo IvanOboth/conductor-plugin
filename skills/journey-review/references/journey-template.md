@@ -21,6 +21,18 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 - Where: standing at the counter, one hand on the phone, often weak network.
 - Stakes: cash and stock on the van must reconcile at settlement; a wrong receipt costs trust.
 
+### Ordinary work and exceptions
+
+- Routine visit. Confirm the right outlet, sell and issue the receipt. Test this path first.
+- Occasional work. Correct an earlier sale only when needed. Keep the receipt and its correction path reachable.
+- Evidence. Record whether the frequency comes from observation, a user, usage data or an assumption.
+
+### Character of the design
+
+- The rep can see which outlet is paying and how this payment changes the amount still owed. Keep these amounts together like a receipt that can be read across the counter.
+- Hide the screen title. Point to the detail that makes the visit recognisable and explain why it matters here. Could the same screen stand in for an unrelated task?
+- For each width and theme, link the ordinary and quiet captures, record the independent reviewer's reason and mark character as pass, rework or untested. Record correctness separately.
+
 ### Outcome for this role
 
 - Arrival and safe defaults. A checked-in visit identifies the outlet. The rep confirms quantities and tender.
