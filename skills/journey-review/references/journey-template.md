@@ -29,6 +29,15 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 - Recovery. Interrupt the save, retry after reconnecting and check that only one payment was recorded. Try a different signed-in rep and an unfinished earlier visit.
 - Measures. Compare elapsed time to a correct receipt and duplicate payments per 100 retried visits before and after the change. Label unmeasured outcomes.
 
+### Information needed throughout the visit
+
+| Fact or comparison | Scope, source and access | At rest or path to detail | Quiet, busy and partial states |
+| --- | --- | --- | --- |
+| Current outlet, amount due and last payment | Selected outlet, permitted ledger | Together before collecting | Distinguish zero due from unavailable |
+
+Record who needs each fact and where any moved control went. For a redesign, keep the selected
+reference, rationale and per-surface evidence with the build handoff.
+
 ## Steps the user expects
 
 1. See the next outlet on today's route and arrive (check in).
