@@ -1,6 +1,6 @@
 ---
 name: journey-review
-description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, generate 3 competing single-page Nano Banana 3 workflow boards (default: 2 × Opus 5.6 + 1 × GPT-6.3 Astra) plus a Gemini 4 Neon UI copy & wording spec, compare and blend the best design, and hand the winning workflow to builders with Neon owning final UI wording and full verification. Use for "/journey-review", "workflow board", "give me workflow options", "Nano Banana workflow", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Orchestrates bench-journey, bench-journey-review, ui-directions, and flow-wireframe under the hood so the user only needs to call this one skill.
+description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, run subtraction checks, generate competing live clickable HTML/CSS/JS workflow prototypes (default: 2 × Opus 5.6 + 1 × GPT-6.3 Astra, or 6-seat flagship studio with Fable 5.2; zero Nano Banana by default) plus a Gemini 4 Neon UI copy & wording spec, browser-verify at 1440px and 390px, and hand the chosen blend to builders with selective Nano Banana 3 opt-in only for visual assets/hero art. Use for "/journey-review", "workflow prototype", "workflow board", "give me workflow options", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Supersedes standalone flow-wireframe and orchestrates bench-journey, bench-journey-review, and ui-directions under the hood so the user only calls this one skill.
 disable-model-invocation: true
 ---
 
@@ -127,29 +127,31 @@ the result. Choose the emphasis for this journey without prescribing a number of
 Use the same user question and difficult example for every concept. Keep proposals separate
 from authorized implementation. Score the implemented phone and desktop journeys separately.
 
-### Single-page coherent workflow boards (2 × Opus 5.6 + 1 × GPT-6.3 Astra → Nano Banana 3 + Neon Copy Spec)
+### HTML-First Live Clickable Workflow Prototypes (Default — Zero Nano Banana)
 
-When designing a new feature or rethinking a multi-step workflow where cross-screen coherence is the hard part (3–5 connected screens that complete one job), **never settle for a single shot** — generate **3 competing variations** plus a **Gemini 4 Neon UI copy spec** before writing code:
+When designing a new feature or rethinking a multi-step software workflow (3–5 connected screens that complete one job), **default to live clickable HTML/CSS/JS prototypes instead of static Nano Banana 3 images** (proven empirically on Mikono: real subpixel sans-serif typography, clickable state transitions/filters/drawers, exact arithmetic, Light/Dark switching, 390px phone verification, and near-1:1 token handoff to Tailwind/React/Expo at zero image-API cost):
 
-1. **Three independent architects design in parallel** on the exact same brief/critique, each from a genuinely different starting perspective (default: **2 × Opus 5.6 + 1 × GPT-6.3 Astra**; optional `--all-opus` or `--cross-family`):
+1. **Competing blind architects build live clickable HTML apps in parallel** on the exact same brief/critique (default: **2 × Opus 5.6 + 1 × GPT-6.3 Astra** across distinct structural lenses; add **`--broad`** for a **6-seat flagship studio** adding **Fable 5.2** — `3 × Opus 5.6 + 2 × GPT-6.3 Astra + 1 × Fable 5.2` — on app-wide/flagship redesigns):
    - **Variation A (Opus 5.6)** — Operational Clarity & Reconciliation Bridge
    - **Variation B (Opus 5.6)** — Split-Context Workspace & Rapid Drill-Down
    - **Variation C (GPT-6.3 Astra)** — Trend & Exception-First Comparison
-   Each writes a structured workflow map, builder contract, and one self-contained fenced **Nano Banana 3** prompt.
-2. **Nano Banana 3 renders 3 competing single-page boards in parallel** (`nb3`, `2K`/`4K`, `16:9` or `3:2`, optionally anchored via `--ref` to cleared, privacy-safe PNG/JPEG/WebP screenshots — never recordings or real customer PII). Each board puts **all 3–5 screens of that variation on ONE coherent page in ONE generation** with numbered step headers, transition arrows, locked design tokens, and reconciled fictional figures.
-3. **Gemini 4 Neon (`high`) owns real in-app UI copy & wording (`copy-spec-neon.md`):** Text inside Nano Banana 3 boards is visual layout guidance only — never copy vague wording from images into production. **Gemini 4 Neon** authors the authoritative UI copy spec (headings, labels, filter chips, button verbs, empty/quiet/error/incomplete states, export scope descriptions) and **reviews/tightens the actual UI copy in code** before shipping so applications stay direct, concrete, and unambiguous.
-4. **Compare side by side, pick/blend the best, then hand to builders**: show all 3 competing boards in a side-by-side HTML comparison, pick the winning structure + borrow the strongest elements from the other two, and pass the blended spec + boards + `copy-spec-neon.md` (`builder-handoff.md`) directly to **Opus 5.6** and/or **GPT-6.3 Astra** for implementation, with **Gemini 4 Neon** finalizing all user-facing copy (live code owns exact data, arithmetic, permissions, and domain rules).
+   Each outputs a complete, offline-safe single-file HTML/CSS/JS app under a neutral blind filename (`prototypes/option-*.html`) with working clicks/filters/drawers, honest quiet/empty/error states, and responsive `1440px` desktop + `390px` phone layouts.
+2. **Browser-verify every prototype at `1440px` and `390px`** (`scrollWidth <= clientWidth`, real screenshots captured) and publish **`studio.html`** via `~/bin/report-link.py` so the owner can actually **launch and click through every live prototype** on desktop and phone before choosing or blending.
+3. **Gemini 4 Neon (`high`) owns real in-app UI copy & wording (`copy-spec-neon.md`):** Neon authors the authoritative screen-by-screen UI copy spec (headings, labels, filter chips, button verbs, empty/quiet/error/incomplete states, export scope descriptions) and **reviews/tightens the actual UI wording in code** before shipping so applications stay direct, concrete, and free of vague filler.
+4. **Selective Nano Banana 3 (`--nb3`, explicit opt-in ONLY):** Reserve Nano Banana 3 strictly for **marketing/landing hero artwork & transparent RGBA layers** (`scroll-craft`), **custom embedded illustrations/photography**, **film/video keyframes**, or when you specifically want a static raster moodboard/deck slide (`bench-journey-review --brief ... --nb3 --ref cleared-shot.png`). Never default to Nano Banana 3 for operational software UI.
 
-On the bench, run this directly via `bench-journey-review` (always using cleared, synthetic/privacy-safe PNG/JPEG/WebP `--ref` screenshots):
-- **Default (2 × Opus 5.6 + 1 × GPT-6.3 Astra + Neon copy spec from a brief):** `bench-journey-review --brief feature-brief.md [--ref existing.png]` (or `--feature "<description>"`)
-- **Default from a cleared synthetic Ardia recording:** `bench-journey-review --synthetic-reviewed "$RUN" --concept [--ref existing.png]`
-- **Optional modes:** `--all-opus` (3 × Opus 5.6), `--cross-family` (Opus 5.6 + Astra + Neon), or `--single-board` (1 fast Opus 5.6 board)
+On the bench, run this directly via `bench-journey-review`:
+- **Default HTML-first (2 × Opus 5.6 + 1 × GPT-6.3 Astra + Neon copy spec + `studio.html`):** `bench-journey-review --brief feature-brief.md` (or `--feature "<description>"`)
+- **Flagship 6-seat live HTML studio (`--broad` — adds Fable 5.2):** `bench-journey-review --brief feature-brief.md --broad`
+- **From a cleared synthetic Ardia recording:** `bench-journey-review --synthetic-reviewed "$RUN" --concept`
+- **Selective Nano Banana 3 raster boards (opt-in only):** add `--nb3 [--ref cleared-shot.png]`
+- **Other overrides:** `--all-opus` (3 × Opus 5.6), `--cross-family` (Opus 5.6 + Astra + Neon), or `--single-prototype` (1 fast Opus 5.6 HTML app)
 
 For each journey with material friction, sketch two or three alternative flows (one that keeps the
 current screens and only reorders or pre-fills; one that merges or removes steps; one bolder if the
 constraint allows it). Judge them against the yardstick, the domain rules and the product contract,
 and pick one with the reason. Write the chosen flow as a target ledger: the same columns, fewer
-overhead steps. For non-trivial UI, produce either the single-page coherent Nano Banana 3 workflow board above or a `flow-wireframe` in the project's design language.
+overhead steps. For non-trivial UI, default to the **HTML-first live clickable workflow prototypes** above (superseding standalone `flow-wireframe`).
 
 Money, stock and anything a client sees is a critical design surface: Opus at `high` leads the design pass with one implementation owner and an independent cross-family critique (Fable 5.2 optional only).
 
