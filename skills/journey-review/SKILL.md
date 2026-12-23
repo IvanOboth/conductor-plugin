@@ -1,6 +1,6 @@
 ---
 name: journey-review
-description: Single entry point for reviewing or designing any multi-screen user workflow. Walk a persona's real job through a product, run subtraction checks, generate competing live clickable HTML/CSS/JS workflow prototypes (default: 2 × Opus 5.6 + 1 × GPT-6.3 Astra, or 6-seat flagship studio with Fable 5.2; zero Nano Banana by default) plus a Gemini 4 Neon UI copy & wording spec, browser-verify at 1440px and 390px, and hand the chosen blend to builders with selective Nano Banana 3 opt-in only for visual assets/hero art. Use for "/journey-review", "workflow prototype", "workflow board", "give me workflow options", "review this workflow", "design this workflow", "is this flow intuitive", "walk the salesperson's day", or "make the payment flow easier". Supersedes standalone flow-wireframe and orchestrates bench-journey, bench-journey-review, and ui-directions under the hood so the user only calls this one skill.
+description: Review and redesign real user journeys, including dashboards and multi-screen workflows. Preserve essential information, compare clickable prototypes and verify the built experience against the chosen reference. Use for /journey-review, workflow boards, journey audits, design comparisons and end-to-end usability checks.
 disable-model-invocation: true
 ---
 
@@ -14,8 +14,8 @@ No single screen looks wrong, yet the job is slow and confusing. This skill find
 finds their cause, designs the better flow and gets it built.
 
 It sits on top of the project's verification skill (`.claude/skills/verify-<app>/`): the helper drives
-the app and the feature map says where things are. It does not judge colours, spacing or one screen's
-layout; hand that to `uiux-review`.
+the app and the feature map says where things are. For redesigns this skill owns the comparison between the chosen design and the working application.
+Use a separate visual reviewer and keep that verdict distinct from code review.
 
 ## 0. Inputs
 
@@ -24,6 +24,19 @@ layout; hand that to `uiux-review`.
   in their own words, how often they do it, and what is at stake (money, stock, a customer waiting).
 - The product's own rules: `AGENTS.md`, any product contract (`docs/product-contract.md` in Mikono),
   domain rules that constrain order (an invoice before a receipt; stock issued before it is sold).
+
+### Preserve the information people rely on
+
+Before drawing a screen, inventory what this role reads, compares and acts on. Agree which facts
+must be visible together at rest, which are one interaction away and which belong in a separate
+workflow. Record scope, units, time basis, source, permissions and what a missing value means.
+Trace every existing fact and capability to its destination. Explain any proposed removal.
+
+Use the five-second question to check emphasis. People also need to browse, compare and notice
+unexpected changes. A dashboard should still be useful when the task queue is empty. Keep the
+underlying operation visible on a busy day. Avoid filling a dashboard with an inbox, explanatory
+prose or repeated cards of equal weight. Choose a table, diagram, comparison or control only when
+it helps this job. An actual inbox can focus on its queue.
 
 ### Choose the outcome for each role
 
@@ -177,6 +190,19 @@ findings closed. Run the fault, correction, error and speed checks in
 before. Turn the journey's measurable facts into a flow contract with `build-flow-contract` (for
 example: essential steps unchanged, overhead steps at most N, no re-entry of the customer, a receipt
 reachable in one action after payment), so `run-flow-contract` catches a regression later.
+
+### Design acceptance for implementation work
+
+Apply the [built-screen comparison](references/rethink.md#accept-the-built-journey) to each
+redesigned journey. Include the information inventory, chosen reference, rationale and difficult
+example in every build and review order. Give one writer the implementation. A fresh visual
+reviewer compares the rendered screens, and an independent reviewer checks the information
+and task outcomes. Review the actual revision even when code checks pass.
+
+Record pass, rework or untested for visual quality, information coverage and function separately
+for each supported surface and theme. Hold a redesign when a required comparison is missing
+or loses to the reference. Revisit grouping when a flaw survives a revision. Keep a proposal
+or prototype at the proposal stage until a build is authorized and verified.
 
 ## Report
 
