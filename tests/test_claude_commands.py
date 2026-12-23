@@ -1,4 +1,4 @@
-"""The caller grants individual commands only on an explicit edit run."""
+"""Claude launcher modes and per-command permissions."""
 import json
 import os
 from pathlib import Path
@@ -27,6 +27,40 @@ with open(os.environ["ARGS"], "w") as f:
     def launch(self, *args):
         return subprocess.run(['bash', str(LAUNCHER), *args], env=self.env,
                               input='', capture_output=True, text=True, timeout=10)
+
+    def test_explicit_write_in_both_output_modes(self):
+        for extra in [[], ['--stream']]:
+            with self.subTest(extra=extra):
+                p = self.launch('--write', '-m', 'opus', *extra, 'run checks')
+                self.assertEqual(p.returncode, 0, p.stderr)
+                argv = json.loads(self.args.read_text())
+                self.assertEqual(argv.count('--permission-mode'), 1)
+                self.assertEqual(argv[argv.index('--permission-mode')+1], 'bypassPermissions')
+                self.assertNotIn('--allowedTools', argv)
+                self.assertEqual(argv[-1], 'run checks')
+
+    def test_write_never_overrides_another_mode_or_scoped_grant(self):
+        for other in [['--plan'], ['--accept-edits'], ['--allow-command', 'pnpm lint:tokens']]:
+            for args in [['--write', *other], [*other, '--write']]:
+                with self.subTest(args=args):
+                    p = self.launch(*args, 'probe')
+                    self.assertEqual(p.returncode, 2, p.stderr)
+                    self.assertFalse(self.args.exists())
+
+    def test_literal_prompt_cannot_select_write(self):
+        p = self.launch('--plan', '--', '--write')
+        self.assertEqual(p.returncode, 0, p.stderr)
+        argv = json.loads(self.args.read_text())
+        self.assertEqual(argv[argv.index('--permission-mode')+1], 'plan')
+        self.assertEqual(argv[-1], '--write')
+
+    def test_dispatch_instructions_distinguish_implementation_and_review(self):
+        for name in ['conductor', 'conductor-core', 'conductor-gemini']:
+            with self.subTest(name=name):
+                doc = (LAUNCHER.parents[1] / 'skills' / name / 'SKILL.md').read_text()
+                self.assertIn('ask-claude --write -m opus', doc)
+                self.assertIn('--plan', doc)
+                self.assertNotIn('ask-claude --accept-edits -m opus', doc)
 
     def test_exact_rules_in_both_output_modes(self):
         commands = ['pnpm lint:tokens', 'node scripts/design-tokens.mjs --check',
