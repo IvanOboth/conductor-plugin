@@ -17,10 +17,13 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo "  --context, -c FILE   Include file contents as context"
   echo "  --model, -m MODEL    Specify model (e.g. opus, fable)"
   echo "  --plan               Use plan mode (read-only analysis)"
+  echo "  --write              Full shell and file access without permission prompts"
+  echo "                       Use only in trusted environments. Applies to this run."
   echo "  --accept-edits       Auto-accept edits. Project scripts need approval."
   echo "  --allow-command CMD  Preapprove a literal Bash command for this edit run"
   echo "                       Repeat for each trusted command. No globs or chaining."
   echo "  --stream             Stream text output (useful for long responses)"
+  echo "  --                   Treat the following argument as literal prompt text"
   echo "  --keep-env           Do NOT strip ANTHROPIC_* proxy vars (see below)"
   echo "  --help, -h           Show this help"
   echo ""
@@ -35,7 +38,7 @@ if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
   echo "Examples:"
   echo "  ask-claude \"Explain this architecture\""
   echo "  ask-claude --plan \"What's the best approach for caching?\""
-  echo "  ask-claude --context plan.md \"Implement step 3\""
+  echo "  ask-claude --write -m opus --context plan.md \"Implement step 3\""
   echo "  ask-claude --accept-edits --allow-command 'pnpm lint:tokens' 'Run pnpm lint:tokens'"
   echo "  ask-claude --plan --stream \"Write a longer plan\""
   exit 0
@@ -46,7 +49,6 @@ CONTEXT_FILE=""
 PROMPT=""
 MODEL=""
 PERMISSION_MODE="default"
-PLAN_REQUESTED=false
 COMMAND_RULES=()
 STREAM_MODE="false"
 KEEP_ENV="false"
@@ -65,14 +67,27 @@ while [[ $# -gt 0 ]]; do
       MODEL="$2"
       shift 2
       ;;
-    --plan)
-      PLAN_REQUESTED=true
-      PERMISSION_MODE="plan"
+    --plan|--accept-edits|--write)
+      case $1 in
+        --plan) mode=plan ;;
+        --accept-edits) mode=acceptEdits ;;
+        --write) mode=bypassPermissions ;;
+      esac
+      if [[ "$PERMISSION_MODE" != default && "$PERMISSION_MODE" != "$mode" ]]; then
+        echo "ask-claude: choose only one of --plan, --accept-edits or --write" >&2
+        exit 2
+      fi
+      PERMISSION_MODE="$mode"
       shift
       ;;
-    --accept-edits)
-      PERMISSION_MODE="acceptEdits"
+    --)
       shift
+      if (( $# > 1 )); then
+        echo "ask-claude: expected a single prompt after --" >&2
+        exit 2
+      fi
+      PROMPT="${1:-}"
+      break
       ;;
     --allow-command)
       # One literal command per rule. Reject permission patterns, rule separators,
@@ -96,8 +111,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if (( ${#COMMAND_RULES[@]} )) && [[ "$PLAN_REQUESTED" == true || "$PERMISSION_MODE" != acceptEdits ]]; then
-  echo "ask-claude: --allow-command requires --accept-edits and cannot be used with --plan" >&2
+if (( ${#COMMAND_RULES[@]} )) && [[ "$PERMISSION_MODE" != acceptEdits ]]; then
+  echo "ask-claude: --allow-command requires --accept-edits and cannot be used with --plan or --write" >&2
   exit 2
 fi
 
@@ -107,7 +122,7 @@ if [[ -z "$PROMPT" ]] && [[ ! -t 0 ]]; then
 fi
 
 if [[ -z "$PROMPT" ]]; then
-  echo "Usage: ask-claude [--context file.md] [--model model] [--plan|--accept-edits [--allow-command CMD]...] \"prompt\"" >&2
+  echo "Usage: ask-claude [--context file.md] [--model model] [--plan|--write|--accept-edits [--allow-command CMD]...] \"prompt\"" >&2
   echo "Run 'ask-claude --help' for more information." >&2
   exit 1
 fi
@@ -300,6 +315,9 @@ fi
 CMD+=(--permission-mode "$PERMISSION_MODE")
 
 # Execute and capture output
+if [[ "$PERMISSION_MODE" == bypassPermissions ]]; then
+  echo "ask-claude: --write enables full shell and file access for this run" >&2
+fi
 echo "--- Claude Response ---" >&2
 
 if [[ "$STREAM_MODE" == "true" ]]; then

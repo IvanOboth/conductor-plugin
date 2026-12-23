@@ -148,7 +148,18 @@ The hook only acts in conductor sessions: one that loaded a conductor skill, or 
 | `scripts/context-watch.py` | PostToolUse, Stop and SessionStart hook: tells a conductor session to update its work-list before it is compacted, and to re-read it after |
 | `scripts/conductor-report.py` | Telemetry — parses the session + codex rollouts, emits a cost table |
 
-## Running project checks with Claude
+## Choosing Claude permissions
+
+Use `ask-claude --write -m opus` for implementation in a trusted environment. This selects Claude Code's `bypassPermissions` mode for one invocation. The worker can run shell commands and edit files with the host user's access, including outside the checkout. A Git worktree separates edits but does not sandbox commands. Existing hooks and managed policies still apply. The launcher leaves the saved profile alone.
+
+```bash
+ask-claude --write -m opus --context order.md 'Implement the change and run the checks.'
+ask-claude --plan -m opus 'Review the diff without making changes.'
+```
+
+Choose one of `--write`, `--plan` or `--accept-edits`. Omitting all three keeps the existing default mode. Use `--` before a literal prompt that could be mistaken for an option.
+
+### Limited edits and individual checks
 
 `ask-claude --accept-edits` can edit files but still needs approval to run project scripts. A headless worker cannot answer a prompt. Inspect the scripts in a trusted, isolated checkout and authorize the commands needed for that invocation.
 
