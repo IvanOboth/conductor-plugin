@@ -20,20 +20,18 @@ Post ONE comment on the issue/PR the run belongs to. Structure:
 ```markdown
 ## Run report — <run-id: YYYY-MM-DD-slug>
 
-**What was done** — 2-5 bullets, plain language.
+**What people can do now** — 2-5 plain-language bullets (on epic plans and material progress/close, run through Gemini 4 Neon `high`'s plain-language communication pass).
 
-**Tests & verification** — what was run and the result (typecheck, unit,
-browser drive). "Not verified" is a valid, honest entry.
+**Limitations** — what is not built yet, known constraints, or "None".
 
-**Evidence** — screenshots pasted inline (`gh` upload → markdown images
-render in comments). Link the full report (Playwright HTML / video) if one exists.
+**Next decision** — explicit questions waiting on a person, one per line, or "None".
+
+**Evidence (tests, replay & verification)** — what was run and the result (typecheck, unit, runtime replay, screenshots/links). "Not verified" is a valid, honest entry.
 
 **Artifacts** — the deliverable pages themselves, one per line as REPO-RELATIVE
 paths. Mandatory whenever the run produced or updated an HTML artifact (brief,
 design direction, review page, report). COMMIT the artifact to the repo — an
 artifact only on local disk is invisible to anyone reviewing remotely.
-
-**Decisions needed** — explicit questions, one per line, or "None".
 
 **Cost** — paste the table from the telemetry step, if you ran it.
 ```

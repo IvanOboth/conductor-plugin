@@ -1,4 +1,4 @@
 interface:
   display_name: "Conductor"
-  short_description: "Lead Neon workers, route UI/3D to Opus and pair with Astra"
-  default_prompt: "Use $conductor to choose workers for this task, integrate their work and verify the result."
+  short_description: "Astra default lead with Neon workers and Opus design/plan review"
+  default_prompt: "Use $conductor so GPT-6.3 Astra scopes and leads engineering, pairs with Opus on UI/3D and consequential plans, delegates bounded work and plain-language comms to Neon, integrates, and verifies."

@@ -29,7 +29,7 @@ Read [references/peer-review-protocol.md](references/peer-review-protocol.md) fo
 | Major frontend/UX architecture or design-system fork | **YES — Mode B** (full 4-seat panel: Neon + Astra + Opus + Fable) | — |
 | **Filmmaking** (story rooms, scripts, dialogue, shot lists, Seedance blocks, take reviews, rough cuts) | **NEVER** | **Gemini 4 Neon only** (Ivan's 21 Nov 2026 rule) |
 | Trivial 1-file bug fix, rename, copy edit, or obvious CRUD | **NEVER** | Inline edit + standard single cross-family review |
-| Routine feature or epic execution | **NEVER** | [`/conductor-gemini`](../conductor-gemini/SKILL.md) (Antigravity) or [`/conductor`](../conductor/SKILL.md) (Claude/Codex) |
+| Routine feature or epic execution | **NEVER** | [`$conductor` / `conductor-core`](../conductor-core/SKILL.md) (default Astra lead), [`/conductor`](../conductor/SKILL.md) (Claude Code), or [`/conductor-gemini`](../conductor-gemini/SKILL.md) (explicit Antigravity override) |
 | Video/audio playback inspection | **NEVER** (Codex cannot watch video or hear audio) | Gemini 4 Neon native `read_file` or `ask-gemini --file` |
 
 ---
