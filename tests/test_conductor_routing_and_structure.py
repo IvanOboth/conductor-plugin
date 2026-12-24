@@ -179,7 +179,7 @@ class ActiveRoutingTests(unittest.TestCase):
             self.assertIn('GPT-6.3 Astra', block)
             self.assertNotIn('GPT-6.2 Sol', block)
         self.assertIn('Launch the parent in Codex on `gpt-6.3-astra` at `high`', text)
-        self.assertRegex(text, r'Grounding, plan, work orders, integration, final acceptance\s*\|\s*`gpt-6\.3-astra`\s*\|')
+        self.assertRegex(text, r'Grounding, engineering scope, plan, work orders, integration, final acceptance\s*\|\s*`gpt-6\.3-astra`\s*\|')
         self.assertIn('codex exec -m <model> -c model_reasoning_effort=<level>', text)
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback', text)
         self.assertIn('CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus', text)
@@ -238,24 +238,32 @@ class ActiveRoutingTests(unittest.TestCase):
             text = (ROOT / 'skills' / skill_name / 'SKILL.md').read_text()
             self.assertIn('ask-claude --plan -m opus', text)
 
-    def test_neon_default_new_lead_and_host_retention(self):
+    def test_astra_default_new_lead_and_host_retention(self):
         for rel in (
             'README.md',
             'skills/conductor/SKILL.md',
-            'skills/conductor-gemini/SKILL.md',
             'skills/conductor-core/SKILL.md',
+            'skills/conductor-gemini/SKILL.md',
             'team-config/CLAUDE.md',
             'team-config/AGENTS.md',
         ):
             text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
             self.assertRegex(
                 text,
-                r'(?i)standalone\s+\*{0,2}Gemini 4 Neon.*default recommended lead for.*new.*automated epics|'
-                r'standalone\s+\*{0,2}Gemini 4 Neon.*default for new runs and automated epics',
+                r'(?i)GPT-6\.3 Astra.*default lead for new unassigned Conductor runs, automated epics.*engineering leadership from every source',
                 rel,
             )
+            self.assertRegex(text, r'(?i)Slack, meeting, issue', rel)
+            self.assertNotRegex(
+                text,
+                r'(?i)standalone\s+\*{0,2}Gemini 4 Neon.*default recommended lead for.*new.*automated epics',
+                rel,
+            )
+            self.assertRegex(text, r'(?i)Claude Code.*Opus', rel)
+            self.assertRegex(text, r'(?i)explicit Antigravity.*Gemini 4 Neon|explicit `/conductor-gemini`', rel)
         core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
         self.assertIn('GPT-6.3 Astra (`gpt-6.3-astra`, `high`)', core)
+        self.assertIn('Astra scopes and owns engineering, the plan, work orders, integration and final acceptance', core)
         self.assertIn('A continued Core run retains its profile', core)
         claude_only = (ROOT / 'skills/conductor-claude/SKILL.md').read_text()
         self.assertIn('Run the full Conductor workflow with no Codex lane.', claude_only)
@@ -263,7 +271,7 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('`same-model, fresh context`', claude_only)
         self.assertIn('`cross-model, fresh context`', claude_only)
 
-    def test_opus_leads_ui_visual_3d_and_architecture_trial(self):
+    def test_opus_leads_ui_visual_3d_architecture_partner_and_plan_gate(self):
         for rel in (
             'README.md',
             'skills/conductor/SKILL.md',
@@ -277,11 +285,46 @@ class ActiveRoutingTests(unittest.TestCase):
             self.assertRegex(text, r'(?i)Fable 5\.2.*optional', rel)
             self.assertRegex(text, r'(?i)one implementation owner', rel)
             self.assertRegex(text, r'(?i)architecture trial', rel)
-            self.assertRegex(text, r'(?i)no extra.*gate', rel)
-            self.assertRegex(text, r'(?i)no two writers', rel)
+            self.assertRegex(text, r'(?i)common (?:neutral )?brief', rel)
+            self.assertRegex(text, r'(?i)no two writers|never two competing writers', rel)
+            self.assertRegex(text, r'(?i)fresh independent Opus(?: 5\.6)?.*actual chosen plan before coding.*consequential.*critical epics.*regardless of severity|actual chosen plan.*before coding.*consequential.*critical epics.*regardless of severity|consequential.*critical epics.*regardless of severity.*fresh independent.*Opus(?: 5\.6)?.*actual chosen plan', rel)
+            self.assertRegex(text, r'(?i)integrated cross-family check before closing|integrated cross-family.*before closing', rel)
+            self.assertNotRegex(text, r'(?i)no extra (?:approval )?gate', rel)
         design_agent = (ROOT / 'agents/design-lane.md').read_text()
         self.assertIn('UI/UX, visual design, 3D, modeling, and rendering', design_agent)
         self.assertIn('Fable 5.2 optional only', design_agent)
+
+    def test_bench_routing_precedence_and_independent_plan_review(self):
+        for rel in ('README.md', 'skills/conductor/SKILL.md', 'skills/conductor-gemini/SKILL.md',
+                    'skills/conductor-core/SKILL.md', 'team-config/CLAUDE.md', 'team-config/AGENTS.md'):
+            text = (ROOT / rel).read_text()
+            self.assertIn('single-issue poller defaults to Opus 5.6 high with fresh Astra high review', text, rel)
+            self.assertIn('Astra checks Gemini and Claude plans. Opus checks Astra plans.', text, rel)
+            self.assertNotIn('fall back honestly to Neon on Astra plans', text, rel)
+
+    def test_neon_roles_and_plain_language_communication_pass(self):
+        for rel in (
+            'README.md',
+            'skills/conductor/SKILL.md',
+            'skills/conductor-core/SKILL.md',
+            'skills/conductor-gemini/SKILL.md',
+            'team-config/CLAUDE.md',
+            'team-config/AGENTS.md',
+        ):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            self.assertRegex(text, r'(?i)independent investigation', rel)
+            self.assertRegex(text, r'(?i)bounded parallel builds', rel)
+            self.assertRegex(text, r'(?i)runtime replay', rel)
+            self.assertRegex(text, r'(?i)eligible cross-family', rel)
+            self.assertRegex(text, r'(?i)plain-language communication pass', rel)
+            self.assertRegex(text, r'(?i)what people can do now', rel)
+            self.assertRegex(text, r'(?i)limitations', rel)
+            self.assertRegex(text, r'(?i)next decision', rel)
+            self.assertRegex(text, r'(?i)evidence', rel)
+        for rel in ('skills/conductor/references/report-design.md', 'skills/run-report/SKILL.md'):
+            text = re.sub(r'\s+', ' ', (ROOT / rel).read_text())
+            for phrase in ('plain-language communication pass', 'what people can do now', 'limitations', 'next decision', 'evidence'):
+                self.assertRegex(text, rf'(?i){phrase}', f'{rel}: {phrase}')
 
     def test_astra_delegates_by_default_and_adjudicates(self):
         core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
@@ -307,7 +350,7 @@ class ActiveRoutingTests(unittest.TestCase):
             self.assertIn('gpt-6.3-astra', skill)
         self.assertIn('No source edits or commits', SKILL.read_text())
         core = (ROOT / 'skills/conductor-core/SKILL.md').read_text()
-        self.assertRegex(core, r'Investigation, [^|]*automation and routine sweeps \| `gemini-4-neon-high`')
+        self.assertRegex(core, r'Independent investigation, [^|]*automation and routine sweeps \| `gemini-4-neon-high`')
         for role in ('Mechanical sweep', 'Investigation and exploration', 'Ops, runbooks', 'Execution'):
             self.assertRegex(SKILL.read_text(), rf'\| {role}[^|]*\| Gemini 4 Neon')
 
@@ -342,10 +385,10 @@ class ActiveRoutingTests(unittest.TestCase):
             'peer-review-protocol.md contains unescaped $<digit>',
         )
 
-    def test_conductor_high_level_roles_route_to_astra(self):
+    def test_conductor_high_level_roles_and_author_independent_gates(self):
         text = re.sub(r'\s+', ' ', SKILL.read_text())
-        self.assertRegex(text, r'Plan gate, fresh context\s*\|\s*GPT-6\.3 Astra')
-        self.assertRegex(text, r'Epic close\s*\|\s*GPT-6\.3 Astra')
+        self.assertRegex(text, r'Plan gate, fresh context\s*\|\s*Fresh independent Opus 5\.6.*GPT-6\.3 Astra.*author-independent')
+        self.assertRegex(text, r'Epic close\s*\|\s*Integrated cross-family check.*GPT-6\.3 Astra.*author-independent')
         self.assertRegex(text, r'Adviser\s*\|\s*GPT-6\.3 Astra')
         self.assertRegex(text, r'Long reasoning\s*\|\s*GPT-6\.3 Astra')
 

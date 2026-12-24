@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "conductor",
   "displayName": "Conductor",
-  "description": "Conductor coordinates work in Claude Code, Codex and Antigravity. In Codex, GPT-6.3 Astra can dispatch Gemini 4 Neon, Opus and additional Codex workers. All profiles share reporting and evidence requirements.",
+  "description": "Conductor coordinates work in Codex, Claude Code and Antigravity. GPT-6.3 Astra (high) is the default lead for new unassigned runs, automated epics and engineering leadership, pairing with Opus 5.6 (UI/UX/3D, architecture partner, pre-coding plan review) and Gemini 4 Neon (investigation, parallel builds, runtime replay, reviews, plain-language comms), while preserving Claude Code Opus and explicit Antigravity Neon overrides.",
   "version": "1.18.8",
   "author": {
     "name": "Ivan Oboth"

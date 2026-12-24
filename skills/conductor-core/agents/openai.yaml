@@ -1,4 +1,4 @@
 interface:
   display_name: "Conductor Core (alias)"
-  short_description: "Compatibility alias for Conductor in Codex"
-  default_prompt: "Use $conductor-core to run the same Codex workflow as $conductor."
+  short_description: "Astra default lead and compatibility alias for Conductor in Codex"
+  default_prompt: "Use $conductor-core to run the Astra-led Codex workflow (same policy as $conductor)."

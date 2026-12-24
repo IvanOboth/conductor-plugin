@@ -14,7 +14,7 @@ Always consider a visual while outlining the report. Prefer a diagram or flowcha
 
 Keep each visual focused on one question, with a clear reading direction, short plain-language labels and labelled arrows where their meaning is not obvious. Show only the parts needed to understand the point; split complex systems into smaller views. Ensure labels remain readable on a phone, and include a brief text explanation so the diagram is not the only way to understand it. Prefer inline SVG or HTML/CSS that works offline.
 
-Before delivery, check: can Ivan explain what happened, why it happened and what it means without reading the raw logs or knowing the codebase? If not, simplify the explanation or add the missing visual.
+Before delivery, check: can Ivan explain what happened, why it happened and what it means without reading the raw logs or knowing the codebase? If not, simplify the explanation or add the missing visual. On epic plans and material progress/close, run a **Gemini 4 Neon (`high`) plain-language communication pass** covering **what people can do now**, **limitations**, **next decision**, and **evidence**.
 
 Keep prose around 65–75 characters wide, body text at least 16px with 1.55–1.75 line height, generous section spacing and a distinct heading hierarchy. System fonts work offline; a restrained serif heading can add character. Use whitespace and thin rules for structure. Avoid repeated rounded cards, giant boxed flow steps, dashboard badges, decorative metrics and dense full-width prose. Reserve panels for content that benefits from grouping.
 
