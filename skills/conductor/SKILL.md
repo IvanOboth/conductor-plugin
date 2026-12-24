@@ -5,6 +5,8 @@ description: Coordinate mixed-model work across Claude Code and Codex. Keep the 
 
 # Conductor — mixed-model orchestration
 
+On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
+
 ## Profile scope
 
 **Default new lead & hosts.** **GPT-6.3 Astra (`gpt-6.3-astra`, `high`)** via [Conductor Core](../conductor-core/SKILL.md) (`$conductor`) is the default lead for new unassigned Conductor runs, automated epics and engineering leadership from every source (Slack, meeting, issue, etc.) — scoping and owning engineering, plan, work orders, integration and final acceptance. Existing hosts and explicit overrides stay intact: On `$conductor`, use [Conductor Core](../conductor-core/SKILL.md) in Codex (GPT-6.3 Astra `high`; read it now and read only requested shared sections here without restarting profile selection); in Claude Code keep the mixed profile below (Opus 5.6 `high`), or [Conductor Claude](../conductor-claude/SKILL.md) for Claude-only work / Codex outages; explicit Antigravity runs keep standalone Gemini 4 Neon (`high`) via [Conductor Gemini](../conductor-gemini/SKILL.md). The active profile owns model routing, fan-out and review policy throughout the run, including supporting skills and bundled agents. Peer profiles share installation, report design, explanation, delivery and evidence-selection contracts.

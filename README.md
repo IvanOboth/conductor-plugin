@@ -6,6 +6,8 @@ The parent owns engineering scope, the plan, work orders, integration and final 
 
 On the bench, run `conductor "task"` from the project directory to start GPT-6.3 Astra. To change the Opus version, use the bench-factory release command in `tools/claude-config/README.md`. It updates the plugin and factory together.
 
+On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
+
 ## Conductor in Codex (default lead)
 
 Start Codex on **GPT-6.3 Astra (`gpt-6.3-astra`, `high`)**, type `$conductor` and describe the outcome. **GPT-6.3 Astra (`high`)** is the default lead for new unassigned Conductor runs, automated epics and engineering leadership from every source (Slack, meeting, issue, etc.) — scoping and owning engineering, the plan, work orders, integration and final acceptance. Small or tightly coupled edits stay with the parent; the skill keeps your current parent model.

@@ -294,6 +294,14 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('UI/UX, visual design, 3D, modeling, and rendering', design_agent)
         self.assertIn('Fable 5.2 optional only', design_agent)
 
+    def test_bench_routing_precedence_and_independent_plan_review(self):
+        for rel in ('README.md', 'skills/conductor/SKILL.md', 'skills/conductor-gemini/SKILL.md',
+                    'skills/conductor-core/SKILL.md', 'team-config/CLAUDE.md', 'team-config/AGENTS.md'):
+            text = (ROOT / rel).read_text()
+            self.assertIn('single-issue poller defaults to Opus 5.6 high with fresh Astra high review', text, rel)
+            self.assertIn('Astra checks Gemini and Claude plans. Opus checks Astra plans.', text, rel)
+            self.assertNotIn('fall back honestly to Neon on Astra plans', text, rel)
+
     def test_neon_roles_and_plain_language_communication_pass(self):
         for rel in (
             'README.md',

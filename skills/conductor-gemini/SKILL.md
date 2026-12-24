@@ -11,6 +11,8 @@ Run the full Conductor workflow in Antigravity with **standalone Gemini 4 Neon H
 
 **The orchestrator never delegates three things: the plan, the work orders, the final review.** That holds in every profile.
 
+On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
+
 ## The 3-layer stack
 
 Pick the lightest layer that matches the work's complexity and risk — do not over-orchestrate bounded lanes, and do not under-verify high-stakes forks:
@@ -56,7 +58,7 @@ When working inside the vault (`~/dev/ivan-oboth`), follow vault git discipline 
 |---|---|---|
 | Grounding, plan, work orders, integration, final acceptance | Gemini 4 Neon (`high`) | Native Antigravity parent for explicit `/conductor-gemini` override and resumed runs (GPT-6.3 Astra `high` via `conductor-core` is the default lead for new unassigned Conductor runs, automated epics and engineering leadership from every source) |
 | Consequential architecture plans (architecture trial) | GPT-6.3 Astra (`high`) + Opus 5.6 (`high`) | Independent read-only proposals on a common neutral brief (`ask-codex -m gpt-6.3-astra --effort high` and `ask-claude --plan -m opus`); compare and log results and pick one direction with one implementation owner (no two writers) |
-| Pre-coding plan review (consequential or critical epics regardless of severity; plus `sev:1`/`sev:2`) | Fresh Opus 5.6 (`high`) | Required fresh independent Opus review of the actual chosen plan before coding (`CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus`); author-independent (if Opus is unavailable, fall back honestly to Astra on Neon plans and state the gap) |
+| Pre-coding plan review (consequential or critical epics regardless of severity; plus `sev:1`/`sev:2`) | Fresh Opus 5.6 (`high`) | Required fresh independent Opus review of the actual chosen plan before coding (`CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus`); author-independent (automated bench epics use fresh Astra high for Neon plans as assigned above. Keep the gate open until the assigned reviewer completes it) |
 | Plain-language communication pass (epic plan & material progress/close) | Gemini 4 Neon (`high`) | Covers **what people can do now**, **limitations**, **next decision**, and **evidence** on the epic plan and on material progress/close |
 | Performance optimization, CI speedups, dead-code pruning, and deep perf chasing | Gemini 4 Neon (`high`) first pass; escalate stuck bottlenecks to Opus 5.6 (`high`, optional `xhigh` only when stuck) | Neon handles fast first-pass perf optimization, CI speedups, and aggressive dead-code pruning (35% vs 9.5% vs Astra); escalate hard/plateaued performance chasing and compiler/runtime bottlenecks to Opus 5.6 (`ask-claude --write -m opus`) paired with GPT-6.3 Astra (`high`) cross-family review |
 | Independent investigation, bounded parallel builds, refactors, terminal, CI, infra, tests | Gemini 4 Neon (`high`) | Inline, `invoke_subagent` (1–2 parallel slices, `workspace: "share"`/`"branch"` for writers), or `run_workflow` (3+ items / pipelines) |
