@@ -14,7 +14,7 @@ For major architectural choices, cross-module contracts, or consequential epics:
 
 Applies to **consequential or critical epics regardless of severity** (even `sev:3`, `sev:4`, or unlabeled) plus `sev:1` and `sev:2` epics. Other epics close on the orchestrator's own read; slice-level review is unchanged.
 
-- **Pre-coding plan gate (before wave 1 / coding):** send requirements and the **actual chosen plan** (chosen architecture, shared contracts, slice list, acceptance checks, and risks) to a fresh independent reviewer:
+- **Pre-coding plan gate (before wave 1 / coding):** Before coding on any consequential or critical epic (regardless of severity, plus `sev:1`/`sev:2`), require a **fresh independent Opus 5.6 (`high`) review of the actual chosen plan** (author-independent) and run a **Gemini 4 Neon (`high`) plain-language communication pass** on the epic plan (what people can do now, limitations, next decision, evidence). Send requirements and the **actual chosen plan** (chosen architecture, shared contracts, slice list, acceptance checks, and risks) to a fresh independent reviewer:
   - **Fresh independent Opus 5.6 (`high`)** for Astra- or Neon-authored plans (runs in a fresh context even if Opus submitted a Round-1 architecture proposal).
   - **Fresh GPT-6.3 Astra (`high`)** for Opus-authored plans (author-independent).
   - For automated bench epics, follow the assigned plan reviewer in the bench order: Astra checks Gemini and Claude plans; Opus checks Astra plans.
@@ -23,7 +23,7 @@ Applies to **consequential or critical epics regardless of severity** (even `sev
 
 ## Plain-language communication pass (Gemini 4 Neon)
 
-On the **epic plan** and on **material progress or close**, run a **Gemini 4 Neon (`high`)** (`ask-gemini -m gemini-4-neon-high --no-fallback`) plain-language communication pass before publishing or sending the update. Every pass covers four items without jargon:
+Run a **Gemini 4 Neon (`high`)** (`ask-gemini -m gemini-4-neon-high --no-fallback`) plain-language communication pass on the **epic plan** before coding (alongside the pre-coding plan gate above) and on **material progress or close** before publishing or sending the update. Every pass covers four items without jargon:
 
 1. **What people can do now** (concrete capabilities live or unlocked)
 2. **Limitations** (what is not built yet, known constraints, caveats)
