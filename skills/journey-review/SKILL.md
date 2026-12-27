@@ -1,7 +1,6 @@
 ---
 name: journey-review
 description: Review and redesign real user journeys, including dashboards and multi-screen workflows. Preserve essential information, compare clickable prototypes and verify the built experience against the chosen reference. Use for /journey-review, workflow boards, journey audits, design comparisons and end-to-end usability checks.
-disable-model-invocation: true
 ---
 
 # Review a user journey
