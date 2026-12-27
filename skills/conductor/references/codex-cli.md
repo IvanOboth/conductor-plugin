@@ -30,6 +30,42 @@ Cold reference for [Conductor](../SKILL.md). The routing (which model, which eff
 - It works across all repositories — product repos, client personal-data runs, and the vault (personal records included; Ivan, 21 Nov 2026). It refuses to start in a folder above the vault (`~/dev`, `~` or `/`).
 - Exit status: 0 only with an answer; 3 agy error or timeout (`--print-timeout`, default 20m), 2 refused to start, 4 `--output` given and no answer. Judge the report file, not stdout. Launch with `run_in_background: true` like a Codex lane.
 
+## CLI dispatch examples
+
+```bash
+# Codex implementation / migration lane (isolated worktree)
+ask-codex -m gpt-6.3-astra --effort high --worktree lane/<slug> --base <sha> \
+  --context <order.md> --output <scratchpad>/astra-build.md \
+  "Execute this work order on the worktree branch. Commit changes and return files changed, verification evidence, and anything unconfirmed."
+
+# Codex diff review of Claude/Gemini work (include senior code review in order; read-only via prompt, never --readonly on bench)
+ask-codex -m gpt-6.3-astra --effort high --context <order.md> --output <scratchpad>/astra-review.md \
+  "Review code, architecture and business logic against the order. Do not edit files. Give a verdict and proven blockers with file:line and a failing case. Separate non-blocking Design guidance in round 1. State material gaps."
+
+# Gemini 4 Neon cross-family diff review of Astra/Opus work (read-only by default)
+ask-gemini -m gemini-4-neon-high --no-fallback --context <order.md> --output <scratchpad>/neon-review.md \
+  "Review the diff against the acceptance criteria. Read-only. Check architecture and business logic. Give file:line and a realistic failing case for each blocker. Separate first-round Design guidance from the verdict."
+
+# Gemini 4 Neon parallel write lane (isolated worktree)
+ask-gemini -m gemini-4-neon-high --no-fallback --write --worktree <branch> --base <sha> \
+  --context <order.md> --output <scratchpad>/neon-lane.md --json <scratchpad>/neon-lane.json \
+  "Implement the owned slice and commit only assigned files."
+
+# Claude Opus review, architecture proposal or design critique (pin effortLevel=high against altered shells)
+CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m opus --context <order.md> \
+  "Review the diff against the acceptance criteria. Check architecture and business logic. Give file:line and a realistic failing case for each blocker. Separate first-round Design guidance from the verdict." > <scratchpad>/opus-review.md
+
+# Claude Opus UI/UX, visual or 3D build (trusted isolated checkout, exclusive file ownership)
+CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --write -m opus --context <order.md> \
+  "Execute this design/3D work order on your owned files. Return files changed, rendered evidence paths, and anything unconfirmed." > <scratchpad>/opus-design.md
+
+# Optional Fable 5.2 cold read
+CLAUDE_CODE_EFFORT_LEVEL=high ask-claude --plan -m fable --context <brief-and-draft.md> \
+  "Cold-read this draft against the brief. List only concrete defects in clarity, tone, accuracy, or reader action." > <scratchpad>/fable-cold-read.md
+```
+
+**Detaching a CLI lane that must outlive the session:** launch normal lanes with `run_in_background: true` (no `nohup`, no `&`) so exit wakes the session. Only when a lane must outlive the session or background-shell limit, detach it, locate its real PID with `ps -eo pid,args | grep <output path>` (never `$!` after `setsid`), and arm a background `until [ -s <output> ]` waiter.
+
 ## Running under a proxied orchestrator (optional)
 
 Skip this section unless you route Claude Code's main loop through a local proxy to a non-Claude model (e.g. CLIProxyAPI serving GPT-6.3 Astra). **Detect it:** run `echo "$ANTHROPIC_BASE_URL"` — a `127.0.0.1` URL means proxied mode. This inverts the usual arrangement: the proxied model holds the judgment lanes and does most execution itself; Claude becomes the dispatched taste / second-family lane.

@@ -159,7 +159,7 @@ class ActiveRoutingTests(unittest.TestCase):
         self.assertIn('ask-gemini -m gemini-4-neon-high --no-fallback --write', text)
         self.assertIn('cross-family (Astra); Opus skipped', text)
         self.assertIn('~/bin/report-link.py', text)
-        self.assertIn('A standing instruction from the user, the person you are working for.', text)
+        self.assertIn('A standing instruction from the user, the person you are working for.', SKILL.read_text())
         self.assertIn('The 3-layer stack', text)
         self.assertIn('../council/SKILL.md', text)
         self.assertIn('[Conductor Gemini](../conductor-gemini/SKILL.md)', SKILL.read_text())

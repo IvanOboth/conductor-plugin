@@ -34,7 +34,7 @@ Use semantic headings, visible keyboard focus, adequate contrast and meaningful 
 
 Apply the evidence gate in the skill's **Browser video evidence** block first. For flows it selects for video, use the tool for the surface and the run assets directory:
 
-  - **Web:** first apply the evidence gate; when video is warranted, follow the Browser video evidence contract; prefer direct MP4 on verified 0.37.1. Reuse existing Playwright capture where it covers the flow.
+  - **Web:** first apply the evidence gate; when video is warranted, follow [video-evidence.md](video-evidence.md); prefer direct MP4 on verified 0.45.1. Reuse existing Playwright capture where it covers the flow.
   - **Native Android/iOS:** follow `mobile-app-testing` for device selection, durable recorder ownership, fresh UI observations, final-artifact provenance and cleanup. Mobile Next recording APIs or a durable owned ADB recorder are valid; the recorder need not belong to the orchestrator if the device lane owns its lifetime. Use the evidence gate before capture.
   - **iOS Simulator (Mac only):** `xcrun simctl io <device-udid> recordVideo --codec h264 <assets>/<flow>.mp4` in the background, drive, then SIGINT it.
   - **Native macOS app:** `screencapture -v <assets>/<flow>.mp4` (Ctrl-C to stop) — Mac only.
@@ -42,4 +42,4 @@ Apply the evidence gate in the skill's **Browser video evidence** block first. F
 
 ## Browser video evidence
 
-The evidence gate (**Choose evidence before recording**) and the browser recording procedure stay in [the skill itself](../SKILL.md#browser-video-evidence), between the `browser-evidence` markers: bench-factory's `tools/browser-evidence/install.py` copies that block from `skills/conductor/SKILL.md` into the installed browser skills. Apply it before any recording below.
+The short evidence gate (**Choose evidence before recording**) stays in [the skill itself](../SKILL.md#browser-video-evidence), between the `browser-evidence` markers: bench-factory's `tools/browser-evidence/install.py` copies that block from `skills/conductor/SKILL.md` into the installed browser skills. Recording, verification, embedding, delivery, and fallback steps live in [video-evidence.md](video-evidence.md). Apply the gate before any recording above.
