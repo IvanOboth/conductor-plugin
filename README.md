@@ -8,6 +8,10 @@ On the bench, run `conductor "task"` from the project directory to start GPT-6.3
 
 On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
 
+## Finding improvements
+
+Give Conductor a measurable outcome when the best fix is unknown. For example, “Find ways to get releases under ten minutes without skipping checks. Spend up to 20 minutes measuring and report only.” [Measured discovery](skills/conductor/references/measured-discovery.md) compares likely user benefit with shipping risk before any authorized implementation. A known fix still follows the ordinary workflow.
+
 ## Conductor in Codex (default lead)
 
 Start Codex on **GPT-6.3 Astra (`gpt-6.3-astra`, `high`)**, type `$conductor` and describe the outcome. **GPT-6.3 Astra (`high`)** is the default lead for new unassigned Conductor runs, automated epics and engineering leadership from every source (Slack, meeting, issue, etc.) — scoping and owning engineering, the plan, work orders, integration and final acceptance. Small or tightly coupled edits stay with the parent; the skill keeps your current parent model.
@@ -52,7 +56,6 @@ skills build and keep that knowledge in each product repository, adapted from po
 | [`verify-skill-maintain`](skills/verify-skill-maintain/SKILL.md) | Scheduled pass: one source reader per feature, one live pass over every feature, one PR of proven corrections; regressions are reported, not written into the map. |
 | [`verify-skill-eval`](skills/verify-skill-eval/SKILL.md) | Paired headless trials with and without a guidance change, metrics from transcripts, blind judging. |
 | [`journey-review`](skills/journey-review/SKILL.md) | Walks a persona's job across the map (a rep's outlet visit: order, adjust, payment, receipt), finds where the flow fights how they work, finds why in the code, designs the better flow, then fixes it or files the proposal. Journeys live in `features/journeys/`. |
-| [`how`](skills/how/SKILL.md) | Explains how a subsystem works (explorers, explainer, optional three-model critique) and moves durable findings into the map or `AGENTS.md`. |
 
 `verify-mikono` (IvanOboth/mikono) is the first map built with these skills. animatix-lab's
 `verify-animatix`, written by the Animatix team on poteto's pattern, has the helper and a
