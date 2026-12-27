@@ -13,6 +13,8 @@ Run the full Conductor workflow in Antigravity with **standalone Gemini 4 Neon H
 
 On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
 
+For a measurable improvement goal with an open solution, follow [measured discovery](../conductor/references/measured-discovery.md). The parent lists the questions and selects fixes. Measurement workers return evidence only.
+
 ## The 3-layer stack
 
 Pick the lightest layer that matches the work's complexity and risk — do not over-orchestrate bounded lanes, and do not under-verify high-stakes forks:

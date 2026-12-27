@@ -140,13 +140,13 @@ Sizing answers *how many*; this answers *whether*, and runs first. A wasted agen
 
 **An agent must beat its overhead.** **If an item is one tool call — one mutation, CLI call, or two-second edit — run it inline however many items there are.** Async provider jobs (renders, builds, CI) already parallelize on the provider; submit and read results. Name the real reason when going inline ("coupled chain" vs "one tool call each").
 
-**Fan out over an already-enumerated work-list, never to produce one.** Discovery is one command you run (`grep -rl`, `git diff --name-only`); fan-out runs over what it returns.
+For open goals, use [measured discovery](references/measured-discovery.md). The parent chooses experiments and fixes.
 
 Four questions before any dispatch:
 
 1. **Could a shell command answer this?** → Run the command.
 2. **What artifact does this agent return?** → No answer means no dispatch.
-3. **Is this discovery or execution?** → Discovery is yours. Execution and verification fan out.
+3. **Can inspection settle it?** → Scout inline. Delegate only bounded measurement, execution or verification with a named result.
 4. **Is the item bigger than the agent's overhead?** → One tool call per item means inline.
 
 ## Sizing the fan-out

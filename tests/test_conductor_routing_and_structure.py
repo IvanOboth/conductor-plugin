@@ -503,6 +503,20 @@ class ConductorStructureTests(unittest.TestCase):
         size = len(SKILL.read_bytes())
         self.assertLessEqual(size, MAX_SKILL_BYTES, f'skills/conductor/SKILL.md is {size} bytes')
 
+    def test_measured_discovery_is_shared_before_dispatch(self):
+        reference = SKILL.parent / 'references/measured-discovery.md'
+        gate = SKILL.read_text().split('## What earns an agent', 1)[1].split('## Sizing the fan-out', 1)[0]
+        self.assertIn('](references/measured-discovery.md)', gate)
+        for profile in ('conductor', 'conductor-core', 'conductor-gemini', 'conductor-claude'):
+            entry = ROOT / 'skills' / profile / 'SKILL.md'
+            with self.subTest(profile=profile):
+                self.assertIn(reference, [resolved for _, resolved in local_links(entry)])
+        policy = reference.read_text()
+        # Guard the scope and evidence rules even if a profile is installed separately.
+        for rule in ('cannot start fixes', 'no authority to implement', 'two consecutive completed rounds',
+                     'Verify the combined candidate', 'invalidates affected evidence'):
+            self.assertIn(rule, policy)
+
     def test_one_routing_section(self):
         headings = [l for l in SKILL.read_text().splitlines() if l.startswith('## ')]
         self.assertEqual(headings.count('## Model routing and lanes'), 1)

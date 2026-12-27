@@ -22,6 +22,8 @@ Changed 10 Nov 2026: Fable 5.2 (`claude-fable-5-2`) replaced Fable 5.1 in every 
 
 This is a routing profile in the Conductor plugin, not a degraded mode. It does lose one real thing — a reviewer from a different training run — and the sections below replace that honestly rather than pretending it is still there.
 
+For a measurable improvement goal with an open solution, follow [measured discovery](../conductor/references/measured-discovery.md). The parent lists the questions and selects fixes. Measurement workers return evidence only.
+
 ## Profile and shared authority
 
 Set `profile: conductor-claude` in the run and in every work order. This file owns model routing, fan-out, quota budgeting and review acceptance for the run.

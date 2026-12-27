@@ -16,6 +16,8 @@ Use `$conductor` in Codex. `$conductor-core` is a compatibility alias. Both use 
 
 On the bench, explicit choices and resumed hosts take priority. The separate single-issue poller defaults to Opus 5.6 high with fresh Astra high review. For automated epics follow the assigned plan reviewer in the bench order. Astra checks Gemini and Claude plans. Opus checks Astra plans.
 
+For a measurable improvement goal with an open solution, follow [measured discovery](../conductor/references/measured-discovery.md). The parent lists the questions and selects fixes. Measurement workers return evidence only.
+
 ## Profile and shared authority
 
 Set `profile: conductor-core` in the run and each work order. This file owns Core's model routing, fan-out and review policy. The mixed-model routing tables, historical model rankings, required Claude taste passes and mandatory other-family gates in the sibling Conductor skill do not apply to Core. This includes model defaults in bundled agents and supporting skills; carry the Core profile when invoking them and use their task procedures without importing conflicting routing defaults. User instructions and actual tool permissions still govern the task.
