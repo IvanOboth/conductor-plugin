@@ -346,16 +346,6 @@ Summary: Implementation looks good, follows project patterns.
 /codex-review "Review the UI changes just made"
 ```
 
-### After Test-Fix-Loop
-
-```bash
-# Functional testing completes
-/test-fix-loop "Login flow works"
-
-# Then verify code quality
-/codex-review --fix "Review the fixes made during testing"
-```
-
 ### Before Commit
 
 ```bash
