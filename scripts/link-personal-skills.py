@@ -52,34 +52,6 @@ def _restore_entry(saved, target, tag):
     os.rename(restore_tmp, target)
 
 
-RETIRED = ('how',)
-
-
-def retire(skill):
-    """Move entries an earlier release installed for a skill this plugin no longer has into the state folder."""
-    home = Path.home()
-    source = Path(__file__).resolve().parents[1] / 'skills' / skill
-    roots = {Path(os.environ.get(var, home / default)) for var, default in
-             (('CLAUDE_CONFIG_DIR', '.claude'), ('CODEX_HOME', '.codex'), ('GEMINI_CONFIG_DIR', '.gemini/config'))}
-    for target in sorted(root / 'skills' / skill for root in roots):
-        if target.is_symlink():
-            ours = target.resolve() == source.resolve()
-        else:
-            entry = target / 'SKILL.md'
-            ours = entry.is_file() and f'conductor-plugin/skills/{skill}/SKILL.md` now and follow that skill' in entry.read_text()
-        if not ours:
-            continue
-        state = home / '.local/state/conductor-link'
-        state.mkdir(parents=True, exist_ok=True, mode=0o700)
-        backup = Path(tempfile.mkdtemp(prefix=f'retired-{skill}-', dir=state))
-        if target.is_symlink():
-            _copy_entry(target, backup / skill)
-            target.unlink()
-        else:
-            shutil.move(str(target), str(backup / skill))
-        print(f'Retired: {target} (kept in {backup})')
-
-
 def main(skill="conductor"):
     source = (Path(__file__).resolve().parents[1] / 'skills' / skill).resolve()
     if not (source / 'SKILL.md').is_file():
@@ -202,6 +174,3 @@ if __name__ == '__main__':
     args = parser.parse_args()
     for skill in ([args.skill] if args.skill else SKILLS):
         main(skill)
-    if not args.skill:
-        for skill in RETIRED:
-            retire(skill)

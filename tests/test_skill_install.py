@@ -154,23 +154,6 @@ class SkillInstallTest(unittest.TestCase):
         self.assertIn(str(prefix / 'conductor/conductor-report.py'), shared.read_text())
         self.assertNotIn('${CLAUDE_PLUGIN_ROOT}/scripts', shared.read_text())
 
-    def test_retired_skill_entries_are_moved_away_and_a_stranger_is_kept(self):
-        for root in ('.claude', '.codex', '.gemini/config'):
-            (self.home / root / 'skills').mkdir(parents=True)
-        ours = self.home / '.claude/skills/how'
-        ours.symlink_to(Path(linker.__file__).resolve().parents[1] / 'skills/how')
-        stub = self.home / '.codex/skills/how'
-        stub.mkdir()
-        (stub / 'SKILL.md').write_text('Read `~/dev/conductor-plugin/skills/how/SKILL.md` now and follow that skill.\n')
-        stranger = self.home / '.gemini/config/skills/how'
-        stranger.mkdir()
-        (stranger / 'SKILL.md').write_text('somebody else\n')
-        for _ in range(2):  # the second run finds nothing left to move
-            linker.retire('how')
-        self.assertFalse(ours.is_symlink() or stub.exists())
-        self.assertTrue((stranger / 'SKILL.md').is_file())
-        self.assertEqual(len(list((self.home / '.local/state/conductor-link').glob('retired-how-*'))), 2)
-
     def test_preserves_existing_install(self):
         original = self.home / '.codex/skills/conductor'
         original.mkdir(parents=True)

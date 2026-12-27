@@ -23,7 +23,7 @@ Applies to **consequential or critical epics regardless of severity** (even `sev
 
 ## Plain-language communication pass (Gemini 4 Neon)
 
-Run a **Gemini 4 Neon (`high`)** (`ask-gemini -m gemini-4-neon-high --no-fallback`) plain-language communication pass on the **epic plan** before coding (alongside the pre-coding plan gate above) and on **material progress or close** before publishing or sending the update. Every pass covers four items without jargon:
+Run a **Gemini 4 Neon (`high`)** (`ask-gemini -m gemini-4-neon-high --no-fallback`) plain-language communication pass on the **epic plan** and on **material progress or close**, before publishing or sending the update; on the epic plan also before coding (alongside the pre-coding plan gate above). Every pass covers four items without jargon:
 
 1. **What people can do now** (concrete capabilities live or unlocked)
 2. **Limitations** (what is not built yet, known constraints, caveats)
