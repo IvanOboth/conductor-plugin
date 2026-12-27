@@ -33,6 +33,12 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 - Hide the screen title. Point to the detail that makes the visit recognisable and explain why it matters here. Could the same screen stand in for an unrelated task?
 - For each width and theme, link the ordinary and quiet captures, record the independent reviewer's reason and mark character as pass, rework or untested. Record correctness separately.
 
+### First view and grouping
+
+- At each width, record the first visible answer or action, the rows of controls above it and anything important pushed below the fold. Include a capture with the app navigation visible.
+- Identify what the strongest surface highlights. Explain why the grouping belongs to this task. If the background is disputed, compare it with the same layout and data.
+- After simplifying, record which task gained space, what now needs another tap and how you verified that the person can still reach it and return with the same context.
+
 ### Outcome for this role
 
 - Arrival and safe defaults. A checked-in visit identifies the outlet. The rep confirms quantities and tender.

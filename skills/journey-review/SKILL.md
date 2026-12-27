@@ -83,6 +83,27 @@ one sentence of reasoning per supported size and theme. Check an ordinary and a 
 state. When the character disappears on a phone or in the other theme, revise that view.
 Limit this design check to the surface in scope. A small bug fix can preserve a good design.
 
+### What appears before the first scroll?
+
+Start at the top of the built screen at normal zoom with navigation visible. Name the
+first answer or action this person needs. Record what a person can actually read or do
+before scrolling on desktop and phone. Count the rows of controls before the first result.
+When a fit fix wraps controls, check which evidence or action it pushed down.
+
+Give every change of background, card or border a purpose. A selected trip can stand out
+against a quiet queue. A dated balance, its confirmation status and the link to the outlets
+can share one reading surface. Use spacing and alignment within a continuous record.
+Question inherited defaults whenever the chrome attracts more attention than the work.
+If colour is in doubt, keep the same data and layout while varying the background.
+Judge the reading order separately. No particular palette or number of panels is required.
+
+Keep date, scope, active filters, exceptions and permissions clear. Keep setup and
+occasional actions reachable without letting them displace routine work. Check that a
+search exposes the matches and that a preview is worth the space. Charts must encode
+real data. Keep period movements distinct from balances at a point in time. Record the
+trade-off in the [journey notes](references/journey-template.md) and retest discovery,
+keyboard use, return navigation and clearing filters after moving controls.
+
 ### Choose the outcome for each role
 
 Answer these questions in the journey's goal and context for each role, including people who
