@@ -82,6 +82,46 @@ one sentence of reasoning per supported size and theme. Check an ordinary and a 
 state. When the character disappears on a phone or in the other theme, revise that view.
 Limit this design check to the surface in scope. A small bug fix can preserve a good design.
 
+### Consistent, not identical
+
+Ivan asked for this on 30 December 2026, after a talk by the designer Emmett Shine, and called
+it "very, very important". One person speaks differently to a mother, a wife and a colleague
+and is still one person. Our apps and their screens should do the same. Two failures count: screens that drift until they look
+like different companies, and screens so alike that a driver, a cashier and a director all get
+the same page with new labels.
+
+| Stays the same everywhere | Changes with the person and the moment |
+| --- | --- |
+| What a word, a status and a colour mean | What opens the screen and what gets the most room |
+| How to go back, save, correct and confirm | How much is shown at once, and how dense it is |
+| How money, dates and units are written | The form: a ledger, a route, a count, a comparison |
+| The type, ink and named motion values | Tone, help and pace: one hand in the sun, or a desk |
+| The one idea the brand is built on | How that idea shows up in this piece of work |
+
+Never vary the left column for character. A payment, an approval and a deletion must behave
+the way people already learned, on every surface.
+
+**Follow one record across the apps.** When the journey in scope crosses roles or apps, take one
+order, truck or payment and walk it through each of them. It should be plainly the same record
+each time: same name and number, and the same word for the same state. A payment waiting for
+confirmation and a posted one keep different words. A figure matches or says why it changed. Each
+person should see only the part they need, arranged for their job. When one app finishes its
+part, the next should visibly pick it up.
+
+**Check it with the screens side by side.** For a journey with one role and one app, compare with
+a neighbouring screen or mark this check not applicable. Otherwise put the same record from two or three roles or
+apps on one sheet, with logos and titles hidden. Ask a fresh reviewer two questions.
+
+1. Do these come from the same company? If not, name what drifted.
+2. Which job is each one for? If they cannot tell, the screens are identical and the
+   composition needs work.
+
+Both answers must hold. Report drift with the shared rule it broke, and put sameness in the
+character verdict. For drift, correct the shared token, component or rule first and then the
+screen, or the next screen will drift again. Shared fixes outside the request are proposals.
+When you write a shared rule, add why it exists and when it applies. A rule without its
+reason gets copied where it does not belong.
+
 ### Choose the outcome for each role
 
 Answer these questions in the journey's goal and context for each role, including people who
