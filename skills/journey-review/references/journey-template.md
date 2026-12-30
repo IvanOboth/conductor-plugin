@@ -33,6 +33,12 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 - Hide the screen title. Point to the detail that makes the visit recognisable and explain why it matters here. Could the same screen stand in for an unrelated task?
 - For each width and theme, link the ordinary and quiet captures, record the independent reviewer's reason and mark character as pass, rework or untested. Record correctness separately.
 
+### Consistent, not identical
+
+- One record followed across the apps. Order 1042 is the same outlet, number and status word on the rep's phone, the cashier's screen and the owner's report. The phone leads with what to collect, the cashier with what was counted, the owner with what is still out.
+- Same on purpose: list what must match (words, status colours, money format, how a payment is confirmed). Different on purpose: list what this role gets that the others do not, with the reason.
+- Side by side with logos and titles hidden: could a fresh reviewer say they are one company, and say which job each is for?
+
 ### Outcome for this role
 
 - Arrival and safe defaults. A checked-in visit identifies the outlet. The rep confirms quantities and tender.
