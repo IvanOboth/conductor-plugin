@@ -101,13 +101,15 @@ the same page with new labels.
 Never vary the left column for character. A payment, an approval and a deletion must behave
 the way people already learned, on every surface.
 
-**Follow one record across the apps.** Take one order, truck or payment and walk it through
-every app and role that touches it. It should be plainly the same record each time: same
-name, number and status word, and the figure either matches or says why it changed. Each
+**Follow one record across the apps.** When the journey in scope crosses roles or apps, take one
+order, truck or payment and walk it through each of them. It should be plainly the same record
+each time: same name and number, and the same word for the same state. A payment waiting for
+confirmation and a posted one keep different words. A figure matches or says why it changed. Each
 person should see only the part they need, arranged for their job. When one app finishes its
 part, the next should visibly pick it up.
 
-**Check it with the screens side by side.** Put the same record from two or three roles or
+**Check it with the screens side by side.** For a journey with one role and one app, compare with
+a neighbouring screen or mark this check not applicable. Otherwise put the same record from two or three roles or
 apps on one sheet, with logos and titles hidden. Ask a fresh reviewer two questions.
 
 1. Do these come from the same company? If not, name what drifted.

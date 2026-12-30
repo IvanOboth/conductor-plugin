@@ -35,7 +35,8 @@ leaves a receipt, then moves on. Twenty to forty times a day; the customer is wa
 
 ### Consistent, not identical
 
-- One record followed across the apps. Order 1042 is the same outlet, number and status word on the rep's phone, the cashier's screen and the owner's report. The phone leads with what to collect, the cashier with what was counted, the owner with what is still out.
+- One record followed across the apps. Order 1042 keeps the same outlet and number on the rep's phone, the cashier's screen and the owner's report, and each state has one word everywhere. The phone leads with what to collect, the cashier with what was counted, the owner with what is still out.
+- One role and one app: write "not applicable" and stop here.
 - Same on purpose: list what must match (words, status colours, money format, how a payment is confirmed). Different on purpose: list what this role gets that the others do not, with the reason.
 - Side by side with logos and titles hidden: could a fresh reviewer say they are one company, and say which job each is for?
 
